@@ -432,3 +432,8 @@ h1, h2, .moving h3, .away h3, .elevator h3, #h-tram, .audit-start h3, .audit-h {
   .compare-h .stop-name.small { font-size: 13.5px; }
   .compare-h .c-key { font-size: 13px; }
 }
+
+/* 25 · authorship credit, after the closing section; shown only once the story has been opened, like the ending itself */
+.credit { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter) 56px; box-sizing: content-box; }
+.credit p { margin: 0; padding-top: 18px; border-top: 1px solid var(--rule); font: 400 12px/1.5 var(--mono); letter-spacing: .02em; color: var(--muted); }
+body.story-locked .credit { display: none; }
