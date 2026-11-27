@@ -1,0 +1,434 @@
+/* =====================================================================
+   Images of Me, Somewhere · visual layer
+   Loaded after styles.css. Changes how things look, not what they do:
+   no selectors used by app.js are renamed, no layout that the journeys
+   measure is restructured.
+   ===================================================================== */
+
+/* ---------- 1. tokens: black, white, controlled greys ---------- */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f2f2f2;
+  --ink: #111111;
+  --ink-2: #333333;
+  --muted: #666666;          /* 5.7:1 on white */
+  --rule: #d0d0d0;
+  --hair: rgba(17, 17, 17, .26);
+  --river: #eeeeee;
+  --red: #111111;            /* "noticing changed what I did" is now a filled mark, not a colour */
+  --audit: #111111;          /* audit cameras: a stroke below the line, not a blue */
+  --else-fill: #d6d6d6;      /* a record made away from the route */
+  --else-line: #555555;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  /* two families only: Plex Mono for reading and documentation, Plex Serif for the title and section headings.
+     --serif and --sans are the names the original stylesheet uses; both now point to the mono. */
+  --display: 'IBM Plex Serif', ui-serif, serif;
+  --serif: var(--mono);
+  --sans: var(--mono);
+}
+body { font: 18px/1.55 var(--serif); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- 2. type: three registers ----------
+   typed (mono): labels, data, controls · told (serif): prose and headings · hand: the scans */
+.eyebrow, .chapter-num { font: 400 12px/1.45 var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.chapter-num { color: var(--ink); margin-bottom: 1.1rem; }
+h2 { font: 400 clamp(36px, 4.8vw, 64px)/1.06 var(--serif); letter-spacing: -.025em; }
+h3 { font-family: var(--serif); letter-spacing: -.01em; }
+.chapter-lede { font-family: var(--serif); color: var(--ink); }
+.figure-note, .stage-note, .reflection-label, .away-foot, .moving-foot, .strip-note, .d-note, .d-cat { font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--muted); letter-spacing: 0; }
+.sec-count, .rec-line, .sequence, .tram-parts, .look-tally, .selected-entry { font-family: var(--mono); font-size: 13px; }
+/* prose that used the old sans now reads as prose */
+.key p:last-child, .gate-instruction, .audit-how, .tram-intro, .tram-foot, .elevator-foot, .calendar-fig figcaption, .matrix-fig figcaption, .records figcaption, .compare figcaption, .compare-cap, .number-split > p, .number .method, .methods-body { font-family: var(--serif); letter-spacing: 0; }
+.number .method, .number-split > p, .compare-cap { font-size: 15.5px; line-height: 1.5; }
+.calendar-fig figcaption .eyebrow, .matrix-fig figcaption .eyebrow { display: block; margin-bottom: .2rem; }
+
+/* ---------- 3. masthead: a typed running head ---------- */
+.masthead { background: #ffffff; border-bottom: 1px solid var(--ink); backdrop-filter: none; }
+.wordmark { font: 600 12px/1.2 var(--mono); letter-spacing: 0; text-transform: none; }
+.masthead nav { font: 12px/1 var(--mono); gap: 1.3rem; }
+.masthead nav a { color: var(--ink); border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.masthead nav a:hover { border-bottom-color: var(--ink); }
+.masthead nav a span { color: var(--muted); font-size: 11px; }
+
+/* ---------- 4. opening ---------- */
+.kicker { font: 500 12px/1.7 var(--mono); letter-spacing: .02em; margin-bottom: 2.2rem; }
+h1 { font: 400 clamp(56px, 10.6vw, 160px)/.9 var(--display); letter-spacing: -.04em; }
+h1 .title-break::after { color: var(--ink); }
+.lede { font: 400 clamp(21px, 1.9vw, 26px)/1.42 var(--serif); max-width: 31ch; }
+.lede-3 { font: 400 15px/1.6 var(--mono); max-width: 46ch; }
+.route-label { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink); }
+.route-label::after { flex: 1 1 auto; max-width: none; opacity: 1; background: var(--ink); height: 1px; }
+.two-keys { border-top: 1px solid var(--ink); }
+.key-num { font: 400 clamp(32px, 3.2vw, 44px)/1 var(--mono); letter-spacing: -.05em; }
+.key-label { font: 500 12px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.key p:last-child { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+/* the drawing keeps its own ink */
+.sketch-walking { opacity: 1; }
+.sketch-camera { opacity: .62; }
+/* re-seated on the new mono title: path starts on the baseline of "Somewhere." */
+.sketch-walking { margin-top: -1.47em; margin-left: calc(.22em + 38px); }   /* path starts on the baseline after the full stop */
+@media (min-width: 561px) and (max-width: 900px) { .sketch-walking { margin-top: -1.18em; } }
+@media (max-width: 560px) {
+  h1 { font-size: clamp(46px, 13.6vw, 56px); letter-spacing: -.04em; }
+  .lede-3 { font-size: 14px; }
+  /* the drawing hangs just below the title, the pole rising after the full stop */
+  .opening h1 { margin-bottom: calc(var(--sw) * .882 + .1em + 1.4rem); }
+  .sketch-walking { margin: .1em 0 0; }
+}
+
+/* ---------- 5. route drawings (svg) ---------- */
+.sec-name { font: 500 10.5px var(--mono); letter-spacing: 0; text-transform: lowercase; fill: var(--muted); }
+.sec-name.active { fill: var(--ink); text-decoration: underline; }
+.bank-label { font: 500 10px var(--mono); letter-spacing: .04em; text-transform: lowercase; fill: var(--muted); }
+.end-label { font: 500 11px var(--mono); letter-spacing: 0; text-transform: lowercase; fill: var(--ink); }
+.stop-name { font-family: var(--serif); }
+.river-label, .mode-label, .c-looked { font-family: var(--serif); }
+.river-current { stroke: #cfcfcf; opacity: 1; }
+.mode-bracket { stroke: var(--ink); stroke-width: .8; }
+.boundary { opacity: .3; }
+/* the active stretch: a precise frame instead of a tint */
+.sec-band.active { fill: rgba(17, 17, 17, .05); }
+
+/* a record: open circle. Filled: noticing changed what I did. Grey and broken: made away from the route */
+.mark-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.mark-dot.action { fill: var(--ink); stroke: var(--ink); }
+.mark-dot.elsewhere { fill: var(--else-fill); stroke: var(--else-line); stroke-dasharray: 2.6 2; }
+.mark.is-selected .sel-ring, .mark.lit .sel-ring { stroke: var(--ink); stroke-width: 1.4; }
+.mark:focus-visible .sel-ring, .mark:hover .sel-ring { stroke: var(--ink); stroke-width: 2.6; }
+/* a camera: one stroke */
+.tick { stroke: var(--audit); stroke-width: 2; }
+.a-label, .a-count, .state-text, .c-count, .c-note, .c-key, .c-key-sub, .field-n, .part-label, .dir-label, .dir-sub, .tg-label { font-family: var(--mono); letter-spacing: 0; }
+.a-label, .c-note, .c-key-sub, .part-label, .dir-sub { font-size: 11.5px; }
+.state-text { font-size: 10px; letter-spacing: -.02em; }
+.c-key, .dir-label { font-size: 11.5px; font-weight: 600; }
+.agroup:focus-visible .hit, .agroup:hover .hit { fill: rgba(17, 17, 17, .08); }
+.bracket { stroke: var(--ink); stroke-width: 1; }
+.state-looked { stroke: var(--ink); stroke-width: 1; }
+
+/* the walking figure */
+.walker-halo { stroke: var(--ink); stroke-width: 1; stroke-dasharray: none; }
+
+/* ---------- 6. legends: a written key, typed ---------- */
+.legend ul { font: 12.5px/1.4 var(--mono); color: var(--ink); gap: .45rem 1.5rem; }
+.legend .lg-key-label { font: 600 12px/1.4 var(--mono); letter-spacing: .04em; }
+.legend .lg-key-text { font: 400 15px/1.5 var(--serif); color: var(--ink); max-width: 62ch; }
+.lg-tick i, .rec-ticks i, .rb-ticks i, .agg-ticks i, .rt-group i { background: var(--audit); }
+.lg-box { border: 1px solid var(--audit); }
+
+/* every html dot follows the same three rules as the svg marks */
+.lg-dot, .cal-dot, .entry-btn .mark-dot, .ms-top .mark-dot, .dc-head .mark-dot, .away-tag .mark-dot { background: var(--paper); border: 2px solid var(--ink); }
+.lg-dot.action, .cal-dot.action, .entry-btn .mark-dot.action, .ms-top .mark-dot.action, .dc-head .mark-dot.action, .away-tag .mark-dot.action { background: var(--ink); border-color: var(--ink); }
+.lg-dot.elsewhere, .cal-dot.elsewhere, .entry-btn .mark-dot.elsewhere, .dc-head .mark-dot.elsewhere, .away-tag .mark-dot.elsewhere { background: var(--else-fill); border: 2px dashed var(--else-line); }
+.cal-dot.elsewhere.action, .dc-head .mark-dot.elsewhere.action, .away-tag .mark-dot.elsewhere.action { background: var(--ink); border: 2px dashed var(--else-line); }
+.day-dots i { background: var(--paper); border: 1.2px solid var(--ink); }
+.day-dots i.action { background: var(--ink); border-color: var(--ink); }
+.day-dots i.elsewhere { background: var(--else-fill); border-color: var(--else-line); }
+.cal-dot.is-selected { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ink); }
+.unit-mark.dot { background: var(--paper); border: 2px solid var(--ink); width: 16px; height: 16px; }
+.unit-mark.tick { background: var(--audit); width: 2px; }
+
+/* ---------- 7. journey stage and controls ---------- */
+.journey .explorer, .explorer { border-top: 1px solid var(--ink); }
+.step { border: 1px solid var(--ink); font: 18px/1 var(--mono); background: var(--paper); }
+.step:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.step-count, .step-count.wide { font: 500 13px/1 var(--mono); }
+/* section controls: typed index tabs, square, no badges */
+.pill { border: 1px solid var(--ink); border-radius: 0; font: 13px/1 var(--mono); padding: 8px 10px; background: var(--paper); }
+.pill:hover { background: var(--paper-2); }
+.pill .pill-n { color: var(--muted); }
+.pill .pill-c { background: none; border-radius: 0; padding: 0 0 0 7px; margin-left: 7px; min-width: 0; border-left: 1px solid var(--rule); font-size: 12px; color: var(--ink-2); }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pill[aria-pressed="true"] .pill-n, .pill[aria-pressed="true"] .pill-c { color: var(--paper); background: none; border-left-color: rgba(255, 255, 255, .45); }
+/* records of the section: ledger lines with an arrow, not boxed cards */
+.entry-btn { border: 0; border-bottom: 1px solid var(--hair); background: transparent; font: 13px/1.3 var(--mono); padding: 9px 4px; }
+.journey .entry-btn { padding: 8px 4px; font-size: 13px; }
+.entry-btn:hover { background: var(--paper-2); border-color: var(--ink); }
+.entry-btn.is-selected { background: transparent; border-bottom: 2px solid var(--ink); font-weight: 600; }
+.entry-btn .eb-date { font-weight: 600; }
+.eb-go { color: var(--ink); }
+#sec-name { font-family: var(--serif); }
+
+/* diary dates beside the map */
+.strip-title { font: 500 12px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.strip-key { font-family: var(--mono); letter-spacing: 0; }
+.day-cell { border: 1px solid var(--rule); box-shadow: none; }
+.day-cell.empty { background: transparent; border: 1px dotted var(--rule); }
+.day-cell.empty .day-num { color: #9a9a9a; }
+.day-cell.has { border: 1px solid var(--ink); box-shadow: none; }
+.day-cell.has:hover { background: var(--paper-2); transform: none; }
+.day-cell .day-num { font: 500 13px/1 var(--mono); }
+.day-month { font: 500 10px/1 var(--mono); letter-spacing: 0; text-transform: lowercase; }
+.day-cell.lit { background: var(--ink); border-color: var(--ink); box-shadow: none; }
+.day-cell.lit .day-dots i { background: transparent; border-color: var(--paper); }
+.day-cell.lit .day-dots i.action { background: var(--paper); }
+.day-cell.lit .day-dots i.elsewhere { background: #8a8a8a; border-color: #8a8a8a; }
+
+/* ---------- 8. one camera, three records ---------- */
+.moving { background: transparent; padding: clamp(28px, 4vw, 44px) 0 0; border-top: 1.5px solid var(--ink); }
+.ms-top, .ms-meta { font-family: var(--mono); }
+.ms-n { border-width: 1px; font: 500 12px/1 var(--mono); }
+.ms-note { font: 600 14px/1.4 var(--mono); }
+.ms-text { font-family: var(--serif); }
+.moving-step:not(:last-child)::after { font-family: var(--mono); color: var(--ink); }
+
+/* cards that open a record: a ruled box, no offset shadow, no lift */
+.card-link { border: 1px solid var(--ink); box-shadow: none; transition: background-color .12s; }
+.card-link:hover { transform: none; box-shadow: none; background: var(--paper-2); }
+.card-link.is-selected { box-shadow: inset 0 -3px 0 var(--ink); }
+.card-go { font: 500 13px/1 var(--mono); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.away-card { border-style: dashed; box-shadow: none; }
+.away-card:hover { box-shadow: none; }
+.away-tag { font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.away-title { font-family: var(--serif); }
+
+/* ---------- 9. calendar and matrix ---------- */
+.cal-stack { background: #f5f5f5; }
+.cal-day.blank .cal-stack { background: transparent; border: 1px dotted #bdbdbd; }
+.cal-day.method-change { box-shadow: -1.5px 0 0 0 var(--ink); }
+.cal-date { font: 500 12px/1.1 var(--mono); color: var(--ink); }
+.cal-month { font: 500 10px var(--mono); letter-spacing: 0; text-transform: lowercase; }
+.mx-mode { font: 600 12px/1.25 var(--mono); }
+.mx-n { font: 400 24px/1 var(--mono); color: var(--ink); }
+.mx-cat { font-family: var(--serif); }
+.mx-count { font-family: var(--mono); }
+.mx-band-label { font: 600 12px/1 var(--mono); letter-spacing: 0; text-transform: none; }
+.mx-band.red .mx-band-label { color: var(--ink); display: flex; align-items: center; gap: .5rem; }
+.mx-band.red .mx-band-label::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); flex: none; }
+.link-btn { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+
+/* ---------- 10. the elevator pair and the hand ---------- */
+.elevator-lede { font-family: var(--serif); }
+.moment-date { font: 600 13px/1.3 var(--mono); }
+.tag { font: 500 11px/1.3 var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink); border: 1px solid var(--ink); padding: 5px 8px; }
+.tag-dashed { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+.sequence { border-top: 1px solid var(--ink); color: var(--ink); }
+.sequence strong { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 11. look again: the gate ---------- */
+.gate-body { font-family: var(--serif); }
+.gate-instruction { font-size: 16px; color: var(--ink-2); }
+.look-button { font: 500 16px/1 var(--mono); letter-spacing: 0; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 0; }
+.look-button:hover { background: var(--paper); color: var(--ink); }
+.audit-start h3 { font-family: var(--serif); }
+
+/* ---------- 12. the negative map: only the journey turns, the page stays the page ---------- */
+.journey-look.negative { background: #0c0c0c; box-shadow: 0 0 0 100vmax #0c0c0c; }
+.journey-look.negative .journey-stage {
+  --paper: #0c0c0c; --paper-2: #1b1b1b; --ink: #f5f5f5; --ink-2: #d4d4d4; --muted: #a8a8a8; --rule: #3c3c3c;
+  --hair: rgba(255, 255, 255, .24); --river: #1a1a1a; --red: #f5f5f5; --audit: #ffffff;
+}
+.journey-look.negative .river-current { stroke: #333333; }
+.journey-look.negative .tick { stroke-width: 2.4; }
+.journey-look.negative .walker-halo { fill: #0c0c0c; stroke: #f5f5f5; }
+.journey-look.negative .walker-head { fill: #0c0c0c; }
+.journey-look.negative .walker-body { stroke: #0c0c0c; }
+.journey-look.negative .agroup:focus-visible .hit, .journey-look.negative .agroup:hover .hit { fill: rgba(255, 255, 255, .14); }
+.journey-look.negative .step:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.journey-look.negative .lg-walker { background-color: #ffffff; }
+.return-block { background: transparent; border-left: 2px solid var(--audit); font-family: var(--mono); }
+.rb-label, .rb-n { color: var(--audit); font-family: var(--mono); }
+.return-block.current { box-shadow: none; border-left-width: 4px; }
+
+/* audit groups under the map: typed ledger rows, still clearly buttons */
+.audit-btn { border: 0; border-bottom: 1px solid var(--hair); border-left: 0; background: transparent; font: 13px/1.3 var(--mono); padding: 11px 6px; }
+.audit-btn:hover { background: var(--paper-2); border-color: var(--ink); }
+.audit-btn.is-selected { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ab-id { color: var(--ink); font-weight: 600; }
+.ab-n { font-size: 14px; } .ab-n small { font-size: 11px; }
+.ab-go { color: var(--ink); }
+.audit-h { font-family: var(--serif); }
+
+/* tram: the window, the two rides */
+.field { fill: rgba(17, 17, 17, .035); stroke: var(--ink); stroke-width: 1; }
+.agroup:hover .field, .agroup:focus-visible .field { fill: rgba(17, 17, 17, .09); stroke-width: 2; }
+.field-agg { fill: rgba(17, 17, 17, .02); }
+.tram-glyph .tg-win { fill: var(--ink); }
+.tram-glyph .tg-window, .tram-glyph .tg-sight { stroke: var(--ink); }
+.leader { stroke: var(--ink); }
+.agg { border: 1px solid var(--ink); }
+.agg-n, .agg-big, .c-agg { font-family: var(--mono); color: var(--ink); fill: var(--ink); letter-spacing: -.04em; }
+.tram-ink { opacity: .9; }
+
+/* ---------- 13. 13 and 70 ---------- */
+.numbers { border-top: 1px solid var(--ink); }
+.big, .difference .big { font-family: var(--mono); letter-spacing: -.07em; font-weight: 400; }
+.number:nth-child(2) .big { color: var(--ink); }
+.unit { font: 600 clamp(15px, 1.4vw, 19px)/1.3 var(--mono); }
+.es-head, .es-sum { font-family: var(--mono); font-size: 13px; }
+.es-note, .es-date { font-family: var(--mono); font-size: 12px; }
+.es-cluster { border: 1px solid var(--ink); border-radius: 0; }
+.lane-d { fill: transparent; }
+.lane-a { fill: #f1f1f1; }
+.c-audit .c-count, .c-note { fill: var(--ink); }
+.c-key-a { fill: var(--ink); }
+.compare-read { font-family: var(--serif); border-left: 2px solid var(--ink); }
+.records-details summary { font: 500 13px/1 var(--mono); border-top: 1px solid var(--ink); }
+.rt-head { font: 600 12px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.rt-head span, .rt-row [role="rowheader"] span, .rt-sub, .rt-state, .rt-n { font-family: var(--mono); }
+.rt-row [role="rowheader"] { font-family: var(--serif); }
+.rt-unresolved { background: #f6f6f6; }
+.rt-group:hover { background: var(--paper-2); }
+.rt-sub, .rt-state { color: var(--ink-2); }
+
+/* ---------- 14. ending ---------- */
+.ending { border-top: 1px solid var(--ink); }
+.ending-first, .ending-last { font-family: var(--serif); }
+.closing-red { color: var(--ink); font-family: var(--serif); }
+.after, .essay-link { font-family: var(--mono); }
+.essay-link { font-weight: 500; font-size: 14px; }
+.methods summary { font: 500 14px/1 var(--mono); border-top: 1px solid var(--ink); }
+.methods-body { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.methods-body h3 { font: 600 12px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.rewind-btn { font: 500 14px/1 var(--mono); letter-spacing: 0; }
+.rewind-btn:hover { color: var(--ink); background: var(--paper-2); }
+
+/* ---------- 15. the record dialog: typed fields, the hand set apart ---------- */
+.detail { border: 1px solid var(--ink); box-shadow: none; border-radius: 0; }
+.detail::backdrop { background: rgba(17, 17, 17, .5); }
+.detail h2 { font-family: var(--serif); }
+.d-grid { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.d-grid dt { font: 400 12px/1.4 var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.d-grid dd { font: 14px/1.45 var(--mono); }
+.d-para { font-family: var(--serif); }
+.d-more { font-family: var(--mono); font-size: 13px; }
+.detail-close { font-family: var(--mono); font-weight: 400; }
+.day-card { border: 1px solid var(--ink); }
+.dc-head, .dc-grid { font-family: var(--mono); font-size: 13px; }
+.dc-grid dt { font: 400 12px/1.4 var(--mono); letter-spacing: 0; text-transform: none; }
+.skip { font-family: var(--mono); }
+
+/* ---------- 16. corrections after the visual pass ---------- */
+/* the descriptions under 13 and 70 read as prose (beats .number p:last-child) */
+.difference .number p.method, .difference .number p:last-child { font-family: var(--serif); font-size: 15.5px; line-height: 1.5; }
+/* phone: the mono legend and tally must fit the same lines the old sans did, so the pinned stage keeps its height */
+@media (max-width: 760px) {
+  .stage-top .legend ul { font-size: 10.5px; letter-spacing: -.03em; gap: .15rem .7rem; }
+  .legend .lg-key-text { font-size: 13.5px; }
+  .look-tally { font-size: 11px; }
+  .stage-note { font-size: 10.5px; }
+}
+/* 13 and 70: mono numerals are wider and taller; keep both descriptions on screen with the heading at the top */
+.difference .big { font-size: clamp(88px, 8.6vw, 136px); margin-bottom: .2em; }
+@media (max-width: 560px) { .difference .big { font-size: clamp(64px, 19vw, 84px); } }
+/* phone: the audit panel's typed lines wrap more than the old sans; keep the pinned stage as tall as before */
+@media (max-width: 760px) {
+  .look-panel .rec-line { font-size: 11.5px; line-height: 1.35; margin-bottom: .3rem; }
+  .look-panel .link-btn { font-size: 12px; padding: 2px; }
+  .look-panel h3 { font-size: 20px; }
+}
+/* First pass key: two lines on a laptop, as in the original, so the pinned stage does not need compact mode */
+.legend .lg-key { max-width: 78ch; }
+.legend .lg-key-text { font-size: 14.5px; line-height: 1.45; max-width: 78ch; }
+@media (max-width: 760px) { .legend .lg-key-text { font-size: 13.5px; } }
+
+/* =====================================================================
+   17. One reading face, one heading face
+   Plex Mono: every paragraph, caption, label, date, legend, button, dialog and map label.
+   Plex Serif: the title, the chapter headings and the headings of the sections inside them.
+   ===================================================================== */
+body { font: 16px/1.65 var(--mono); }
+h2 { font-family: var(--display); }
+h1, h2, .moving h3, .away h3, .elevator h3, #h-tram, .audit-start h3, .audit-h { font-family: var(--display); font-weight: 400; }
+/* headings that belong to an interface or a record stay in the reading face */
+.detail h2 { font: 500 clamp(22px, 2.6vw, 28px)/1.25 var(--mono); letter-spacing: -.01em; }
+.journey h3, #sec-name, #look-name { font: 500 clamp(18px, 1.6vw, 22px)/1.3 var(--mono); letter-spacing: -.01em; }
+
+/* reading sizes: the mono runs wider, so prose steps down and opens up */
+.lede { font: 400 clamp(18px, 1.55vw, 21px)/1.55 var(--mono); max-width: 40ch; }
+.lede-3 { font-size: 15px; line-height: 1.6; }
+.chapter-lede { font-size: clamp(15.5px, 1.2vw, 17px); line-height: 1.62; max-width: 56ch; }
+.gate-body { font-size: clamp(15.5px, 1.2vw, 17px); line-height: 1.62; }
+.key p:last-child, .number .method, .difference .number p.method, .difference .number p:last-child, .number-split > p, .compare-cap, .tram-intro, .tram-foot, .elevator-foot, .audit-how, .gate-instruction { font-size: 14.5px; line-height: 1.6; }
+.calendar-fig figcaption, .matrix-fig figcaption, .records figcaption, .compare figcaption { font-size: 14.5px; line-height: 1.6; }
+.legend .lg-key, .legend .lg-key-text { max-width: 98ch; }
+.legend .lg-key-text { font-size: 13.5px; line-height: 1.45; }   /* two lines on a laptop, as before, so the pinned stage fits */
+.moving-lede, .away-lede, .elevator-lede { font-size: 15.5px; line-height: 1.62; }
+.ms-text { font-size: 15px; line-height: 1.55; }
+.away-title { font: 600 16px/1.35 var(--mono); }
+.mx-cat { font-size: 14.5px; }
+.rt-row [role="rowheader"] { font-size: 14.5px; }
+.compare-read { font-size: 16px; line-height: 1.6; }
+.methods-body { font-size: 14.5px; line-height: 1.65; }
+.d-para { font-size: 15.5px; line-height: 1.6; }
+.d-quote { font: italic 16.5px/1.5 var(--mono); }
+.ending-first { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.5; }
+.closing-red { font-size: clamp(22px, 2.9vw, 38px); line-height: 1.35; letter-spacing: -.02em; }
+.ending-last { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; }
+.rewind-line { font: italic 14.5px/1.5 var(--mono); }
+/* map labels: the place names were the last serif on the maps */
+.stop-name { font-size: 12.5px; }
+.stop-name.small { font-size: 11.5px; }
+.river-label, .mode-label { font-size: 11.5px; letter-spacing: 0; }
+.c-landmark, .c-looked { font-size: 11px; }
+@media (max-width: 760px) {
+  .route-v .stop-name { font-size: 11.5px; }
+  .lede { font-size: 17px; }
+  .chapter-lede, .gate-body { font-size: 15px; }
+}
+/* the note under the diary dates: same words, tighter leading, so the pinned stage keeps a margin on a 768px screen */
+.journey .strip-note { font-size: 11.5px; line-height: 1.45; margin-top: .5rem; }
+.journey .strip-title { margin-bottom: .35rem; }
+/* ending: the measure counts mono characters now, so each authored line stays whole */
+.ending-first { max-width: 36ch; }
+.closing-red { max-width: 42ch; }
+.ending-last { max-width: 48ch; }
+@media (max-width: 760px) { .ending-first, .closing-red, .ending-last { max-width: none; } }
+/* editorial refinement 1 */
+/* the full list of audit groups: collapsed by default, same buttons inside */
+.audit-all { margin-top: .6rem; }
+.audit-all > summary { cursor: pointer; font: 500 13px/1 var(--mono); padding: 14px 0; border-top: 1px solid var(--ink); }
+.audit-all > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.audit-all[open] > summary { margin-bottom: .6rem; }
+/* the finding sits directly under the combined map, before the note on how to read it */
+.compare-graphic + .compare-read { margin: 1.6rem 0 1.2rem; }
+.audit-explained .audit-how { max-width: 72ch; }
+
+/* 18 · handwritten excerpts: a small caption under each image, with the words in brackets */
+.ink-cap { font: 400 12px/1.6 var(--mono); color: var(--muted); margin: 0; max-width: 68ch; letter-spacing: 0; }
+.ink-cap .ink-words { font-style: italic; color: var(--ink); }
+.moment .ink { padding-bottom: 0; }
+.moment .ink-cap { margin-top: -.4rem; }
+.reflection figcaption.ink-cap { display: block; margin-top: .5rem; max-width: 78ch; }
+
+/* 19 · Look Again heading: the stress falls on "look" (same face and weight, a thin underline set just below the letters) */
+#h-look .h-stress { font-style: normal; text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .11em; text-decoration-skip-ink: auto; }
+
+/* 20 · accessibility: day numbers on blank days in the date strip meet 4.5:1 contrast (was #9a9a9a, 2.8:1) */
+.day-cell.empty .day-num { color: #767676; }
+
+/* 21 · phones: long reaction names in the matrix ("photographed") wrap inside their column instead of running into the dots */
+@media (max-width: 760px) { .mx-cat { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; min-width: 0; } }
+
+/* 22 · PRE-001: a typed recollection, set apart from the photographed diary excerpt beside it */
+.recollection { margin: .6rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 1px dashed var(--ink); }
+.recollection p { margin: 0; font: 400 16px/1.6 var(--mono); color: var(--ink); max-width: 46ch; }
+.moment-recollection .ink-cap { margin-top: 0; }
+
+/* 23 · phones: the dot key stays in view under the masthead while the map is pinned.
+   Its explanation moves into the text just above the map (shown on phones only), and the
+   stage note goes to the top of the stage, where it may slide away first. */
+.key-flow { display: none; }
+@media (max-width: 760px) {
+  .key-flow { display: block; margin: .8rem 0 0; font: 400 13.5px/1.45 var(--mono); color: var(--ink); max-width: 62ch; }
+  #journey-first .legend .lg-key-text { display: none; }
+  #journey-first .stage-top { flex-direction: column; }
+  #journey-first .stage-top .stage-note { order: -1; }
+}
+
+/* 24 · narrow desktops and tablets (761–1180px): the 1200-unit route maps are scaled down,
+   so their small labels get larger user sizes and stay readable (about 10–11px on screen at 1024) */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .route-h .sec-name { font-size: 13px; }
+  .route-h .end-label { font-size: 13px; }
+  .route-h .bank-label { font-size: 12px; }
+  .route-h .stop-name { font-size: 14.5px; }
+  .route-h .stop-name.small { font-size: 13.5px; }
+  .route-h .river-label, .route-h .mode-label { font-size: 13px; }
+  .route-h .a-count { font-size: 14px; }
+  .route-h .state-text { font-size: 12px; letter-spacing: 0; }
+  .compare-h .c-landmark, .compare-h .c-key-sub, .compare-h .c-looked, .compare-h .sec-name { font-size: 12.5px; }
+  .compare-h .end-label { font-size: 13px; }
+  .compare-h .stop-name.small { font-size: 13.5px; }
+  .compare-h .c-key { font-size: 13px; }
+}

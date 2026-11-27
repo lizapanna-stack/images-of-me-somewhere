@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images of Me, Somewhere</title>
+  <meta name="description" content="A study of my own attention and behaviour on a familiar Budapest route: a 30-day diary of noticing surveillance cameras, and one afternoon of looking for them on purpose.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Images of Me, Somewhere">
+  <meta property="og:description" content="A study of my own attention and behaviour on a familiar Budapest route: a 30-day diary of noticing surveillance cameras, and one afternoon of looking for them on purpose.">
+  <meta property="og:url" content="https://lizapanna-stack.github.io/images-of-me-somewhere/">
+  <meta property="og:image" content="https://lizapanna-stack.github.io/images-of-me-somewhere/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="The opening of Images of Me, Somewhere: the title beside a hand-drawn figure walking along a path under a camera.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lizapanna-stack.github.io/images-of-me-somewhere/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <!-- visual layer, loaded after the base styles -->
+  <!-- IBM Plex Mono and Serif, hosted with the site (SIL Open Font License 1.1, see assets/fonts/OFL.txt) -->
+  <link rel="stylesheet" href="assets/fonts/plex.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <a class="skip" href="#first-pass">Skip to the route</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#top">Images of Me, Somewhere</a>
+    <nav aria-label="Chapters">
+      <a href="#first-pass"><span>02</span> First pass</a>
+      <a href="#diary"><span>03</span> The diary</a>
+      <a href="#look-again"><span>04</span> Look Again</a>
+      <a href="#difference"><span>05</span> The difference</a>
+      <a href="#ending"><span>06</span> Ending</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 01 · Opening -->
+    <section class="opening" aria-labelledby="title">
+      <p class="kicker">AN INTERACTIVE DATA VISUALIZATION BASED ON A PERSONAL FIELD STUDY<br>BUDAPEST · 2026</p>
+      <h1 id="title">Images of Me, <span class="title-break">Somewhere<img class="sketch sketch-walking" src="assets/ink/sketch-walking.png" width="593" height="523" alt="" aria-hidden="true" decoding="async"></span></h1>
+      <p class="lede">For 30 days, I documented the cameras that entered my attention and how I responded to them. Then I returned to my familiar route to work, this time looking on purpose.</p>
+      <p class="lede-3">I was photographing cameras that might have been photographing me.</p>
+      <p class="route-label">My usual route to work · Budapest</p>
+      <div class="route-figure" id="route-opening" aria-hidden="true"></div>
+      <div class="two-keys">
+        <div class="key">
+          <p class="key-num">30 days</p>
+          <p class="key-label">The diary · noticing by chance</p>
+          <p>16 September to 15 October 2026. Whenever I noticed a camera, or remembered one, I logged the moment: where I was, what I was doing, and how I reacted, when I could tell. I logged these moments wherever they happened, and I didn’t travel the route every day.</p>
+        </div>
+        <div class="key">
+          <p class="key-num">1 afternoon</p>
+          <p class="key-label">Looking again · on purpose</p>
+          <p>16 October 2026. I went along the same route and back, deliberately looking for cameras I hadn’t noticed before. I wanted to see what would come into view if I changed how I paid attention. I noted what I found; it was not a census of every camera.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · First pass -->
+    <section class="chapter" id="first-pass" aria-labelledby="h-first">
+      <header class="chapter-head">
+        <p class="chapter-num">02 · First pass</p>
+        <h2 id="h-first" tabindex="-1">What caught my attention</h2>
+        <p class="chapter-lede">Here I walk the route from home to the office. Each dot is one camera record made at a place on it: all 13, whether I was commuting or there for another reason, and however I noticed. The map arranges them by place, although they come from different days.</p>
+        <p class="key-flow">Each record documents a moment when I noticed or remembered a camera. The same camera may appear in multiple records if I noticed or remembered it on different occasions.</p>
+      </header>
+
+      <div class="journey" id="journey-first" data-steps="9">
+        <div class="journey-stage">
+          <div class="stage-top">
+            <div class="legend" id="legend-first"></div>
+            <p class="stage-note">The figure marks where we are in the story, not one continuous trip.</p>
+          </div>
+          <div class="route-window"><div class="route-figure" id="route-first"></div></div>
+          <div class="explorer">
+            <div class="explorer-nav">
+              <button type="button" class="step" id="sec-prev" aria-label="Previous section">←</button>
+              <div class="section-pills" id="section-pills" role="group" aria-label="Go to a route section"></div>
+              <span class="step-count" id="sec-step" aria-hidden="true"></span>
+              <button type="button" class="step" id="sec-next" aria-label="Next section">→</button>
+            </div>
+            <div class="explorer-body" aria-live="polite">
+              <div class="explorer-text">
+                <p class="eyebrow" id="sec-index"></p>
+                <h3 id="sec-name"></h3>
+                <p id="sec-count" class="sec-count"></p>
+                <ul class="entry-list" id="sec-entries"></ul>
+              </div>
+              <div class="strip-wrap">
+                <p class="strip-title"><span>Diary dates</span> 16 Sep – 15 Oct · <span class="strip-key"><i class="sk-lit" aria-hidden="true"></i> this section</span></p>
+                <div class="date-strip" id="date-strip" role="group" aria-label="Diary dates. Select a date to read its camera records."></div>
+                <p class="strip-note" id="strip-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-runway" aria-hidden="true"></div>
+      </div>
+      <p class="figure-note">Schematic: order of places, not distances. Dots sit in the section where I recorded them, not at a camera’s exact position. Scroll to move along the route, or use the arrows and section buttons. Select a dot or a date to read the record.</p>
+
+      <article class="moving" aria-labelledby="h-moving">
+        <img class="sketch sketch-camera" src="assets/ink/sketch-camera.png" width="536" height="829" alt="" aria-hidden="true" decoding="async">
+        <p class="eyebrow">Near home · why several dots can be one camera</p>
+        <h3 id="h-moving">One camera. Three camera records.</h3>
+        <p class="moving-lede">I kept noticing the same camera near home. Each time, something different caught my attention, or I reacted differently.</p>
+        <ol class="moving-steps" id="moving-steps"></ol>
+        <p class="moving-foot">Paraphrased from my diary. The other two records near home, on 7 and 10 October, stay separate dots: my notes don’t link them to this camera.</p>
+      </article>
+    </section>
+
+    <!-- 03 · The diary and my reactions -->
+    <section class="chapter" id="diary" aria-labelledby="h-diary">
+      <header class="chapter-head">
+        <p class="chapter-num">03 · The diary</p>
+        <h2 id="h-diary">Thirty days, twenty-one entries</h2>
+        <p class="chapter-lede">When I started this project, I thought I’d document the cameras I noticed wherever I went in Budapest. As the diary grew, I narrowed the project to one fixed route so I could go back over the same ground and compare what caught my eye in daily life with what I found when I actively looked.</p>
+        <p class="chapter-lede">The diary keeps all 21 camera records from those thirty days. Thirteen were made on the route I eventually chose. The other eight were made elsewhere in Budapest and aren’t included in the comparison with the audit. Select any dot to read the record.</p>
+      </header>
+
+      <div class="legend" id="legend-diary"></div>
+
+      <figure class="calendar-fig">
+        <figcaption><span class="eyebrow">By date</span> A blank day means I recorded nothing that day. It doesn’t mean I saw no cameras or didn’t travel.</figcaption>
+        <div class="calendar" id="calendar"></div>
+        <p class="figure-note">27 September: from this date I also noted the route section and journey at the time of each record.</p>
+      </figure>
+
+      <figure class="matrix-fig">
+        <figcaption><span class="eyebrow">By how I noticed and what happened next</span> One main reaction per record, in the categories I used at the time. A moment under “what I did” could also have come with a feeling.</figcaption>
+        <div class="matrix" id="matrix"></div>
+      </figure>
+
+      <article class="away" aria-labelledby="h-away">
+        <p class="eyebrow">Away from my route</p>
+        <h3 id="h-away">Three moments elsewhere</h3>
+        <p class="away-lede">Eight of the 21 camera records happened away from my route, so they aren’t on the map. Three show the range of what noticing did: someone watching me back, a moment I stopped, and a camera I looked straight into.</p>
+        <ol class="away-list" id="away-list"></ol>
+        <p class="away-foot">Paraphrased from my diary. Places are kept general.</p>
+      </article>
+
+      <article class="elevator" aria-labelledby="h-elevator">
+        <h3 id="h-elevator">Same elevator, two moments</h3>
+        <p class="elevator-lede">Once, I looked up and stopped. This happened before I started keeping the diary. Later, remembering the camera was enough for me to hold back before I started.</p>
+        <div class="elevator-pair">
+          <figure class="moment moment-recollection">
+            <p class="moment-date">1 May 2026 · office elevator</p>
+            <p class="tag tag-dashed">PRE-001 · PRE-STUDY RECOLLECTION</p>
+            <blockquote class="recollection"><p>Picking cereal out of my teeth and practising my work smile. I had completely forgotten there was a camera until I looked up. Stopped immediately and felt self-conscious.</p></blockquote>
+            <p class="ink-cap">A later recollection of an experience from before the study, written down from memory. It is not a diary record from that day and is not one of the 21 camera records.</p>
+            <p class="sequence"><span>I was doing something</span><span aria-hidden="true">→</span><span>looked up</span><span aria-hidden="true">→</span><strong>stopped</strong></p>
+          </figure>
+          <figure class="moment">
+            <p class="moment-date">18 September 2026 · 08:33 · office elevator</p>
+            <p class="tag">E-006 · camera record · day 3 of 30</p>
+            <div class="ink" id="ink-e006"></div>
+            <p class="ink-cap">Photographed excerpt from my original diary. <span class="ink-words">(I did not do anything because I remembered there was a camera.)</span></p>
+            <p class="sequence"><span>remembered the camera</span><span aria-hidden="true">→</span><strong>held back before starting</strong></p>
+          </figure>
+        </div>
+        <p class="elevator-foot">Two moments, not a pattern. Of the 21 records, three show that noticing changed what I did: twice I stopped or held back, and once I stopped to inspect the camera.</p>
+      </article>
+    </section>
+
+    <!-- 04 · Look Again -->
+    <section class="chapter look" id="look-again" aria-labelledby="h-look">
+      <figure class="reflection">
+        <div class="ink" id="ink-e016"></div>
+        <figcaption class="ink-cap">Photographed excerpt from my original diary: camera record E-016, 1 October, at the Nyugati pályaudvar tram stop. <span class="ink-words">(I was just waiting for the tram. I’d never noticed a camera at any of these stops before. Now I keep spotting them without even meaning to. Is that still noticing by chance?)</span></figcaption>
+      </figure>
+
+      <div class="look-gate" id="look-gate">
+        <p class="chapter-num">04 · Look Again</p>
+        <h2 id="h-look" tabindex="-1">I went back to <em class="h-stress">look</em> for cameras.</h2>
+        <p class="gate-body">For thirty days, I wrote down the moments when a camera caught my eye as I went about my day. That told me what I happened to notice. It couldn’t tell me what I’d passed without seeing. On 16 October, I went back along the same route and looked for cameras on purpose.</p>
+        <p class="gate-instruction" id="gate-instruction">Select Look Again to see what I found when I actively looked. This opens the audit and continues the story.</p>
+        <button type="button" class="look-button" id="look-button" aria-describedby="gate-instruction" aria-controls="audit-story">Look Again <span aria-hidden="true">→</span></button>
+        <p class="sr" id="look-status" aria-live="polite"></p>
+      </div>
+
+      <div class="audit-story" id="audit-story">
+      <header class="audit-start">
+        <p class="eyebrow">16 October 2026 · the audit</p>
+        <h3 id="h-audit" tabindex="-1">What I found when I looked</h3>
+      </header>
+
+      <div class="journey journey-look" id="journey-look" data-steps="10">
+        <div class="journey-stage">
+          <div class="stage-top">
+            <div class="legend" id="legend-look"></div>
+            <p class="stage-note">Only what I found on 16 October, revealed as I reach each section.</p>
+          </div>
+          <div class="route-window"><div class="route-figure" id="route-look"></div></div>
+          <div class="explorer look-panel">
+            <div class="explorer-nav">
+              <button type="button" class="step" id="look-prev" aria-label="Previous section">←</button>
+              <span class="step-count wide" id="look-step"></span>
+              <button type="button" class="step" id="look-next" aria-label="Next section">→</button>
+              <span class="look-tally" id="look-tally"></span>
+            </div>
+            <div class="explorer-body look-body" aria-live="polite">
+              <div class="explorer-text">
+                <h3 id="look-name"></h3>
+                <p class="sec-count" id="look-diary"></p>
+              </div>
+              <div class="look-recorded">
+                <p class="eyebrow" id="look-rec-label">What I recorded on 16 October</p>
+                <div id="look-recorded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-runway" aria-hidden="true" hidden></div>
+      </div>
+      <p class="figure-note">Schematic. Marks sit under the section where I recorded them. No exact camera positions.</p>
+
+      <div class="audit-explained" id="audit-explained">
+        <h3 class="audit-h">The 14 groups I recorded</h3>
+        <p class="audit-how">Each of the 70 cameras belongs to one of these 14 groups. Open the list and select a group to see what I noted there. The group links in the journey above open the same details.</p>
+        <details class="audit-all">
+          <summary>All 14 groups, as a list</summary>
+          <ul class="audit-list" id="audit-list" aria-label="All 14 audit groups"></ul>
+        </details>
+      </div>
+
+      <article class="tram" id="tram" aria-labelledby="h-tram">
+        <div class="tram-head">
+          <p class="eyebrow">Tram 4/6 · both directions</p>
+          <h3 id="h-tram">Counting cameras from the tram</h3>
+          <p class="tram-intro">For this part of the audit, I counted cameras from inside tram 4/6 between Mechwart liget and Nyugati pályaudvar. The diagram shows what I could see from the tram in each direction. On the way out, I recorded counts by stretch. On the way back, I recorded only a total.</p>
+        </div>
+        <div class="tram-graphic" id="tram-graphic"></div>
+        <p class="tram-foot">One tick is one camera. Because I kept only one total on the return ride, those 25 have no recorded positions. This is one part of the audit, not a map of every camera.</p>
+      </article>
+      </div>
+    </section>
+
+    <!-- 05 · 13 and 70 -->
+    <section class="chapter difference" id="difference" aria-labelledby="h-diff">
+      <header class="chapter-head">
+        <p class="chapter-num">05 · The difference</p>
+        <h2 id="h-diff">What I noticed by chance and what I found by looking</h2>
+        <p class="chapter-lede">Same route, two ways of paying attention. Over thirty days, I recorded the moments when a camera caught my eye. On 16 October, I went back and searched for them. The diary counts camera records. The audit counts distinct cameras.</p>
+      </header>
+
+      <div class="numbers">
+        <div class="number">
+          <p class="big" aria-hidden="true">13</p>
+          <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Camera records</strong></p>
+          <p class="method">Moments on my route, over 30 days, when I noticed or remembered a camera. A camera could appear in more than one record.</p>
+        </div>
+        <div class="number">
+          <p class="big" aria-hidden="true">70</p>
+          <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Cameras</strong></p>
+          <p class="method">Distinct cameras I hadn’t noticed before, recorded on the afternoon of 16 October while deliberately looking. Not a count of every camera on the route.</p>
+        </div>
+        <div class="number-split">
+          <div class="entry-split" id="entry-split"></div>
+          <p>Each dot is one camera record. A dot is not a separate camera.</p>
+        </div>
+      </div>
+
+      <figure class="compare">
+        <div class="compare-graphic" id="compare"></div>
+        <p class="compare-read" id="compare-read"></p>
+        <figcaption class="compare-cap">The same route, with both records on it for the first time. One dot is one camera record, and several records can be about the same camera. One tick is one camera I recorded during the audit. The two totals count different things: 13 is not a share of 70, and the gap between them is not a number of missed cameras.</figcaption>
+      </figure>
+
+      <details class="records-details">
+        <summary>The same records as a table</summary>
+        <div class="records-table" id="records" role="table" aria-label="Camera records and audit cameras by route section"></div>
+      </details>
+    </section>
+
+    <!-- 06 · Ending -->
+    <section class="ending" id="ending" aria-labelledby="h-end">
+      <h2 id="h-end" class="sr">Ending</h2>
+      <p class="ending-first">This project began with cameras.<br>It became a study of attention.</p>
+      <p class="closing-red">What we fail to notice is still there.<br>Sometimes, it is already looking at us.</p>
+      <p class="ending-last">I can photograph a camera. I cannot see the images it may have made of me.</p>
+      <div class="after">
+        <a class="essay-link" id="essay-link" href="#" target="_blank" rel="noopener noreferrer">Read the essay behind this project: “Smile, you’re on camera”, Punkt, 2026 <span aria-hidden="true">↗</span></a>
+        <details class="methods">
+          <summary>Notes and methods</summary>
+          <div class="methods-body">
+            <h3>The diary</h3>
+            <p>16 September to 15 October 2026. Each camera record documents a moment when I noticed or remembered a surveillance camera. 21 records on 13 of the 30 days. 13 records were made at places on my route, 8 elsewhere. Only 5 of the 13 happened on a standard commute; the rest happened while I was nearby for other reasons. How I noticed: 14 accidental, 6 expected or remembered, 1 active scanning. Reactions use the categories I recorded at the time. From 27 September I also noted the route section and journey at the time of each record.</p>
+            <h3>The afternoon of 16 October</h3>
+            <p>I went out along the route and back, looking for surveillance cameras I hadn’t noticed before. I recorded 70 distinct cameras in 14 groups. Cameras already in my diary were not counted again. On the tram I looked out of the right-hand window both ways: 21 going out (7 before Margaret Bridge, 1 on it, 13 on the Pest side) and 25 coming back, recorded as one total for the whole stretch. Four cameras belong either near home or on the walk to Mechwart liget; I can’t place them in one section. It was not a census of every camera on the route.</p>
+            <h3>What the afternoon doesn’t cover</h3>
+            <p>On the way back, I documented only the tram stretch. The rest of my way back is not documented, so it is neither a zero nor part of the 70. At the Nyugati pályaudvar transfer, inside the M3 train, and inside the elevator cabin I looked and found nothing new. That does not mean there were no cameras there.</p>
+            <h3>The elevator</h3>
+            <p>There is a camera inside the elevator cabin and a separate one in the small lobby outside it. Camera record E-013 was made in the elevator area and is not confirmed as either.</p>
+            <h3>What this doesn’t show</h3>
+            <p>Exact camera positions, whether any camera was working or recording, and whether an image of me exists. “In frame?” in a record is my own guess at the time.</p>
+            <h3>Privacy</h3>
+            <p>The site uses a reduced dataset. My home address and the names of places near my home are left out, and places away from the route are kept general. Short texts about what I was doing and what happened are paraphrases of my diary; the handwritten passages are mine.</p>
+          </div>
+        </details>
+      </div>
+      <div class="rewind">
+        <p class="rewind-line" id="rewind-line">Take the same route again. See what catches your eye this time.</p>
+        <button type="button" class="rewind-btn" id="rewind" aria-describedby="rewind-line"><svg class="rewind-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6 4 12l7 6M20 6l-7 6 7 6"/></svg>Look, once again</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <form method="dialog" class="detail-close-form"><button class="detail-close" aria-label="Close">×</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+<script>
+  /* when the web fonts arrive, let the route engine re-measure through its own resize handler */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { window.dispatchEvent(new Event('resize')); });
+</script>
+</body>
+</html>
