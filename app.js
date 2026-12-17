@@ -235,9 +235,12 @@
     // (which takes the remaining space) keeps one size through all three states.
     J.measure = () => {
       const ex = $('.explorer', stage); if (!ex) return;
+      // the legend changes its items between states: keep the height of its fullest state, so the map never moves
+      const lg = $('.legend', stage); if (lg) lg.style.height = '';
       ex.style.minHeight = '';
-      let max = 0;
-      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); }
+      let max = 0, lmax = 0;
+      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); if (lg) lmax = Math.max(lmax, lg.getBoundingClientRect().height); }
+      if (lg && lmax) lg.style.height = `${Math.ceil(lmax)}px`;
       // the busiest date in the filter (16 September, five records) needs its room too
       const keep = state.date; state.date = null; cfg.onStep(J, 0, true); setDate('2026-09-16'); max = Math.max(max, ex.offsetHeight); state.date = keep; $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterDay === keep)));
       ex.style.minHeight = `${Math.ceil(max)}px`;
@@ -619,6 +622,7 @@
     $$('.rs-btn').forEach((b) => { if (b.dataset.stateGo !== 'first') b.classList.toggle('locked', !on); });
     $$('.masthead nav a').forEach((a) => { const locked = !on && isLockedTarget(a.getAttribute('href')); a.classList.toggle('nav-locked', locked); if (locked) a.setAttribute('aria-describedby', 'gate-instruction'); else a.removeAttribute('aria-describedby'); });
     route.reserve();
+    if (typeof lensUpdate === 'function') requestAnimationFrame(lensUpdate);
   }
   function isLockedTarget(hash) {
     if (!hash || hash.charAt(0) !== '#' || hash.length < 2) return false;
@@ -688,11 +692,12 @@
 
   // One key for the figure. Each state shows the marks it uses; once explained, a mark keeps its meaning.
   function routeLegend() {
-    const it = (states, glyph, text) => `<li data-in="${states}">${glyph} <span>${text}</span></li>`;
+    const it = (states, glyph, text, cls) => `<li data-in="${states}"${cls ? ` class="${cls}"` : ''}>${glyph} <span>${text}</span></li>`;
     return `<ul>${[
       it('first gate look', '<span class="lg-walker" aria-hidden="true"></span>', 'me<span class="lg-long">, moving along the route</span>'),
       it('first gate diff', '<span class="lg-dot on-route" aria-hidden="true"></span>', 'camera record'),
       it('first gate diff', '<span class="lg-dot on-route action" aria-hidden="true"></span>', 'noticing changed what I did'),
+      it('look', '<span class="lg-dot on-route faded" aria-hidden="true"></span>', 'faded: camera record from my diary'),
       it('look diff', '<span class="lg-tick" aria-hidden="true"><i></i></span>', 'one camera<span class="lg-long"> found on 16 Oct</span>'),
       it('look diff', '<span class="lg-tick unresolved" aria-hidden="true"><i></i></span>', 'dashed: not placed'),
       it('look diff', '<span class="lg-tick loose" aria-hidden="true"><i></i></span>', 'loose: location not recorded'),
@@ -702,7 +707,7 @@
   $('#legend-route').innerHTML = routeLegend();
   $('#legend-diary').innerHTML = '<ul><li><span class="lg-dot on-route" aria-hidden="true"></span> <span>Camera record on my route</span></li><li><span class="lg-dot elsewhere" aria-hidden="true"></span> Camera record outside the study route</li><li><span class="lg-dot on-route action" aria-hidden="true"></span> noticing changed what I did</li></ul>';
 
-  function setMast() { document.documentElement.style.setProperty('--mast', `${$('.masthead').offsetHeight}px`); }
+  function setMast() { document.documentElement.style.setProperty('--mast', `${$('.masthead').getBoundingClientRect().height}px`); }
   function renderAll() { setMast(); route.render(); setLayer(state.layer || 'b'); markSelected(); }
   renderPills(); renderStrip(); renderMoving(); renderAway(); renderMatrix(); renderAuditList(); renderRecords();
   renderInk('e006', '#ink-e006'); renderInk('e016', '#ink-e016');
@@ -710,8 +715,34 @@
   // A direct link into a locked part lands on the turn instead.
   if (isLockedTarget(location.hash)) requestAnimationFrame(() => toGate());
 
+  /* ----- the ending: the photograph opens around the opening's circle ----- */
+  // The circle and the lens keep one position and one size; only the visible area around them grows.
+  const lens = { wrap: $('#lens-reveal'), lx: 0.5188, ly: 0.5022, ld: 0.0311 };
+  lens.frame = $('.lens-frame', lens.wrap); lens.stage = $('.lens-stage', lens.wrap);
+  lens.wrap.classList.add('lens-on');
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const smooth = (v) => v * v * (3 - 2 * v);
+  function lensUpdate() {
+    if (lens.wrap.closest('[hidden]')) return;
+    const run = lens.wrap.offsetHeight - lens.stage.offsetHeight;
+    const p = run > 0 ? clamp01((mastH() - lens.wrap.getBoundingClientRect().top) / run) : 1;
+    const w = lens.frame.clientWidth, h = lens.frame.clientHeight, rl = lens.ld * w / 2;
+    const cx = lens.lx * w, cy = lens.ly * h, far = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, h - cy), Math.hypot(w - cx, h - cy));
+    // hold the circle alone, then open: the radius grows geometrically, so each stretch of scroll adds a similar amount of the room
+    const a = reduceMotion() ? (p > 0.35 ? 1 : 0) : smooth(clamp01((p - 0.14) / 0.6));
+    const end = far * 1.25, r = rl * Math.pow(end / rl, a), soft = (r - rl) * 0.55;
+    const st = lens.wrap.style;
+    st.setProperty('--r', `${r.toFixed(2)}px`); st.setProperty('--r2', `${(r + soft).toFixed(2)}px`);
+    // the circle drawn by the page gives way to the lens in the photograph, in the same place, once the room around it is visible
+    st.setProperty('--dot', String(reduceMotion() ? (a ? 0 : 1) : 1 - clamp01((r / rl - 3) / 4)));
+    const words = reduceMotion() ? (p > 0.35 ? 1 : 0) : clamp01((p - 0.8) / 0.12);
+    st.setProperty('--words', words.toFixed(3)); st.setProperty('--words-vis', words > 0 ? 'visible' : 'hidden');
+  }
+  lensUpdate();
+
   let raf = 0;
-  window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; route.update(); }); }, { passive: true });
+  window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; route.update(); lensUpdate(); }); }, { passive: true });
+  window.addEventListener('resize', lensUpdate);
   let lastNarrow = isNarrow();
   window.addEventListener('resize', () => { setMast(); const n = isNarrow(); if (n !== lastNarrow) { lastNarrow = n; renderAll(); } else route.reserve(); });
   // Test hooks
@@ -734,4 +765,5 @@
     firstPanel: $('#sec-name').textContent, lookPanel: $('#look-name').textContent, count: $('#look-count').textContent
   });
   window.IOMS_GO = (i) => route.goto(i);
+  window.IOMS_LENS = () => { lensUpdate(); return { r: lens.wrap.style.getPropertyValue('--r'), dot: lens.wrap.style.getPropertyValue('--dot'), words: lens.wrap.style.getPropertyValue('--words') }; };
 })();
