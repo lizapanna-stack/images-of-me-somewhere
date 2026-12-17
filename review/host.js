@@ -14,7 +14,24 @@
   const alt = opp && opp.alts.find((a) => a.id === vid);
   const root = document.documentElement;
   root.classList.add('rv', `rv-${mode}`, `rv-alt-${vid}`);
-  root.dataset.rvAlt = alt ? `${opp.id.toUpperCase()} · ${alt.id.slice(-1).toUpperCase()} · ${alt.name}` : 'current';
+  root.dataset.rvAlt = alt ? `${opp.id.toUpperCase()} · ${alt.tab || alt.id.slice(-1).toUpperCase()} · ${alt.name}` : 'current';
+
+  /* Scroll containment: inside the review page this document is an iframe. Scrolling into view and focusing
+     must move only this document, never the review page around it. */
+  if (window.parent !== window) {
+    const scrollWin = (el, block) => {
+      const r = el.getBoundingClientRect(), mast = parseFloat(getComputedStyle(root).getPropertyValue('--mast')) || 0;
+      if (block !== 'center' && r.top >= mast && r.bottom <= innerHeight) return;
+      const top = block === 'center' ? r.top + scrollY - (innerHeight - r.height) / 2 : r.top + scrollY - mast - 28;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+    };
+    Element.prototype.scrollIntoView = function (o) { scrollWin(this, o && typeof o === 'object' ? o.block : 'start'); };
+    Element.prototype.scrollIntoViewIfNeeded = function () { scrollWin(this, 'nearest'); };
+    const focus = HTMLElement.prototype.focus, sfocus = SVGElement.prototype.focus;
+    HTMLElement.prototype.focus = function (o) { const keep = o && o.preventScroll; focus.call(this, { preventScroll: true }); if (!keep && this.isConnected) scrollWin(this, 'nearest'); };
+    if (sfocus) SVGElement.prototype.focus = function (o) { const keep = o && o.preventScroll; sfocus.call(this, { preventScroll: true }); if (!keep && this.isConnected) scrollWin(this, 'nearest'); };
+    root.style.overscrollBehavior = 'contain';
+  }
 
   const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.body.appendChild(s); });
   const css = (href) => new Promise((res) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = res; l.onerror = res; document.head.appendChild(l); });
@@ -92,13 +109,14 @@
   // 4. fonts, then let the route engine re-measure; open the audit where the opportunity lies beyond it
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   window.dispatchEvent(new Event('resize'));
-  if (opp && opp.open) document.getElementById('look-button').click();
+  const openAudit = alt && alt.open !== undefined ? alt.open : opp && opp.open;
+  if (openAudit) document.getElementById('look-button').click();
   function scrollTo(t, smooth) {
     const mast = parseFloat(getComputedStyle(root).getPropertyValue('--mast')) || 0;
     window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - mast - 28), behavior: smooth ? 'smooth' : 'instant' });
   }
-  const target = opp && document.querySelector(q.get('go') || opp.anchor);
-  await new Promise((r) => setTimeout(r, opp && opp.open ? 700 : 120));
+  const target = opp && document.querySelector(q.get('go') || (alt && alt.anchor) || opp.anchor);
+  await new Promise((r) => setTimeout(r, openAudit ? 1100 : 120));
   if (target) scrollTo(target, false);
   root.classList.add('rv-ready');
   window.RV_HOST = {
@@ -112,7 +130,8 @@
       const all = Array.from(document.querySelectorAll(`[data-rv-t="${t}"]`));
       const n = all.find((x) => { const r = x.getBoundingClientRect(); return r.width > 2 && r.height > 2; });
       if (!n) return all.length ? 'hidden' : false;
-      n.scrollIntoView({ block: 'center', behavior: 'auto' });
+      const r = n.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, r.top + window.scrollY - (innerHeight - r.height) / 2), behavior: 'instant' });
       n.classList.remove('rv-flash'); void n.offsetWidth; n.classList.add('rv-flash');
       return true;
     }

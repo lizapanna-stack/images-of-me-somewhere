@@ -691,3 +691,7 @@ Forensic Architecture · ongoing · Research agency · method
 **Where we found no strong precedent.** We found no established project that shows a personal dataset's **scope narrowing** (a study that changes what it records part-way through) as part of the visualization. O5 combines two general ideas instead: one record that stays itself across views (Yau), and no line where nothing was recorded (Datawrapper's guidance on gaps). This is stated here so it is not presented as an established technique.
 
 **Not cited.** The claim that Nicholas Felton's 2010 Annual Report drew on his father's records could not be confirmed in this round and is not used.
+
+## Round 3 · focused on 6, 9, 10 and 11 (V3)
+
+The references, the mechanism taken from each and the verification status are in [V3.md §6](V3.md#6-focused-research-round-3-6-9-10-11). Two new works were added to the catalog: Rauschenberg, *Erased de Kooning Drawing* (SFMOMA), for 6 B; and Whiteread, *House* (Artangel, Tate), for 6 A and 6 C. Two new papers were added: Song & Szafir 2019, on drawing missing values as missing, for 8 and 9; and Gleicher et al. 2011, on comparison by juxtaposition, superposition and explicit encoding, for 10. Where only search summaries could be reached from this environment, V3.md says so.

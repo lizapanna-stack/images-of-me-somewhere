@@ -1,4 +1,6 @@
-/* Word counts for review/INTEGRATED.md. Serve the repository root (python3 -m http.server 8765), then: node review/wordcount.js
+/* Word counts for review/INTEGRATED.md and review/V3.md. Serve the repository root (python3 -m http.server 8765), then:
+   node review/wordcount.js                      (V2: o=int, inta,intb,intc)
+   node review/wordcount.js v3 v3,v3o9b,v3o11b   (V3 and the alternatives that change the count)
    Counts visible text only, by chapter: prose, headings, data labels, interaction instructions; and the text that changes per step. */
 const { chromium } = require('playwright');
 const CH = [['01 Opening', '.opening'], ['02 First pass', '#first-pass'], ['03 Diary', '#diary'], ['04 Look Again', '#look-again'], ['05 Difference', '#difference'], ['06 Ending', '#ending']];
@@ -10,8 +12,8 @@ async function count(p) {
     const cat = (el) => {
       if (el.closest('summary, .card-go, .look-button, .rewind-btn, .rv-btn, .link-btn, #gate-instruction, a.essay-link, .eb-go')) return 'instr';
       if (el.closest('h1, h2, h3')) return 'head';
-      if (el.closest('.ms-text, .away-title, .rv-cap, .rv-diary-notes')) return 'prose';
-      if (el.closest('svg, button, .legend, .key-num, .key-label, .eyebrow, .chapter-num, .tag, .moment-date, .strip-title, .date-strip, .calendar, .matrix, .entry-split, .big, .unit, .rv-keyunit, .ms-meta, .ms-top, .away-tag, .ms-note, .lg-key-label, .route-label, .kicker, .es-sum, .rv-pair figcaption, .tally')) return 'label';
+      if (el.closest('.ms-text, .away-title, .rv-cap, .rv-diary-notes, .rv3-lg-foot, .rv3-lg-rule, .rv3-layer-cap, .rv3-reg, .rv3-keyB, .rv3-infer')) return 'prose';
+      if (el.closest('svg, button, .legend, .key-num, .key-label, .eyebrow, .chapter-num, .tag, .moment-date, .strip-title, .date-strip, .calendar, .matrix, .entry-split, .big, .unit, .rv-keyunit, .ms-meta, .ms-top, .away-tag, .ms-note, .lg-key-label, .route-label, .kicker, .es-sum, .rv-pair figcaption, .tally, .rv-keyline, .rv3-sub, .rv3-count, .rv3-lg, .rv3-ledger > figcaption .eyebrow')) return 'label';
       return 'prose';
     };
     const out = {};
@@ -50,9 +52,10 @@ async function dynamic(p) {
 }
 (async () => {
   const b = await chromium.launch(); const res = {};
-  for (const [w, tag] of [[1440, 'desktop'], [390, 'phone']]) for (const v of ['current', 'inta', 'intb', 'intc']) {
+  const O = process.argv[2] || 'int', VS = ['current'].concat((process.argv[3] || 'inta,intb,intc').split(','));
+  for (const [w, tag] of [[1440, 'desktop'], [390, 'phone']]) for (const v of VS) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
-    await p.goto(`http://localhost:8765/review/site.html?o=int&v=${v}&m=${v === 'current' ? 'current' : 'result'}`); await p.waitForSelector('.rv-ready');
+    await p.goto(`http://localhost:8765/review/site.html?o=${O}&v=${v}&m=${v === 'current' ? 'current' : 'result'}`); await p.waitForSelector('.rv-ready');
     await p.evaluate(() => document.getElementById('look-button').click()); await p.waitForTimeout(1000);
     res[`${tag}:${v}`] = { static: await count(p), dyn: await dynamic(p) };
     await p.close();
@@ -60,5 +63,5 @@ async function dynamic(p) {
   await b.close();
   
   for (const [k, r] of Object.entries(res)) { const t = Object.values(r.static).reduce((a, x) => ({ prose: a.prose + x.prose, head: a.head + x.head, label: a.label + x.label, instr: a.instr + x.instr }), { prose: 0, head: 0, label: 0, instr: 0 }); console.log(k.padEnd(16), JSON.stringify(t), JSON.stringify(r.dyn)); }
-  for (const [name] of CH) console.log(name.padEnd(14), ['current', 'inta', 'intb', 'intc'].map((v) => { const x = res['desktop:' + v].static[name]; return `${v}: p${x.prose} h${x.head} l${x.label} i${x.instr}`; }).join(' | '));
+  for (const [name] of CH) console.log(name.padEnd(14), VS.map((v) => { const x = res['desktop:' + v].static[name]; return `${v}: p${x.prose} h${x.head} l${x.label} i${x.instr}`; }).join(' | '));
 })();

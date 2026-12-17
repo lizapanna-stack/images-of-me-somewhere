@@ -199,6 +199,22 @@ window.RV_CATALOG = (function () {
       principle: 'The opening can show the route being assembled from records, rather than describing it.',
       not: 'No following, no photographs of people.'
     },
+    rauschenberg: {
+      title: 'Erased de Kooning Drawing', maker: 'Robert Rauschenberg', year: '1953', kind: 'Drawing, erased · SFMOMA collection (98.298)',
+      links: [['SFMOMA essay and research materials', 'https://www.sfmoma.org/artwork/98.298/essay/erased-de-kooning-drawing/'], ['SFMOMA: Rauschenberg’s accounts of the making', 'https://www.sfmoma.org/artwork/98.298/research-materials/document/EDeK_98.298_047/']],
+      what: 'Rauschenberg asked de Kooning for a drawing in order to erase it. The erased sheet, with a label lettered by Jasper Johns, is the work. SFMOMA’s infrared study (2010) shows traces of the figures underneath.',
+      mechanism: 'An act that removes leaves a record of the removal. Absence is not blank: it is a documented, bounded event, and the label states what the sheet held.',
+      principle: 'For 6 B: the withheld action leaves no trace of its own; the only mark on its line is the record of not doing it.',
+      not: 'No erasure effect, no smudged or rubbed graphics.'
+    },
+    whiteread: {
+      title: 'House', maker: 'Rachel Whiteread', year: '1993', kind: 'Sculpture · Artangel commission, London',
+      links: [['Artangel: House', 'https://www.artangel.org.uk/house'], ['Tate: Rachel Whiteread exhibition guide', 'https://www.tate.org.uk/whats-on/tate-britain/rachel-whiteread/exhibition-guide']],
+      what: 'A concrete cast of the inside of a terraced house in east London, made before the walls were removed. It stood for about 80 days (25 October 1993 – 11 January 1994).',
+      mechanism: 'Negative space is made solid and precise. The empty interior, never seen as a thing, becomes the object; its edges are exact.',
+      principle: 'For 6 A and 6 C: the empty zone before the moment is drawn with the same exact edges as the filled one, so the reader reads it as a shape, not as missing data.',
+      not: 'No casting, solids or architectural imagery.'
+    },
     fa: {
       title: 'Synchronisation (methodology)', maker: 'Forensic Architecture', year: 'ongoing', kind: 'Research agency · method',
       links: [['FA methodology: synchronisation', 'https://forensic-architecture.org/methodology/synchronisation'], ['FA methodology: situated testimony', 'https://forensic-architecture.org/methodology/situated-testimony']],
@@ -216,6 +232,8 @@ window.RV_CATALOG = (function () {
     segel: ['Segel & Heer 2010, Narrative Visualization', 'https://homes.cs.washington.edu/~jheer/files/narrative.pdf'],
     hullman: ['Hullman & Diakopoulos 2011, Visualization Rhetoric', 'https://mucollective.northwestern.edu/files/2011-VisRhetoric-InfoVis.pdf'],
     bostock: ['Bostock, Object Constancy', 'https://bost.ocks.org/mike/constancy'],
+    songszafir: ['Song & Szafir 2019, Where’s My Data? Evaluating Visualizations with Missing Data (IEEE TVCG 25:1)', 'https://cmci.colorado.edu/visualab/MissingData'],
+    gleicher: ['Gleicher et al. 2011, Visual comparison for information visualization (Information Visualization 10:4)', 'https://par.nsf.gov/servlets/purl/10062070'],
     simons: ['Simons & Chabris 1999, Gorillas in our midst (Perception 28)', 'https://journals.sagepub.com/doi/10.1068/p281059']
   };
 
@@ -275,6 +293,83 @@ window.RV_CATALOG = (function () {
     ['intb', 'Integrated · ending 2', 2, 'The same page. Ending 2 drops "This project began with cameras. It became a study of attention." (a summary) and keeps the red couplet, the composition and the last sentence.'],
     ['intc', 'Integrated · ending 3', 3, 'The same page. Ending 3 keeps only the composition and her last sentence: "I can photograph a camera. I cannot see the images it may have made of me."']
   ];
+
+  /* ---------- V3: the integrated narrative after the author's selections ----------
+     c = only when this alternative of 6, 9 or 11 is in view */
+  const V3_REPLACES = [
+    // 01 · A refined: the dates and what the strips show move into the strips; her method sentence and voice stay
+    { o: 'o1', t: 'T9', sel: K1, text: '16 September to 15 October 2026.' },
+    { o: 'o1', t: 'T11', sel: K1, text: ' I logged these moments wherever they happened, and I didn’t travel the route every day.' },
+    { o: 'o1', t: 'T14', sel: K2, text: '16 October 2026.' },
+    { o: 'o1', t: 'T15', sel: K2, text: ' I went along the same route and back, deliberately looking for cameras I hadn’t noticed before.' },
+    // 02 · O2 and O3: the live site, unchanged
+    // one camera, three records: the drawing becomes the source of the three lines
+    { o: 'o4', t: 'T42–43', sel: '.moving .moving-lede', el: true },
+    { o: 'o4', t: 'T45', sel: '.moving .moving-foot', text: ' The other two records near home, on 7 and 10 October, stay separate dots: my notes don’t link them to this camera.' },
+    { o: 'o4', t: 'drawing', sel: '.moving .sketch-camera', el: true },
+    // 03 · the ledger takes the calendar's place; its caption and the 27 Sep note move into the ledger
+    { o: 'o5', t: 'calendar', sel: '#diary .calendar-fig', el: true },
+    // elevator
+    { o: 'o6', t: 'T71', sel: '.elevator .elevator-lede', text: ' Later, remembering the camera was enough for me to hold back before I started.' },
+    { o: 'o6', c: ['a', 'c'], t: 'T79', sel: '.moment-recollection .sequence', el: true },
+    { o: 'o6', c: ['a', 'c'], t: 'T84', sel: '.elevator-pair .moment:nth-child(2) .sequence', el: true },
+    // 04 · the gate: one sentence with its subject, the fold, the button
+    { o: 'o7', t: 'T94', sel: '.gate-body', text: 'For thirty days, I wrote down the moments when a camera caught my eye as I went about my day. ' },
+    { o: 'o7', t: 'T95–96', sel: '.gate-body', text: 'That told me what I happened to notice. It couldn’t tell me what I’d passed without seeing.', with: 'My diary recorded what I noticed, not what I missed.' },
+    { o: 'o7', t: 'T97', sel: '.gate-body', text: ' On 16 October, I went back along the same route and looked for cameras on purpose.' },
+    { o: 'o7', t: 'T98–99', sel: '#gate-instruction', el: true },
+    // the audit: a ruler replaces the running sentence
+    { o: 'o8', t: 'tally', sel: '#look-tally', re: 'Revealed so far: .*' },
+    { o: 'o8', t: 'T106', sel: '#journey-look .stage-note', el: true },
+    { o: 'o8', t: '×3 panel', sel: '#look-recorded', text: ' That doesn’t mean there was no camera.' },
+    // tram
+    { o: 'o9', c: ['a'], t: 'T120–128', sel: '#tram', el: true },
+    { o: 'o9', c: ['b'], t: 'T124–125', sel: '.tram-intro', text: ' On the way out, I recorded counts by stretch. On the way back, I recorded only a total.' },
+    { o: 'o9', c: ['b'], t: 'T126–127', sel: '.tram-foot', text: 'One tick is one camera. Because I kept only one total on the return ride, those 25 have no recorded positions. ' },
+    { o: 'o9', c: ['b'], t: 'diagram', sel: '#tram-graphic', el: true },
+    // 05 · the difference
+    { o: 'o10', t: 'T134–135', sel: '#difference .chapter-lede', text: ' The diary counts camera records. The audit counts distinct cameras.' },
+    { o: 'o10', t: 'T139', sel: '.numbers .number:nth-child(1) .method', text: ' A camera could appear in more than one record.' },
+    { o: 'o10', t: 'split', sel: '#entry-split', el: true },
+    { o: 'o10', t: 'T150–151', sel: '.number-split > p', el: true }
+  ];
+  const V3_ALTS = [
+    { id: 'v3', tab: 'V3', name: 'The whole page', choice: { o6: 'a', o9: 'a', o11: 'a' }, anchor: '.opening', open: false,
+      idea: 'The whole page with your selections: 1 A refined; 2 and 3 as on the live site; 4 A with the drawing as the source; 5 B refined; 7 A corrected; 8 A; 10 A strengthened. For 6, 9 and 11 it shows the first new alternative; the tabs after it show each alternative in place.' },
+    { id: 'v3o6a', tab: '6 A', name: 'Aligned on the moment', choice: { o6: 'a', o9: 'a', o11: 'a' }, anchor: '.elevator', open: false,
+      idea: 'Both moments are aligned on one dotted rule: the moment the camera came to mind. 1 May: a line already under way, with no beginning, ends at the rule. 18 Sep: nothing before the rule. After it, both are empty. The difference between interruption and anticipation lies entirely before the moment.' },
+    { id: 'v3o6b', tab: '6 B', name: 'The only mark', choice: { o6: 'b', o9: 'a', o11: 'a' }, anchor: '.elevator', open: false,
+      idea: 'Each column gets a line for what I did, at the same height. On 1 May it is under way and stops; the account below it was written later. On 18 Sep the line holds no action, only my handwriting: the record is the one mark the withheld action left.' },
+    { id: 'v3o6c', tab: '6 C', name: 'Words in register', choice: { o6: 'c', o9: 'a', o11: 'a' }, anchor: '.elevator', open: false,
+      idea: 'No drawn marks. The two existing sequences are set in one table, aligned on "the moment". Under "before", 1 May has "I was doing something"; 18 Sep has white space. The empty cell is the action that never began.' },
+    { id: 'v3o9a', tab: '9 A', name: 'Into the audit', choice: { o6: 'a', o9: 'a', o11: 'a' }, anchor: '#journey-look', open: true,
+      idea: 'No tram section. Its essentials go into the audit route: the three outbound stretches are already there, and at the last step the 25 counted coming back appear as one boxed count under a bracket over the whole tram stretch, with "rest of the way back: not recorded". The ruler above carries the same. G-007 to G-010 still open their records.' },
+    { id: 'v3o9b', tab: '9 B', name: 'Counted, and knowing where', choice: { o6: 'a', o9: 'b', o11: 'a' }, anchor: '#tram', open: true,
+      idea: 'One track, drawn once. Both rides were counted from the right-hand window, so they faced opposite sides of the street: going out above the track, coming back below (an inference, labelled as such). A bracket under each count shows how precisely I know where: three short brackets going out, one bracket for the whole stretch coming back. The 25 sit in a dashed field, “somewhere along the whole stretch”.' },
+    { id: 'v3o11a', tab: '11 A', name: 'Inside its view', choice: { o6: 'a', o9: 'a', o11: 'a' }, anchor: '#ending', open: true,
+      idea: 'My drawing of a camera, small, beside the last sentence. Two hairlines open from its lens. The only thing inside its field is the sentence: "I cannot see the images it may have made of me."' },
+    { id: 'v3o11b', tab: '11 B', name: 'Two directions', choice: { o6: 'a', o9: 'a', o11: 'b' }, anchor: '#ending', open: true,
+      idea: 'Two lines between "me" and "the cameras". From me to them, a solid arrow that arrives and carries the site’s rings and ticks: what I recorded. From them to me, a dotted line that ends before it reaches me: what they may have recorded, out of my reach.' },
+    { id: 'v3o11c', tab: '11 C', name: 'Seventy, and a row I cannot fill', choice: { o6: 'a', o9: 'a', o11: 'c' }, anchor: '#ending', open: true,
+      idea: 'The 70 ticks of 16 October, in tens: cameras I found and counted. Under them, a dotted row of the same length that holds nothing: images of me any of them may have made, “not known to me”. The count exists in one direction only.' }
+  ];
+
+  const V3_KEEPS = 'Every handwritten excerpt and drawing, the chapter order, chapters 02 (first pass and date strip) exactly as on the live site, the three moving cards, the matrix, the three moments elsewhere, the records table, all record and group pop-ups, every interaction instruction that is still needed, and every sentence that carries method or a caveat not shown elsewhere.';
+  const V3_DETAIL = {
+    v3: { refs: ['fa', 'calle', 'onuoha'], papers: ['gleicher', 'songszafir', 'hullman'],
+      why: 'Each graphic carries a relation the prose used to explain: 30 days against one more day (01), one drawing as the source of three records (02), a log whose columns empty and whose rule is dated (03), a walk that grows a ruler (04), two layers on one route (05). Text that only restated a graphic is removed; text that carries voice, method or a caveat stays.',
+      motion: 'Four transitions, each started by the reader or by reaching it once: the records arriving in the opening strip (≈2 s, once), the three lines drawing from the camera (02, once), the diary days receding when you press Look Again (0.6 s), and the three layers of chapter 05 (buttons). Under reduced motion every state is shown without transition.',
+      risk: 'All new wording is a proposal for your decision: “My diary recorded what I noticed, not what I missed.”, the ledger foot, the three captions of chapter 05, the ruler key and the tram inference note. Nothing is a percentage or ratio of 13 and 70.',
+      keeps: V3_KEEPS },
+    v3o6a: { refs: ['whiteread', 'cage'], papers: [], why: 'Interruption and anticipation differ only in what precedes the moment. Aligning on the moment makes that the one visible difference; the right half is identical because both ended in not acting.', motion: 'None.', risk: 'The fading line must not read as a duration; the key says “Order only”. Proposed key wording.', keeps: 'The lede’s first two sentences (T69–70), the recollection with its PRE-001 tag and caption, the E-006 scan and transcription, the foot.' },
+    v3o6b: { refs: ['rauschenberg', 'magid'], papers: [], why: 'It joins the two distinctions she asked to keep: interruption versus anticipation (a line that stops, a line that never holds an action) and recollection versus record (the 1 May account sits under its line, written later; the 18 Sep handwriting sits on its line, written that day).', motion: 'None.', risk: 'The scan is moved, not altered. The column key is proposed wording and may be too long; it can be cut to its last sentence.', keeps: 'Both sequences, all documents and captions.' },
+    v3o6c: { refs: ['whiteread', 'perec'], papers: [], why: 'Only the words already on the site, set in register. The empty “before” cell of 18 Sep is the absent action, framed by the cell above it.', motion: 'None.', risk: 'Closest to the original; the least graphic of the three.', keeps: 'All documents; the sequence words move into the table.' },
+    v3o9a: { refs: ['nyclu', 'onuoha'], papers: ['songszafir'], why: 'What the tram section adds beyond the route is one fact: the return was counted, not located. That fact is drawn where the route is: a whole-stretch bracket and a boxed count, kept off the line. Missing positions are labelled as missing, never shown as zero.', motion: 'Appears at the last step of the walk.', risk: 'Removes the tram drawing and its stop names. The right-hand window is still in the G-007 to G-010 pop-ups.', keeps: 'All four tram groups and their records, the counts, the return caveat.' },
+    v3o9b: { refs: ['fa', 'ruscha'], papers: ['songszafir', 'gleicher'], why: 'The asymmetry is between counting and knowing where. Bracket width is the precision of location: three short brackets going out, one long one coming back. The two sides of the street follow from “right-hand window” in both directions; the figure says this is an inference.', motion: 'None.', risk: 'Medium: the sides of the street are inferred, not recorded. If you prefer not to show an inference, the bands can be labelled only “going out” and “coming back”.', keeps: 'The heading, T122, T123, T128 and all group records.' },
+    v3o11a: { refs: ['farocki', 'paglen', 'magid'], papers: [], why: 'Documentary evidence of a camera (my drawing) without its view. Its field holds no image, only the sentence about not seeing it.', motion: 'None.', risk: 'The field lines must stay faint so they do not become a surveillance cone. The drawing appears a third time on the page (02, 05, 06).', keeps: 'All ending text.' },
+    v3o11b: { refs: ['calle', 'steyerl'], papers: [], why: 'The asymmetry of visibility as structure: one direction carries the site’s marks (a record exists); the other is drawn but ends before it reaches me. No image is shown or implied; “if any” is kept.', motion: 'None.', risk: 'Diagrams of direction can feel schematic; this is the most explanatory of the three.', keeps: 'All ending text.' },
+    v3o11c: { refs: ['onuoha', 'magid'], papers: [], why: 'Inventory as structure: what I can count (70 cameras) against what I cannot (their images of me). The empty row has a precise function and a precise label.', motion: 'None.', risk: 'The equal row length could be read as one image per camera; the label “if any” and “not known to me” must stay.', keeps: 'All ending text.' }
+  };
 
   const OPPS = [
     {
@@ -602,7 +697,18 @@ window.RV_CATALOG = (function () {
       ]
     },
     {
-      id: 'int', chapter: 'All chapters', title: 'Integrated narrative', anchor: '#top', open: false, integrated: true,
+      id: 'v3', chapter: 'All chapters · V3', title: 'Integrated narrative, V3', anchor: '.opening', open: false, integrated: true, v3: true,
+      modules: [['o1', '01 Opening strips'], ['o4', '02 One camera'], ['o5', '03 Ledger'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Ruler'], ['o9', '04 Tram'], ['o10', '05 Difference'], ['o11', '06 Ending']],
+      question: 'Your selections from the creative-direction review, applied together. 2 and 3 are the live site. For 6, 9 and 11, each tab shows one new alternative in place on the same page. Any chapter can be switched back to the live site below.',
+      alts: V3_ALTS.map((a) => {
+        const key = (o) => a.choice[o];
+        return Object.assign({ refs: [], papers: [], why: '', motion: '', risk: '', keeps: '' }, V3_DETAIL[a.id] || {}, a, {
+          replaces: V3_REPLACES.filter((r) => !r.c || r.c.includes(key(r.o)))
+        });
+      })
+    },
+    {
+      id: 'int', chapter: 'All chapters · V2 (superseded)', title: 'Integrated narrative, V2', anchor: '#top', open: false, integrated: true,
       question: 'One review version of the whole page, with the refined modules from the creative-direction review applied together. Each chapter can be switched back to the original. The three versions differ only in the ending.',
       alts: INT.map(([id, name, ending, idea]) => ({
         id, name, refs: [], papers: [], ending,
