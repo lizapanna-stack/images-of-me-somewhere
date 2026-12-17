@@ -9,10 +9,11 @@
   const W = { desktop: [1440, 900], phone: [390, 844] };
 
   /* state lives in the hash, so a view can be linked */
-  const state = { o: OPPS[0].id, v: 'current', view: 'desktop', m: 'marks', scale: 'fit' };
+  const state = { o: OPPS[0].id, v: 'current', view: 'desktop', m: 'marks', scale: 'fit', keep: '' };
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    for (const k of Object.keys(state)) if (p.get(k)) state[k] = p.get(k);
+    for (const k of Object.keys(state)) if (p.get(k) !== null) state[k] = p.get(k);
+    if (!state.o) state.o = OPPS[0].id; if (!state.v) state.v = 'current';
     if (!OPPS.find((o) => o.id === state.o)) state.o = OPPS[0].id;
     const o = opp(); if (state.v !== 'current' && !o.alts.find((a) => a.id === state.v)) state.v = 'current';
   }
@@ -20,7 +21,7 @@
   const opp = () => OPPS.find((o) => o.id === state.o);
   const alt = () => opp().alts.find((a) => a.id === state.v);
   const BASE = document.documentElement.dataset.review || '';
-  const src = (v) => `${BASE}site.html?o=${state.o}&v=${v}&m=${v === 'current' ? 'current' : state.m}`;
+  const src = (v) => `${BASE}site.html?o=${state.o}&v=${v}&m=${v === 'current' ? 'current' : state.m}${opp().integrated && state.keep ? '&keep=' + state.keep : ''}`;
 
   /* opportunity list */
   function buildList() {
@@ -55,6 +56,16 @@
     document.querySelectorAll('[data-scale]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.scale === state.scale)); b.disabled = state.view !== 'desktop'; });
     document.querySelectorAll('.opp-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.o === state.o)));
   }
+
+  /* integrated version: any chapter can be switched back to the live site's version */
+  const MODULES = [['o1', '01 Opening keys'], ['o2', '02 Route and dates'], ['o3', '02 No-record bands'], ['o4', '02 One camera'], ['o5', '03 Diary stepper'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Audit route'], ['o9', '04 Tram text'], ['o10', '05 Difference'], ['o11', '06 Ending figure']];
+  function buildKeep() {
+    const box = $('#keep'), o = opp();
+    box.hidden = !o.integrated; if (!o.integrated) { box.innerHTML = ''; return; }
+    const kept = new Set(state.keep.split(',').filter(Boolean));
+    box.innerHTML = `<legend>Keep these chapters as on the live site</legend>${MODULES.map(([id, t]) => `<label><input type="checkbox" value="${id}" ${kept.has(id) ? 'checked' : ''}> ${esc(t)}</label>`).join('')}`;
+  }
+  $('#keep').addEventListener('change', () => { state.keep = Array.from(document.querySelectorAll('#keep input:checked')).map((i) => i.value).join(','); writeHash(); renderStage(); renderPanel([]); });
 
   /* frames */
   const frames = [];
@@ -127,7 +138,8 @@
         <div><h2>The alternatives</h2>${o.alts.map((x) => `<article class="ref"><h3>${letter(x.id)} · ${esc(x.name)}</h3><p>${esc(x.idea)}</p><p><button type="button" class="linkish" data-go="${x.id}">See ${letter(x.id)} in the page →</button></p></article>`).join('')}</div>`;
       return;
     }
-    const groups = groupReplaces(a, live);
+    const kept = new Set(state.keep.split(',').filter(Boolean));
+    const groups = groupReplaces({ replaces: a.replaces.filter((r) => !o.integrated || !r.o || !kept.has(r.o)) }, live);
     const removed = groups.reduce((n, g) => n + g.olds.reduce((m, s) => m + words(s), 0), 0), added = groups.reduce((n, g) => n + g.withs.reduce((m, s) => m + words(s), 0), 0);
     const list = groups.length ? `<ul class="repl">${groups.map((g) => `<li><button type="button" class="t" data-t="${esc(g.t)}" ${g.missing ? 'data-missing' : ''} aria-label="Show ${esc(g.t)} in the page">${esc(g.t)}</button>
         <span class="old">${g.olds.length ? g.olds.map(esc).join(' ') : ''}</span>${g.missing && !g.olds.length ? '<span class="what">appears only at a later step of the walk; step through to see it marked</span>' : ''}
@@ -144,7 +156,7 @@
         <h3>Movement</h3><p>${esc(a.motion)}</p>
         <h3>Risk</h3><p>${esc(a.risk)}</p>
       </div>
-      <div><h2>Research behind it</h2>
+      <div><h2>Research behind it</h2>${o.integrated ? '<p>The integrated version draws on the research of the 26 alternatives and on the targeted round in RESEARCH.md (section “Round 2”). Its section-by-section change list, notation table and word counts are in <a href="' + BASE + 'INTEGRATED.md">INTEGRATED.md</a>.</p>' : ''}
         ${a.refs.map(refCard).join('') || '<p class="note">No artwork reference: this alternative rests on the papers below and on the site’s own vocabulary.</p>'}
         ${a.papers.length ? `<h3>Papers</h3><ul class="papers">${a.papers.map((k) => PAPERS[k] ? `<li><a href="${esc(PAPERS[k][1])}" target="_blank" rel="noopener">${esc(PAPERS[k][0])} ↗</a></li>` : '').join('')}</ul>` : ''}
       </div>`;
@@ -164,7 +176,7 @@
   });
 
   function render(top) {
-    writeHash(); buildTabs(); syncToggles();
+    writeHash(); buildTabs(); buildKeep(); syncToggles();
     const o = opp();
     $('#opp-chapter').textContent = o.chapter; $('#opp-title').textContent = o.title; $('#opp-question').textContent = o.question;
     document.title = `${o.title} · ${state.v === 'current' ? 'Current' : letter(state.v) + ' · ' + alt().name} · Review`;

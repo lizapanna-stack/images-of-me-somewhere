@@ -1,6 +1,6 @@
 /* Review host. Loads the real site (index.html, styles, data.js, app.js from the repository root),
    applies one prototype in place, and marks the existing sentences it replaces.
-   URL: review/site.html?o=<opportunity>&v=<alternative id | current>&m=<marks | result>
+   URL: review/site.html?o=<opportunity>&v=<alternative id | current>&m=<marks | result>[&keep=o2,o9]
      marks  : replaced sentences stay visible, struck through and numbered; new elements are outlined
      result : the page as it would read with the alternative
      current (v=current): the live site, with the sentences in question for this opportunity underlined */
@@ -43,12 +43,14 @@
   if (alt) await load(`review/variants/${opp.id}.js`);
   const RV = window.RV;
   RV.mode = mode; RV.alt = alt; RV.opp = opp;
+  /* integrated version only: chapters the reviewer keeps original (?keep=o2,o9) */
+  RV.keep = new Set((q.get('keep') || '').split(',').filter(Boolean));
   if (alt) RV.run(alt.id, 'pre');
   await load('app.js');
   if (alt) RV.run(alt.id, 'post');
 
   // 3. marks
-  const list = alt ? alt.replaces : (opp ? dedupe(opp.alts.flatMap((a) => a.replaces)) : []);
+  const list = (alt ? alt.replaces : (opp ? dedupe(opp.alts.flatMap((a) => a.replaces)) : [])).filter((r) => !r.o || !RV.keep.has(r.o));
   function dedupe(arr) { const seen = new Set(); return arr.filter((r) => { const k = r.sel + '|' + (r.text || r.re || 'el'); if (seen.has(k)) return false; seen.add(k); return true; }); }
   const cls = mode === 'current' ? 'rv-cur' : mode === 'marks' ? 'rv-del' : 'rv-gone';
   const inMark = (n) => n.parentElement && n.parentElement.closest('.rv-x');

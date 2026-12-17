@@ -133,3 +133,7 @@ button { font: inherit; color: inherit; }
 .linkish { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 .linkish:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .status { font-size: 12px; color: var(--muted); min-height: 1.6em; margin: .5rem 0 0; }
+.keep { border: 1px solid var(--rule, #ccc); margin: 0 0 1rem; padding: .6rem .8rem .7rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font: 12px/1.4 var(--mono, monospace); }
+.keep[hidden] { display: none; }
+.keep legend { padding: 0 .3rem; font-weight: 600; }
+.keep label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }

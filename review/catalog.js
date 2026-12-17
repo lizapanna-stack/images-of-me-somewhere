@@ -224,6 +224,58 @@ window.RV_CATALOG = (function () {
        sel  : where to look   text: exact sentence   re: pattern (dynamic text)   el: the whole element
        with : the text that stands in its place in this alternative (if any) */
   const K1 = '.two-keys .key:nth-child(1) p:last-child', K2 = '.two-keys .key:nth-child(2) p:last-child';
+
+  /* ---------- integrated narrative: one version of the whole page ----------
+     o = the chapter module it belongs to (a reviewer can keep that chapter original: site.html?keep=o2,o9)
+     e = only in these ending versions */
+  const INT_REPLACES = [
+    // 01 · opening: the dates move into the two time strips; every sentence of voice and method stays
+    { o: 'o1', t: 'T9', sel: K1, text: '16 September to 15 October 2026.' },
+    { o: 'o1', t: 'T14', sel: K2, text: '16 October 2026.' },
+    // 02 · first pass: the strip shows that the records come from different days
+    { o: 'o2', t: 'T22', sel: '#first-pass .chapter-lede', text: 'The map arranges them by place, although they come from different days.' },
+    { o: 'o2', t: 'T33', sel: '#strip-note', re: 'This section’s camera records were made on \\d+ different days?\\. ' },
+    // notation: the hidden duplicate of the dot key
+    { o: 'o3', t: 'T23–24', sel: '#first-pass .key-flow', el: true },
+    // one camera, three records
+    { o: 'o4', t: 'T45', sel: '.moving .moving-foot', text: 'The other two records near home, on 7 and 10 October, stay separate dots: my notes don’t link them to this camera.' },
+    { o: 'o4', t: 'drawing', sel: '.moving .sketch-camera', el: true },
+    // 03 · the diary: the calendar becomes the first state of the stepper; its caption and the 27 Sep note move into it
+    { o: 'o5', t: 'T50', sel: '#diary .chapter-head', text: 'The diary keeps all 21 camera records from those thirty days.' },
+    { o: 'o5', t: 'T51', sel: '#diary .chapter-head', text: 'Thirteen were made on the route I eventually chose.' },
+    { o: 'o5', t: 'calendar', sel: '#diary .calendar-fig', el: true },
+    // elevator: the notation replaces the arrow sequences
+    { o: 'o6', t: 'T70', sel: '.elevator .elevator-lede', text: 'This happened before I started keeping the diary.' },
+    { o: 'o6', t: 'T79', sel: '.moment-recollection .sequence', el: true },
+    { o: 'o6', t: 'T84', sel: '.elevator-pair .moment:nth-child(2) .sequence', el: true },
+    // 04 · the gate: her question, one bridging sentence, the heading, the button
+    { o: 'o7', t: 'T94', sel: '.gate-body', text: 'For thirty days, I wrote down the moments when a camera caught my eye as I went about my day.' },
+    { o: 'o7', t: 'T95', sel: '.gate-body', text: 'That told me what I happened to notice.', with: 'The diary told me what I happened to notice.' },
+    { o: 'o7', t: 'T97', sel: '.gate-body', text: 'On 16 October, I went back along the same route and looked for cameras on purpose.' },
+    { o: 'o7', t: 'T99', sel: '#gate-instruction', text: ' This opens the audit and continues the story.' },
+    // the audit reveal: no running total; the return count and the undocumented way back are drawn on the route
+    { o: 'o8', t: 'tally', sel: '#look-tally', el: true },
+    { o: 'o8', t: 'T118', sel: '.audit-how', text: ' The group links in the journey above open the same details.' },
+    // tram: the diagram already says what the prose repeats
+    { o: 'o9', t: 'T123', sel: '.tram-intro', text: ' The diagram shows what I could see from the tram in each direction.' },
+    { o: 'o9', t: 'T124–125', sel: '.tram-intro', text: ' On the way out, I recorded counts by stretch. On the way back, I recorded only a total.' },
+    { o: 'o9', t: 'T126–127', sel: '.tram-foot', text: 'One tick is one camera. Because I kept only one total on the return ride, those 25 have no recorded positions. ' },
+    // 05 · the difference: the unit frames carry the units; the reading moves onto the figure (desktop)
+    { o: 'o10', t: 'T132–133', sel: '#difference .chapter-lede', text: ' Over thirty days, I recorded the moments when a camera caught my eye. On 16 October, I went back and searched for them.' },
+    { o: 'o10', t: 'T134–135', sel: '#difference .chapter-lede', text: ' The diary counts camera records. The audit counts distinct cameras.' },
+    { o: 'o10', t: 'T150–151', sel: '.number-split > p', el: true },
+    { o: 'o10', t: 'T155–156', sel: '.compare-cap', text: 'One dot is one camera record, and several records can be about the same camera. One tick is one camera I recorded during the audit. ' },
+    { o: 'o10', t: 'T152–153', sel: '#compare-read', el: true },
+    // 06 · ending versions
+    { o: 'o11', t: 'T160–161', sel: '.ending-first', el: true, e: [2, 3] },
+    { o: 'o11', t: 'T162–163', sel: '.closing-red', el: true, e: [3] }
+  ];
+  const INT = [
+    ['inta', 'Integrated · ending 1', 1, 'The whole page with the refined modules. Ending 1 keeps all three closing passages and adds one composition: her camera drawing beside an empty frame.'],
+    ['intb', 'Integrated · ending 2', 2, 'The same page. Ending 2 drops "This project began with cameras. It became a study of attention." (a summary) and keeps the red couplet, the composition and the last sentence.'],
+    ['intc', 'Integrated · ending 3', 3, 'The same page. Ending 3 keeps only the composition and her last sentence: "I can photograph a camera. I cannot see the images it may have made of me."']
+  ];
+
   const OPPS = [
     {
       id: 'o1', chapter: '01 · Opening', title: 'The two methods', anchor: '.two-keys', open: false,
@@ -548,6 +600,19 @@ window.RV_CATALOG = (function () {
           motion: 'None.', risk: 'Medium. It must not suggest that footage exists. It sits directly under "may have made" and has no label.',
           replaces: [], keeps: 'All ending text.' }
       ]
+    },
+    {
+      id: 'int', chapter: 'All chapters', title: 'Integrated narrative', anchor: '#top', open: false, integrated: true,
+      question: 'One review version of the whole page, with the refined modules from the creative-direction review applied together. Each chapter can be switched back to the original. The three versions differ only in the ending.',
+      alts: INT.map(([id, name, ending, idea]) => ({
+        id, name, refs: [], papers: [], ending,
+        idea,
+        why: 'The page is mostly subtracted, not added to. A mark is introduced where it is first needed and labelled there. Each recurring element shows a new relationship. Where a refined idea did not hold up, the original stays (see INTEGRATED.md).',
+        motion: 'Three transitions, all started by the reader: the diary stepper (03), the walk along the route (02, 04) and Look Again. Nothing plays on its own. Under reduced motion every state is shown without transition.',
+        risk: 'Proposed wording is marked as such; it is the author’s decision. Two choices of the author are still open: whether the camera drawing may stand for the camera near home, and whether a photograph replaces it in the ending.',
+        replaces: INT_REPLACES.filter((r) => !r.e || r.e.includes(ending)),
+        keeps: 'Every handwritten excerpt and drawing, the chapter order, the noticing × reaction matrix, the three moments elsewhere, the tram diagram, the records table, all interaction instructions, and every sentence that carries method or a caveat not shown elsewhere.'
+      }))
     }
   ];
 

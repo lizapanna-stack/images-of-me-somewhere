@@ -381,3 +381,15 @@ Panel text: about 95 repeated words per full scroll are removed (five C2 lines, 
 - **Phone limitation.** In opportunity 10, alternative C (“Annotated overlay”), the left-hand brackets (“the diary gathers here”) are drawn only at desktop width. At phone width, the left margin holds the section names.
 - **Display sizes.** Desktop is rendered at 1440 × 900 and phone at 390 × 844, inside the real page. The desktop frame is scaled to fit the window unless “Actual size” is chosen. The phone frame is always shown at actual size.
 
+
+---
+
+## 10. Updates after the creative-direction review (17 Dec 2026)
+
+Section 8 is left as written. These updates are recorded in `review/CLARIFICATIONS.md`, which keeps the original documentation's wording beside each clarification:
+
+- **F1 / Q1.** The narrowing was a conscious methodological decision (C4). Its date is still unresolved. 19 Sep remains only the date of the last record away from the route.
+- **F2.** The author states that all 70 audit cameras were distinct and previously unnoticed, including across the two tram directions (C1). This is a dated clarification. The audit spreadsheet's "unresolved overlap" wording is kept as the historical record, and the documentation will be reconciled separately.
+- **G-006 ≠ E-015 and G-013 ≠ E-012** (C2, C3).
+- **Q3** and the commute-direction source stay open (C5).
+- The integrated review version is documented in `review/INTEGRATED.md`. Its word counts replace the estimate in section 6 (~51–52% fewer words). That estimate was never a target.

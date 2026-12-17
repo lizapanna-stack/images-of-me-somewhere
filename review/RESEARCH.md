@@ -24,6 +24,7 @@ The alternatives below are design proposals drafted with Claude Code as technica
 9. [The tram, both directions](#o9) · 04 · Look Again · A The diagram speaks / B One track, two passes
 10. [13 and 70](#o10) · 05 · The difference · A Two frames, two units / B Blink, don’t overlay / C Annotated overlay
 11. [The ending](#o11) · 06 · Ending · A The empty route / B The frame she cannot see
+12. [Round 2 · Targeted research for the integrated version](#round2): verified through search indexes only
 
 ## <a id="o1"></a>01 · Opening · The two methods
 
@@ -665,3 +666,28 @@ Forensic Architecture · ongoing · Research agency · method
 - [Hullman & Diakopoulos 2011, Visualization Rhetoric](https://mucollective.northwestern.edu/files/2011-VisRhetoric-InfoVis.pdf)
 - [Bostock, Object Constancy](https://bost.ocks.org/mike/constancy)
 - [Simons & Chabris 1999, Gorillas in our midst (Perception 28)](https://journals.sagepub.com/doi/10.1068/p281059)
+
+---
+
+## <a id="round2"></a>Round 2 · Targeted research for the integrated version (17 Dec 2026)
+
+**Verification status.** The network policy of this working session blocked the primary sites of most of these projects (flowingdata.com, pitchinteractive.com, giorgialupi.com, source.opennews.org, datawrapper.de, medium.com), and nytimes.com refused automated reading. Each entry below was therefore checked **only against search-engine index results** (titles, dates, publishers and summary text). The primary page was not read in this session. Before any of these appear in public text, the author or a session with access should open the primary page. Nothing visual is taken from any of them.
+
+"Direct" marks a work about the same problem. "Analogical" marks one that shares a structure but not the subject.
+
+| Work | Maker, publisher, date (as indexed) | Topic | Kind | What it challenges in our concepts |
+|---|---|---|---|---|
+| A Day in the Life of Americans | Nathan Yau, FlowingData, Dec 2015 | Persistent identity; movement between states | Direct | Yau shows one dot per simulated person moving between activities, and notes that a single dot is hard to follow, so static views accompany the animation. **Challenge to O5:** a record's movement between arrangements must be followable without motion. The stepper therefore keeps every stage readable as a still, and hover/focus lights the same record in every view. |
+| You Draw It: How Family Income Predicts Children's College Chances | Gregor Aisch, Amanda Cox, Kevin Quealy, The Upshot (NYT), May 2015 | Meaningful reveal; reader participation | Direct | The reader commits to an expectation before the data is shown. **Challenge to O7:** a reveal is meaningful when the reader has done something first. Our gate asks the reader only to press a button. Her handwritten question ("Is that still noticing by chance?") supplies the expectation instead. We did not add a guessing interaction, because it would turn the audit into a quiz about counts. |
+| Out of Sight, Out of Mind | Pitch Interactive, 2013 | Incomplete and contested categories | Direct | Each victim of a strike is one mark. The work was criticised (e.g. on Lawfare) for how it handled the "other" and uncertain categories. **Challenge to O3/O8:** the category for "unknown" needs as much care as the known ones. This is why the five absences each get their own mark and label, and why the 25 return cameras are never spread along the route. |
+| The Stories Behind a Line | Federica Fragapane with Alex Piacentini, 2018 | Autobiographical routes; qualitative records on a line | Direct | Six asylum seekers' routes are drawn as lines with stops that open personal accounts. **Challenge to O2/O4:** the route can carry the personal record without becoming a map. Our schematic route keeps order and not distance, and the records open as text, not as positions. |
+| Tracking Transience | Hasan Elahi, since c. 2002 | Self-surveillance; the asymmetry of who holds the image | Analogical | Elahi publishes his own location and images in reply to being watched. **Challenge to O11:** an ending can show what *she* holds (her drawing or photograph) and leave what others may hold as an empty place, without simulating it. |
+| Connecting with the Dots | Jacob Harris, Source (OpenNews), c. Jan 2015 | Dots that stand for people or events; empathy | Direct (details unverified) | The essay argues that a dot standing for a person must be handled with care. **Challenge to O1/O10:** a ring is a *moment*, not a camera and not a person, so the unit is named where it first appears and again only where the two units meet. |
+| How to deal with missing data in line charts | Datawrapper Academy | Gaps versus interpolation | Direct | The advice is to leave gaps rather than connect across missing values, and to mark estimates differently. **Challenge to O2/O6:** a connecting line implies continuity. We dropped the "time trace" line (O2-A) and drew no line for the action that did not begin (O6). |
+| Data Humanism, the Revolution Will Be Visualized | Giorgia Lupi, Print, 2017 | Small, personal, imperfect data | Direct | Lupi argues for context, imperfection and small data. **Challenge to the whole page:** keep the handwriting and the uncertainty visible rather than cleaning them into a chart. |
+| Hand-drawn data journalism | Mona Chalabi (e.g. as discussed in the Data Journalism Handbook chapter "Sketching with Data", and in press interviews) | Making uncertainty visible by hand | Analogical | A hand-drawn mark signals that it is approximate. **Challenge to O4/O11:** her ink drawing can be the referent precisely because it does not claim photographic precision. |
+| What's Really Warming the World? | Eric Roston and Blacki Migliozzi, Bloomberg, June 2015 | Sequential reveal by scrolling | Direct (contested) | Each factor is ruled out in turn before the answer appears. **Challenge to O8:** a reveal in steps can feel like a proof. Our walk reveals what she found section by section. We removed the running total ("Revealed so far: X of 70"), which read as progress towards a complete census. |
+
+**Where we found no strong precedent.** We found no established project that shows a personal dataset's **scope narrowing** (a study that changes what it records part-way through) as part of the visualization. O5 combines two general ideas instead: one record that stays itself across views (Yau), and no line where nothing was recorded (Datawrapper's guidance on gaps). This is stated here so it is not presented as an established technique.
+
+**Not cited.** The claim that Nicholas Felton's 2010 Annual Report drew on his father's records could not be confirmed in this round and is not used.
