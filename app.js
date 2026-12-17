@@ -317,7 +317,7 @@
     $('#sec-entries').innerHTML = list.map((e) => `<li><button type="button" class="entry-btn" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record."><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><span class="eb-date">${shortDate(e.date)}</span> <span class="eb-mode">${esc(REACT_SHORT[e.reaction])}</span><span class="eb-go" aria-hidden="true">→</span></button></li>`).join('');
     const dates = new Set(list.map((e) => e.date));
     $$('#date-strip .day-cell').forEach((c) => c.classList.toggle('lit', dates.has(c.dataset.day)));
-    $('#strip-note').textContent = list.length ? `This section’s camera records were made on ${dates.size} different ${dates.size === 1 ? 'day' : 'days'}. Moving along the route is not moving through time.` : 'No camera record in this section.';
+    $('#strip-note').textContent = list.length ? '' : 'No camera record in this section.';
     $$('#section-pills .pill').forEach((p, k) => p.setAttribute('aria-pressed', String(k === i)));
     const svg = J.geo.svg;
     $$('.sec-band', svg).forEach((b) => b.classList.toggle('active', b.dataset.section === s.id));
@@ -341,7 +341,7 @@
     $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', looking && i < 9 && b.dataset.section === D.sections[secIdx].id));
     // running tally of what has been revealed
     const revealed = D.audit.filter((g) => g.part === 'return' ? i >= 9 : (g.section === 'S01|S02' ? i >= 1 : secIndex[g.section] <= i));
-    $('#look-tally').textContent = looking ? `Revealed so far: ${revealed.reduce((a, g) => a + g.count, 0)} of 70 cameras · ${revealed.length} of 14 groups` : '';
+    $('#look-tally').textContent = '';  // the count is carried by the ruler above the walk
     $('#look-prev').disabled = !looking || i === 0; $('#look-next').disabled = !looking || i === 9;
     if (!looking) {
       $('#look-step').textContent = '';
@@ -366,7 +366,7 @@
     const groups = D.audit.filter((g) => (g.section === s.id && g.part !== 'return') || (i === 1 && g.section === 'S01|S02'));
     let html = groups.map((g) => `<p class="rec-line${g.section === 'S01|S02' ? ' unresolved' : ''}"><span class="rec-ticks" aria-hidden="true">${'<i></i>'.repeat(g.count)}</span><strong>${g.count}</strong> ${esc(g.where)}${g.view ? ` <span class="muted">· ${esc(g.view)}</span>` : ''} <button type="button" class="link-btn" data-group="${g.id}">${g.id} →</button></p>`).join('');
     if (i === 1) html += `<p class="rec-line muted">These four were near home or on this walk. I can’t say which, so they sit in their own row.</p>`;
-    if (D.sectionStates[s.id] === 'looked') html += `<p class="rec-line"><span class="lg-box" aria-hidden="true"></span> ${s.id === 'S09' ? 'I looked inside the elevator cabin and found nothing new. I already knew that camera.' : s.id === 'S05' ? 'I looked inside the train and found nothing new.' : 'I looked here and found nothing new.'} That doesn’t mean there was no camera.</p>`;
+    if (D.sectionStates[s.id] === 'looked') html += `<p class="rec-line"><span class="lg-box" aria-hidden="true"></span> ${s.id === 'S09' ? 'I looked inside the elevator cabin and found nothing new. I already knew that camera.' : s.id === 'S05' ? 'I looked inside the train and found nothing new.' : 'I looked here and found nothing new.'}</p>`;
     if (!html) html = '<p class="rec-line muted">Nothing recorded here.</p>';
     $('#look-recorded').innerHTML = html;
   }
@@ -704,7 +704,7 @@
   // The 10 are not grouped by camera: the diary does not establish how many cameras they are.
   function renderSplit() {
     const same = routeEntries.filter((e) => e.movingCamera).sort((a, b) => a.movingCamera - b.movingCamera);
-    const rest = routeEntries.filter((e) => !e.movingCamera).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const rest = routeEntries.filter((e) => !e.movingCamera).sort((a, b) => a.id.localeCompare(b.id));
     const noticed = (e) => e.mode === 'Expected / remembered' ? 'remembered it' : 'noticed it';
     const label = (e) => `${longDate(e.date)}, ${secById[e.section].name}. I ${noticed(e)}. Read the record.`;
     const dot = (e) => `<li><button type="button" class="cal-dot ${dotClass(e)}" data-entry="${e.id}" aria-label="${esc(label(e))}"></button></li>`;
@@ -755,7 +755,8 @@
   dlg.addEventListener('close', () => { const f = dlg._returnFocus; if (f && document.contains(f)) f.focus({ preventScroll: true }); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
   const placeLabel = (e) => e.section ? `${secById[e.section].name}${e.place && !['Near home', 'Office elevator', 'Office elevator area', 'Office lobby'].includes(e.place) ? ' · ' + e.place : ''}` : `Away from my route · ${e.place}`;
-  const whenLabel = (e) => `${longDate(e.date)}, ${e.approx ? 'about ' : ''}${e.time}`;
+  // Times are public only as a part of the day (privacy). Ids are chronological.
+  const whenLabel = (e) => `${longDate(e.date)}, ${e.part}`;
   // The essentials, always visible. Missing details are left out rather than marked as missing.
   function essentials(e) {
     const rows = [['When', whenLabel(e)], ['Where', placeLabel(e)]];
@@ -796,12 +797,12 @@
   }
   // One entry on a date: open it. Several: show them all with their essentials.
   function openDay(iso) {
-    const list = entries.filter((e) => e.date === iso).sort((a, b) => a.time.localeCompare(b.time));
+    const list = entries.filter((e) => e.date === iso).sort((a, b) => a.id.localeCompare(b.id));
     if (list.length === 1) { openEntry(list[0].id); return; }
     if (!list.length) return;
     openDialog(`<p class="eyebrow">Day ${days.indexOf(iso) + 1} of 30 · ${list.length} camera records</p><h2 id="detail-title">${esc(longDate(iso))}</h2>
       <ol class="day-cards">${list.map((e) => `<li class="day-card">
-        <p class="dc-head"><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><strong>${e.approx ? 'about ' : ''}${e.time}</strong> · ${esc(e.section ? secById[e.section].name : 'Away from my route · ' + e.place)} <span class="dc-id">${e.id}</span></p>
+        <p class="dc-head"><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><strong>${esc(e.part)}</strong> · ${esc(e.section ? secById[e.section].name : 'Away from my route · ' + e.place)} <span class="dc-id">${e.id}</span></p>
         <dl class="dc-grid">${e.doing ? `<div><dt>Doing</dt><dd>${esc(e.doing)}</dd></div>` : ''}<div><dt>Noticed</dt><dd>${esc(e.mode)}</dd></div><div><dt>Felt or did</dt><dd>${esc(REACT_TEXT[e.reaction])}</dd></div></dl>
         <button type="button" class="link-btn" data-open="${e.id}">Full record →</button>
       </li>`).join('')}</ol>`);
