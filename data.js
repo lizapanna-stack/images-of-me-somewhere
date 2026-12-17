@@ -83,7 +83,7 @@ window.IOMS = (function () {
   const handwriting = {
     e006: { src: 'assets/ink/e006-elevator-september.png', w: 1436, h: 185,
       lines: ['I did not do anything because I remembered there was a camera'] },
-    e016: { src: 'assets/ink/e016-tram-stop-reflection.png', w: 1665, h: 785,
+    e016: { src: 'assets/ink/e016-tram-stop-reflection.png', w: 1664, h: 810,
       lines: ['I was just waiting for the tram.', 'I’d never noticed a camera at any of these stops before.', 'Now I keep spotting them without even meaning to.', 'Is that still noticing by chance?'] }
   };
 
