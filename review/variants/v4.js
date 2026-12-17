@@ -151,7 +151,7 @@
       const a = nums[0], y = nums[3], b = nums[4];
       RV.el('path', { d: `M${a},${y - 7} L${a},${y} L${b},${y} L${b},${y - 7}`, class: 'bracket whole' }, g);
       loose(g, a + 4, b - 4, y + 4, y + 34, 25, 13, 7);
-      RV.txt(g, a, y + 52, '25 · coming back, not sorted by place', 'c-note', 'start');
+      RV.txt(g, a, y + 52, choice('o9', 'f') === 'b' ? '25 · coming back, locations not recorded' : '25 · coming back, not sorted by place', 'c-note', 'start');
       RV.el('rect', { x: a, y: y - 8, width: b - a, height: 64, class: 'hit' }, g);
       // the figure ends where its content ends: the numbers below stand against the audit layer
       const vb = svg.viewBox.baseVal; svg.setAttribute('viewBox', `0 0 ${vb.width} ${y + 60}`);
@@ -166,7 +166,7 @@
         RV.el('line', { x1: cx - dx, y1: cy - dy, x2: cx + dx, y2: cy + dy, class: 'tick rv4-loose' }, g);
       }
       const W = svg.viewBox.baseVal.width - 2;
-      RV.txt(g, W, bot + 16, '25 back,', 'c-note strong', 'end'); RV.txt(g, W, bot + 30, 'not sorted', 'c-note', 'end');
+      RV.txt(g, W, bot + 16, '25 back,', 'c-note strong', 'end'); RV.txt(g, W, bot + 30, choice('o9', 'f') === 'b' ? 'not located' : 'not sorted', 'c-note', 'end');
       RV.el('rect', { x: bx, y: top, width: 46, height: bot - top + 34, class: 'hit' }, g);
     }
   }
@@ -175,13 +175,20 @@
   function ending() {
     const sec = RV.$('#ending'), last = RV.$('.ending-last', sec);
     const fig = RV.newBlock('figure', 'O11 · photograph', 'rv4-photo');
-    fig.innerHTML = '<div class="rv4-ph"><img src="assets/photo/ending-photograph.jpg" srcset="assets/photo/ending-photograph-900.jpg 900w, assets/photo/ending-photograph.jpg 1500w" sizes="(max-width: 760px) 92vw, 680px" width="1500" height="2000" decoding="async" loading="lazy" alt="Black-and-white photograph of the corner of an exhibition room. A large abstract painting in black and white hangs on the left wall under track spotlights; on the right, a white door stands open to a lit room. High on the wall between them is a small dome camera."></div><figcaption class="rv4-phcap"></figcaption>';
-    const cap = RV.$('.rv4-phcap', fig);
-    cap.appendChild(last); last.classList.add('rv4-last');
-    // a line break between the two sentences; the words are unchanged
-    const t = last.firstChild; const i = t && t.nodeValue.indexOf('camera. ') ; if (i > 0) { const rest = t.splitText(i + 8); last.insertBefore(document.createElement('br'), rest); }
-    cap.appendChild(RV.html('p', { class: 'rv4-credit' }, 'Photograph: Liza Panna Sas'));
+    fig.innerHTML = '<div class="rv4-ph"><img src="assets/photo/ending-photograph.jpg" srcset="assets/photo/ending-photograph-1000.jpg 1000w, assets/photo/ending-photograph.jpg 2000w" sizes="(max-width: 760px) 92vw, 1120px" width="2000" height="1617" decoding="async" loading="lazy" alt="Black-and-white photograph looking up into the corner of a white room. A small dome camera is mounted high in the corner; below it and to the right, plain walls and the edge of a door."></div><figcaption class="rv4-phcap"></figcaption>';
+    // the closing sentence sits on the photograph's open lower-right wall where there is room; otherwise just under it
+    const ph = RV.$('.rv4-ph', fig);
+    ph.appendChild(last); last.classList.add('rv4-last');
+    const t = last.firstChild; const i = t && t.nodeValue.indexOf('camera. '); if (i > 0) { const rest = t.splitText(i + 8); last.insertBefore(document.createElement('br'), rest); }
+    RV.$('.rv4-phcap', fig).appendChild(RV.html('p', { class: 'rv4-credit' }, 'Photograph by me'));
     RV.$('.closing-red', sec).after(fig);
+  }
+
+  /* 9 B from the review, in the final version: the audit legend above already says what a tick is */
+  function tramB(svg) {
+    if (!svg.classList.contains('rv-tram')) return;
+    const lab = RV.$$('text', svg).find((x) => x.textContent === 'one tick = one camera');
+    if (lab) { const tk = lab.previousElementSibling; if (tk && tk.tagName === 'line') tk.remove(); lab.remove(); }
   }
 
   /* ================= run ================= */
@@ -193,9 +200,15 @@
     if (on('o6')) elevator();
     if (on('o7')) V.gate();
     if (on('o8')) { V.ruler(); const k = RV.$('.rv3-rulerkey'); if (k) k.remove(); }
-    if (on('o9')) { if (choice('o9', 'f') === 'f') tram(); else RV.$('#tram').hidden = true; }
+    if (on('o2') && choice('o2', '') === 'b') RV.run('o2b', 'post');
+    if (on('o9')) {
+      const c = choice('o9', 'f');
+      if (c === 'f') tram();
+      else if (c === 'b') { RV.run('o9b', 'post'); RV.onRender('#tram-graphic', tramB); }
+      else RV.$('#tram').hidden = true;
+    }
     if (on('o10')) compare();
     if (on('o11')) ending();
   }
-  ['v4', 'v4t'].forEach((id) => RV.def(id, { post: run }));
+  ['v4', 'v4t', 'final'].forEach((id) => RV.def(id, { post: run }));
 })();

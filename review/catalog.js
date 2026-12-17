@@ -400,6 +400,14 @@ window.RV_CATALOG = (function () {
       motion: 'As V4.', risk: 'Loses the heading and the one sentence that the rides were counted from the right-hand window; that detail stays in the G-007 to G-010 pop-ups.', keeps: V4_KEEPS }
   ];
 
+  /* ================= Final: the author's final selections on V4 ================= */
+  const O2B = [{ o: 'o2', t: 'T22', sel: '#first-pass .chapter-lede', text: 'The map arranges them by place, although they come from different days.' }, { o: 'o2', t: 'T28', sel: '#journey-first .stage-note', el: true }, { o: 'o2', t: 'T33', sel: '#strip-note', re: 'This section’s camera records were made on \\d+ different days?\\.' }, { o: 'o2', t: 'T34', sel: '#strip-note', text: 'Moving along the route is not moving through time.' }];
+  const O9B = [{ o: 'o9', t: 'T122–125', sel: '.tram-intro', el: true, with: 'Counted from inside tram 4/6: going out above the track, coming back below.' }, { o: 'o9', t: 'T126–128', sel: '.tram-foot', el: true }];
+  const FINAL_ALT = { id: 'final', tab: 'Final', name: 'The whole page', choice: { o2: 'b', o9: 'b' }, anchor: '.opening', open: false, refs: [], papers: [],
+    idea: 'Your final selections, assembled: 1 A, 2 B (one route per day), 3 as on the live site, 4 A, 5 B refined, 6 A refined, 7 A corrected, 8 A, 9 B (one track, two passes), 10 the V4 comparison, 11 your new photograph with the closing sentence on its open lower-right wall.',
+    why: 'Each graphic has one job; nothing settled is reopened.', motion: 'As V4.', risk: 'For your final visual approval.', keeps: V4_KEEPS };
+  FINAL_ALT.replaces = V4_REPLACES.filter((r) => !r.c).concat(O2B, O9B);
+
   const OPPS = [
     {
       id: 'o1', chapter: '01 · Opening', title: 'The two methods', anchor: '.two-keys', open: false,
@@ -726,7 +734,13 @@ window.RV_CATALOG = (function () {
       ]
     },
     {
-      id: 'v4', chapter: 'All chapters · V4', title: 'Integrated narrative, V4', anchor: '.opening', open: false, integrated: true, v3: true, v4: true, files: ['v3', 'v4'],
+      id: 'final', chapter: 'All chapters · final', title: 'Integrated version, final', anchor: '.opening', open: false, integrated: true, v3: true, v4: true, files: ['v3', 'o2', 'o9', 'v4'],
+      modules: [['o1', '01 Opening strips'], ['o2', '02 One route per day'], ['o4', '02 One camera'], ['o5', '03 Ledger'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Ruler'], ['o9', '04 Tram'], ['o10', '05 Difference'], ['o11', '06 Ending']],
+      question: 'Your final selections, applied together, for your visual approval. Any chapter can be switched back to the live site below.',
+      alts: [FINAL_ALT]
+    },
+    {
+      id: 'v4', chapter: 'All chapters · V4 (superseded)', title: 'Integrated narrative, V4', anchor: '.opening', open: false, integrated: true, v3: true, v4: true, files: ['v3', 'v4'],
       modules: [['o1', '01 Opening strips'], ['o4', '02 One camera'], ['o5', '03 Ledger'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Ruler'], ['o9', '04 Tram'], ['o10', '05 Difference'], ['o11', '06 Ending']],
       question: 'Your V3 decisions, applied. The second tab is the same page without the standalone tram section, for comparison. Any chapter can be switched back to the live site below.',
       alts: V4_ALTS.map((a) => Object.assign({}, a, { replaces: V4_REPLACES.filter((r) => !r.c || r.c.includes(a.choice[r.o])) }))
