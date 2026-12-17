@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 .versions { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink); width: max-content; max-width: 100%; }
 .versions [role="tab"] { all: unset; box-sizing: border-box; cursor: pointer; padding: .45rem .8rem; font: 400 13px/1.3 var(--mono); border-right: 1px solid var(--ink); }
 .versions [role="tab"]:last-child { border-right: 0; }
-.versions [role="tab"] b { font-weight: 600; margin-right: .35em; }
+.versions [role="tab"] b { font-weight: 600; }
 .versions [role="tab"][aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .versions [role="tab"]:hover:not([aria-selected="true"]) { background: var(--paper-2); }
 .versions [role="tab"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

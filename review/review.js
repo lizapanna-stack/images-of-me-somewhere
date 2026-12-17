@@ -36,7 +36,7 @@
   /* version tabs: arrow keys move, as in a tablist */
   function buildTabs() {
     const o = opp();
-    const tabs = [{ id: 'current', label: '<b>Current</b>site as it is' }].concat(o.alts.map((a) => ({ id: a.id, label: `<b>${letter(a.id)}</b>${esc(a.name)}` })));
+    const tabs = [{ id: 'current', label: '<b>Current</b> site as it is' }].concat(o.alts.map((a) => ({ id: a.id, label: `<b>${letter(a.id)}</b> ${esc(a.name)}` })));
     $('#versions').innerHTML = tabs.map((t) => `<button type="button" role="tab" id="tab-${t.id}" data-v="${t.id}" aria-selected="${t.id === state.v}" tabindex="${t.id === state.v ? 0 : -1}" aria-controls="stage">${t.label}</button>`).join('');
   }
   $('#versions').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; state.v = b.dataset.v; render(); });
