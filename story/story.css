@@ -396,3 +396,93 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
 
 /* sentences removed in the final version leave these empty */
 #look-tally:empty, #strip-note:empty { display: none; }
+
+/* ================= the consolidated essay ================= */
+
+/* the first thing in view: a black circle, sized and placed as the lens in the closing photograph.
+   The frame has the photograph's width rule and proportions; the circle sits where the lens sits. */
+.threshold { min-height: calc(100vh - var(--mast, 40px)); min-height: calc(100svh - var(--mast, 40px)); display: grid; place-items: center; padding: 0 var(--gutter); max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+.threshold-frame { position: relative; width: min(100%, 1120px, max(340px, calc((100svh - 130px) * 1.237))); aspect-ratio: 2000 / 1617; }
+.threshold-dot { position: absolute; left: 51.85%; top: 50.2%; width: 3.1%; aspect-ratio: 1 / 1; border-radius: 50%; background: #0b0b0b; transform: translate(-50%, -50%); }
+.opening { padding-top: clamp(32px, 6vh, 72px); }
+
+/* the route chapter: explained once, at its first appearance */
+.route-key { display: grid; gap: .45rem; max-width: 76ch; margin: 1.2rem 0 0; font: 13.5px/1.5 var(--mono); color: var(--ink-2); }
+.route-key p { margin: 0; }
+.route-key .lg-dot, .route-key .lg-tick { vertical-align: -2px; margin-right: .35rem; }
+.route-key strong { color: var(--ink); font-weight: 600; }
+.route-key .figure-note { margin-top: .2rem; }
+
+/* three states of one figure, named in order; not tabs */
+#journey-route { transition: background-color .5s; }
+#journey-route .stage-top { align-items: center; gap: .3rem 2rem; }
+.route-states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.3rem; font: 12px/1.3 var(--mono); }
+.route-states li { display: flex; align-items: center; }
+.route-states li + li::before { content: '→'; color: var(--muted); margin-right: 1.3rem; }
+.rs-btn { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; min-height: 34px; color: var(--muted); cursor: pointer; }
+.rs-btn span { margin-right: .35rem; }
+.rs-btn:hover { color: var(--ink); }
+.rs-btn[aria-current] { color: var(--ink); border-bottom-color: currentColor; font-weight: 600; }
+.rs-btn.locked { opacity: .6; }
+.rs-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#journey-route .legend ul { margin: 0; }
+#journey-route .legend li { display: none; }
+#journey-route[data-state="first"] .legend li[data-in~="first"], #journey-route[data-state="gate"] .legend li[data-in~="gate"],
+#journey-route[data-state="look"] .legend li[data-in~="look"], #journey-route[data-state="diff"] .legend li[data-in~="diff"] { display: flex; }
+.lg-tick.loose i { transform: rotate(35deg); }
+.rec-ticks.loose i { transform: rotate(35deg); }
+.tick.loose { stroke-linecap: round; }
+
+/* what each state shows of the one figure */
+#route-main .layer-diary, #route-main .layer-audit { transition: opacity .45s; }
+#journey-route[data-state="look"] .layer-diary { opacity: 0; pointer-events: none; }
+#journey-route[data-state="diff"] .a-sec.shown { opacity: 1; }
+#journey-route[data-state="diff"] #route-main[data-layer="d"] .layer-audit, #journey-route[data-state="diff"] #route-main[data-layer="a"] .layer-diary { opacity: .1; }
+#route-main .mark.hl .sel-ring { stroke: var(--ink); stroke-width: 2; }
+#route-main .tram-open { display: none; cursor: pointer; outline: none; }
+#journey-route[data-state="look"] .tram-open, #journey-route[data-state="diff"] .tram-open { display: inline; }
+.tram-open-label { font: 500 11px var(--mono); fill: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.tram-open:hover .tram-open-label, .tram-open:focus-visible .tram-open-label { font-weight: 700; }
+.tram-open:focus-visible .hit { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+@media (prefers-reduced-motion: reduce) { #journey-route, #route-main .layer-diary, #route-main .layer-audit { transition: none; } }
+
+/* panels */
+.route-panel .panel[hidden] { display: none; }
+.look-count { font: 600 12px/1.3 var(--mono); margin-left: .6rem; }
+.tram-link { font-size: 12.5px; }
+.panel-gate { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.panel-gate .reflection { margin: 0; max-width: none; }
+.panel-gate .reflection .ink img { width: 100%; max-height: 22vh; object-fit: contain; object-position: left top; }
+.panel-gate .reflection figcaption { margin-top: .5rem; font-size: 11.5px; line-height: 1.45; }
+.panel-gate .look-gate { margin: 0; padding: 0; text-align: left; }
+.panel-gate h3 { font: 400 clamp(24px, 2.6vw, 34px)/1.15 var(--serif); margin: .2rem 0 .5rem; }
+.panel-gate .gate-body { margin: 0 0 1rem; }
+.diff-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 56px); }
+.diff-numbers .number { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 2vw, 28px); align-items: end; padding: 0; border: 0; transition: opacity .3s; }
+.diff-numbers .big { grid-row: 1 / span 2; font-size: clamp(56px, 6vw, 96px); margin: 0; line-height: .86; }
+.diff-numbers .unit { margin: 0 0 .25rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .8rem; }
+.diff-numbers .method { margin: 0; font: 13px/1.5 var(--mono); color: var(--ink-2); max-width: 52ch; }
+.diff-numbers .number.dimmed { opacity: .35; }
+.route-after { margin-top: 1.6rem; }
+.route-after .compare-read { margin-top: 0; }
+.detail.wide { max-width: min(1000px, calc(100vw - 32px)); }
+.detail .tram-graphic { margin: 1rem 0; }
+.tram-groups { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .6rem 0 0; }
+
+@media (max-width: 760px) {
+  .route-states { gap: 0 .7rem; font-size: 11px; }
+  .route-states li + li::before { margin-right: .7rem; }
+  #journey-route .legend { display: none; }
+  .panel-gate { grid-template-columns: 1fr; gap: .6rem; }
+  .panel-gate .reflection .ink img { max-height: 13vh; }
+  .panel-gate .reflection figcaption { display: none; }
+  .panel-gate h3 { font-size: 22px; }
+  .diff-numbers { grid-template-columns: 1fr; gap: .8rem; }
+  .diff-numbers .big { font-size: 52px; }
+  .diff-numbers .method { font-size: 11.5px; }
+}
+#route-main .tram-open .hit { fill: transparent; }
+#journey-route .stage-top { flex-direction: column; align-items: flex-start; }
+#journey-route .legend ul { flex-wrap: nowrap; gap: .4rem 1.4rem; font-size: 13px; }
+.panel-gate .look-gate { border: 0; }
+@media (max-width: 1100px) { #journey-route .legend ul { flex-wrap: wrap; } }

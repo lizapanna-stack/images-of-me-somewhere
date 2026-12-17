@@ -142,7 +142,7 @@
         ${rows}
         <li class="rv3-lg-foot"><span class="rv3-d"></span><span class="rv3-a"><span class="rv3-brace" aria-hidden="true"></span></span><span class="rv3-o"></span><span class="rv3-t">After ${RV.short(lastAway)}, no record away from my route. When I decided to keep to one route is not in my notes.</span></li>
       </ol>`;
-    RV.$('#diary .calendar-fig').before(fig);
+    RV.$('#diary .ledger-slot').replaceWith(fig);
     // the brace beside the elsewhere column: from the first day after the last record away to the end
     const place = () => {
       const ol = RV.$('.rv3-lg', fig), first = RV.$$('.rv3-quiet', ol)[0], foot = RV.$('.rv3-lg-foot', ol), br = RV.$('.rv3-brace', fig);

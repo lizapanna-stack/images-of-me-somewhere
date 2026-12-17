@@ -28,7 +28,7 @@
   const modeText = { 'Accidental': 'Accidental: it caught my eye', 'Expected / remembered': 'Expected / remembered: I knew it was there', 'Active scanning': 'Active scanning: I was looking for one' };
   const journeyText = (e) => e.journey === 'out' ? 'On my way to work (standard commute)' : e.journey === 'home' ? 'On my way home from work (standard commute)' : (e.section ? 'At a place on my route, not on a commute' : 'Away from my route');
 
-  const state = { selected: null, group: null, look: false };
+  const state = { selected: null, group: null, look: false, date: null, layer: 'b' };
 
   function dotClass(e) { return ['mark-dot', e.section ? 'on-route' : 'elsewhere', isAction(e) ? 'action' : ''].join(' ').trim(); }
   function entryLabel(e) {
@@ -64,47 +64,39 @@
     return pos;
   }
 
+  // The one route figure. Both layers are drawn once; the state of the chapter decides what is in view.
   function renderRoute(container, opts) {
     const L = makeLayout(isNarrow() ? 'v' : 'h');
     const spans = sectionSpans(L.len);
     container.dataset.orientation = L.o;
     container.innerHTML = '';
-    const svg = el('svg', { viewBox: L.vb.join(' '), class: `route route-${L.o}`, role: opts.decorative ? 'presentation' : 'group', 'aria-label': opts.label || null, focusable: 'false' });
-    if (opts.decorative) svg.setAttribute('aria-hidden', 'true');
+    if (L.o === 'h') L.vb = [0, 0, 1200, 362];
+    const svg = el('svg', { viewBox: L.vb.join(' '), class: `route route-${L.o}`, role: 'group', 'aria-label': opts.label || null, focusable: 'false' });
     container.appendChild(svg);
 
     const s3 = spans.find((s) => s.id === 'S03');
     const ba = s3.a + (s3.b - s3.a) * 0.42, bb = s3.a + (s3.b - s3.a) * 0.58;
-    // Without the audit layer the area below the line is empty, so crop it away.
-    const tight = L.o === 'h' && opts.tight;
-    if (tight) svg.setAttribute('viewBox', '0 10 1200 252');
-    if (L.o === 'h' && opts.lookTight) { svg.setAttribute('viewBox', '0 40 1200 318'); svg.style.overflow = 'hidden'; }
-    if (tight) {
-      el('rect', { x: L.P(ba).x, y: 18, width: bb - ba, height: 244, class: 'river' }, svg);
-      for (let k = 0; k < 6; k++) { const x = L.P(ba).x + 8 + k * ((bb - ba - 16) / 5); el('path', { d: `M${x},${30 + k * 9} q5,14 0,28 t0,28 t0,28`, class: 'river-current' }, svg); }
-      txt(svg, L.P((ba + bb) / 2).x, 236, 'Margaret Bridge', 'stop-name small'); txt(svg, L.P((ba + bb) / 2).x, 254, 'Danube', 'river-label');
-    } else if (L.o === 'h') {
+    if (L.o === 'h') {
       el('rect', { x: L.P(ba).x, y: 18, width: bb - ba, height: 330, class: 'river' }, svg);
-      // a few current lines give the crossing some texture, without turning it into a map
-      for (let k = 0; k < 6; k++) { const x = L.P(ba).x + 8 + k * ((bb - ba - 16) / 5); el('path', { d: `M${x},${30 + k * 9} q5,14 0,28 t0,28 t0,28`, class: 'river-current' }, svg); el('path', { d: `M${x},${236 - k * 7} q5,14 0,28 t0,28`, class: 'river-current' }, svg); }
-      txt(svg, L.P((ba + bb) / 2).x, 318, 'Margaret', 'stop-name small'); txt(svg, L.P((ba + bb) / 2).x, 334, 'Bridge', 'stop-name small'); txt(svg, L.P((ba + bb) / 2).x, 352, 'Danube', 'river-label');
+      for (let k = 0; k < 6; k++) { const x = L.P(ba).x + 8 + k * ((bb - ba - 16) / 5); el('path', { d: `M${x},${84 + k * 7} q5,14 0,28 t0,28`, class: 'river-current' }, svg); el('path', { d: `M${x},${250 - k * 7} q5,14 0,28 t0,28`, class: 'river-current' }, svg); }
+      txt(svg, L.P((ba + bb) / 2).x, 26, 'Danube', 'river-label'); txt(svg, L.P((ba + bb) / 2).x, 42, 'Margaret Bridge', 'stop-name small');
+      txt(svg, L.P(0).x, 24, 'BUDA', 'bank-label', 'start'); txt(svg, L.P(L.len).x, 24, 'PEST', 'bank-label', 'end');
     } else {
       el('rect', { x: 0, y: L.P(ba).y, width: 400, height: bb - ba, class: 'river' }, svg);
-      for (let k = 0; k < 4; k++) { const y = L.P(ba).y + 7 + k * ((bb - ba - 14) / 3); el('path', { d: `M${200 + k * 12},${y} q14,5 28,0 t28,0 t28,0`, class: 'river-current' }, svg); el('path', { d: `M${16 + k * 8},${y} q14,5 28,0 t28,0`, class: 'river-current' }, svg); }
-      txt(svg, 392, L.P((ba + bb) / 2).y + 4, 'Danube', 'river-label', 'end');
+      for (let k = 0; k < 4; k++) { const y = L.P(ba).y + 7 + k * ((bb - ba - 14) / 3); el('path', { d: `M${176 + k * 10},${y} q14,5 28,0 t28,0`, class: 'river-current' }, svg); }
+      txt(svg, 8, L.P((ba + bb) / 2).y + 18, 'Danube', 'river-label', 'start');
     }
-    if (L.o === 'h' && !opts.lookTight) { txt(svg, L.P(0).x, 24, 'BUDA', 'bank-label', 'start'); txt(svg, L.P(L.len).x, 24, 'PEST', 'bank-label', 'end'); }
-
-    if (opts.sectionBands) for (const s of spans) {
-      const r = L.o === 'h' ? { x: L.P(s.a).x, y: 30, width: s.b - s.a, height: tight ? 228 : 300 } : { x: 0, y: L.P(s.a).y, width: 400, height: s.b - s.a };
+    for (const s of spans) {
+      const r = L.o === 'h' ? { x: L.P(s.a).x, y: 30, width: s.b - s.a, height: 318 } : { x: 0, y: L.P(s.a).y, width: 400, height: s.b - s.a };
       el('rect', { ...r, class: 'sec-band', 'data-section': s.id }, svg);
     }
     for (const s of spans) { const a = L.P(s.a), b = L.P(s.b); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: `seg seg-${s.mode}` }, svg); }
     for (const k of [-7, 7]) { const a = L.P(ba, k), b = L.P(bb, k); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'deck' }, svg); }
     spans.forEach((s, i) => {
       if (i > 0) { const a = L.P(s.a, -6), b = L.P(s.a, 6); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'boundary' }, svg); }
-      const p = L.P((s.a + s.b) / 2, L.labelSecOff);
-      if (opts.modes) return;
+      // the tram label sits before the bridge, so the river keeps its own names
+      const at = s.id === 'S03' && L.o === 'h' ? s.a + (s.b - s.a) * 0.2 : (s.a + s.b) / 2;
+      const p = L.P(at, L.labelSecOff);
       if (L.o === 'h') txt(svg, p.x, p.y, s.short.toUpperCase(), 'sec-name').setAttribute('data-section', s.id);
       else txt(svg, p.x, p.y + 4, s.short.toUpperCase(), 'sec-name', 'end').setAttribute('data-section', s.id);
     });
@@ -114,18 +106,9 @@
       el('circle', { cx: c.x, cy: c.y, r: 5, class: 'stop' }, svg);
       if (L.o === 'h') {
         const p = L.P(d, -L.stopOff - (lm.row === 2 ? 20 : 0));
-        // Nyugati and Dózsa György út both start at their stop, so the two names never run together
         const anchor = (lm.name === 'Nyugati pályaudvar' || lm.name === 'Dózsa György út' || lm.row === 2) ? 'start' : 'middle';
         txt(svg, p.x + (anchor === 'start' ? -4 : 0), p.y + 4, lm.name, 'stop-name', anchor);
       } else txt(svg, 128, c.y + 16, lm.name, 'stop-name', 'end');
-    }
-    // how I travel each stretch: only in the opening, where nothing else sits under the line
-    if (opts.modes) {
-      const groups = []; for (const s of spans) { const last = groups[groups.length - 1]; const m = MODE_LABEL[s.mode]; if (last && last.m === m) last.b = s.b; else groups.push({ m, a: s.a, b: s.b }); }
-      for (const g of groups) {
-        if (L.o === 'h') { const a = L.P(g.a + 6, 30), b = L.P(g.b - 6, 30); el('path', { d: `M${a.x},${a.y + 5} L${a.x},${a.y} L${b.x},${b.y} L${b.x},${b.y + 5}`, class: 'mode-bracket' }, svg); txt(svg, (a.x + b.x) / 2, a.y - 8, g.m, 'mode-label'); }
-        else { const a = L.P(g.a + 5, 26), b = L.P(g.b - 5, 26); el('path', { d: `M${a.x - 5},${a.y} L${a.x},${a.y} L${b.x},${b.y} L${b.x - 5},${b.y}`, class: 'mode-bracket' }, svg); txt(svg, a.x + 10, (a.y + b.y) / 2 + 4, g.m, 'mode-label', 'start'); }
-      }
     }
     const start = L.P(0), end = L.P(L.len);
     el('circle', { cx: start.x, cy: start.y, r: 9, class: 'start-ring' }, svg);
@@ -134,28 +117,35 @@
     if (L.o === 'h') { txt(svg, start.x - 22, start.y + 4, 'home', 'end-label', 'end'); txt(svg, end.x + 22, end.y + 4, 'office', 'end-label', 'start'); }
     else { txt(svg, start.x, start.y - 18, 'home', 'end-label'); txt(svg, end.x, end.y + 28, 'office', 'end-label'); }
 
-    if (opts.diary) {
-      const g = el('g', { class: 'layer-diary' }, svg);
-      const pos = diaryPositions(spans);
-      for (const e of routeEntries) {
-        const p = L.P(pos[e.id], L.diaryOff);
-        const mg = el('g', { class: 'mark', tabindex: opts.decorative ? null : '0', role: opts.decorative ? null : 'button', 'data-entry': e.id, 'data-section': e.section, 'aria-label': opts.decorative ? null : entryLabel(e) + ' Open details.' }, g);
-        el('circle', { cx: p.x, cy: p.y, r: 14, class: 'hit' }, mg);
-        el('circle', { cx: p.x, cy: p.y, r: 11, class: 'sel-ring' }, mg);
-        el('circle', { cx: p.x, cy: p.y, r: 6.5, class: dotClass(e) }, mg);
-        el('title', {}, mg).textContent = entryLabel(e);
-      }
+    // the diary layer: one ring per camera record, above the line
+    const g = el('g', { class: 'layer-diary' }, svg);
+    const pos = diaryPositions(spans);
+    for (const e of routeEntries) {
+      const p = L.P(pos[e.id], L.diaryOff);
+      const mg = el('g', { class: 'mark', tabindex: '0', role: 'button', 'data-entry': e.id, 'data-section': e.section, 'data-date': e.date, 'aria-label': entryLabel(e) + ' Open details.' }, g);
+      el('circle', { cx: p.x, cy: p.y, r: 14, class: 'hit' }, mg);
+      el('circle', { cx: p.x, cy: p.y, r: 11, class: 'sel-ring' }, mg);
+      el('circle', { cx: p.x, cy: p.y, r: 6.5, class: dotClass(e) }, mg);
+      el('title', {}, mg).textContent = entryLabel(e);
     }
-    if (opts.audit) drawAudit(svg, L, spans);
-    if (opts.walker) {
-      const w = el('g', { class: 'walker', 'aria-hidden': 'true' }, svg);
-      el('circle', { r: 17, class: 'walker-halo' }, w);
-      el('circle', { r: 13, class: 'walker-bg' }, w);
-      el('circle', { cx: 0.5, cy: -6.5, r: 2.4, class: 'walker-head' }, w);
-      el('path', { d: 'M0.5 -3.6 L-0.6 3.2 M-0.6 3.2 L-4.2 9 M-0.6 3.2 L3.4 8.6 M0.2 -2 L-4 1.6 M0.2 -2 L4.6 0.4', class: 'walker-body' }, w);
+    drawAudit(svg, L, spans);
+    // the tram detail opens from the tram segment itself, once there is something to detail
+    {
+      const tg = el('g', { class: 'tram-open', role: 'button', tabindex: '-1', 'data-tram': '1', 'aria-label': 'Tram 4/6 in both directions: open the detail' }, svg);
+      const p = L.o === 'h' ? L.P(s3.a + (s3.b - s3.a) * 0.2, L.labelSecOff - 18) : L.P((s3.a + s3.b) / 2, L.labelSecOff);
+      const w = 84; el('rect', L.o === 'h' ? { x: p.x - w / 2, y: p.y - 15, width: w, height: 22, class: 'hit' } : { x: p.x - w, y: p.y + 8, width: w, height: 22, class: 'hit' }, tg);
+      if (L.o === 'h') txt(tg, p.x, p.y, 'both ways +', 'tram-open-label'); else txt(tg, p.x, p.y + 23, 'both ways +', 'tram-open-label', 'end');
     }
+    const w = el('g', { class: 'walker', 'aria-hidden': 'true' }, svg);
+    el('circle', { r: 17, class: 'walker-halo' }, w);
+    el('circle', { r: 13, class: 'walker-bg' }, w);
+    el('circle', { cx: 0.5, cy: -6.5, r: 2.4, class: 'walker-head' }, w);
+    el('path', { d: 'M0.5 -3.6 L-0.6 3.2 M-0.6 3.2 L-4.2 9 M-0.6 3.2 L3.4 8.6 M0.2 -2 L-4 1.6 M0.2 -2 L4.6 0.4', class: 'walker-body' }, w);
     return { L, spans, svg };
   }
+
+  // A seeded generator: ticks counted but not sorted by place fall the same way on every load.
+  const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
   // Audit layer: one group per section so it can be revealed as the figure reaches it.
   function drawAudit(svg, L, spans) {
@@ -205,49 +195,64 @@
     for (const gr of un) { const gg = groupG(gr, ug); const w = (gr.count - 1) * gap; ticks(gg, d, gr.count, L.auditB, 'tick unresolved'); hit(gg, d, w, L.auditB); d += w + 12; }
     if (L.o === 'h') { bracket(ug, s1.a + 6, s2.b - 6, L.auditB + 16, true); const p = L.A((s1.a + s2.b) / 2, L.auditB + 34); txt(ug, p.x, p.y, '4 · near home or the walk, not placed', 'a-label'); }
     else { bracket(ug, s1.a + 6, s2.b - 6, L.auditB - 26, true); const p = L.A(s1.a, 0); txt(ug, 392, p.y - 36, '4 not placed:', 'a-label', 'end'); txt(ug, 392, p.y - 20, 'near home or the walk', 'a-label', 'end'); }
+    // 25 counted coming back on the tram: one total for the whole stretch, so the ticks lie loose along it, not sorted by place
+    const s3 = spans.find((s) => s.id === 'S03'), back = D.audit.find((q) => q.part === 'return');
+    const rg = el('g', { class: 'a-sec a-return', 'data-step': 9 }, layer);
+    const gg = groupG(back, rg); gg.setAttribute('aria-label', `${back.id}: 25 cameras counted from the tram coming back, one total for the whole stretch, locations not recorded. Open details.`);
+    const r = rng(7);
+    if (L.o === 'h') {
+      const a = L.A(s3.a + 4).x, b = L.A(s3.b - 4).x, y = L.A(0, 122).y, step = (b - a - 8) / 25;
+      el('path', { d: `M${a},${y - 6} L${a},${y} L${b},${y} L${b},${y - 6}`, class: 'bracket whole' }, gg);
+      for (let i = 0; i < 25; i++) {
+        const cx = a + 4 + step * (i + 0.5) + (r() - 0.5) * step * 0.7, cy = y + 10 + r() * 14, an = (25 + r() * 50) * (r() < 0.5 ? -1 : 1) * Math.PI / 180;
+        el('line', { x1: cx - Math.sin(an) * 7, y1: cy - Math.cos(an) * 7, x2: cx + Math.sin(an) * 7, y2: cy + Math.cos(an) * 7, class: 'tick loose' }, gg);
+      }
+      el('rect', { x: a, y: y - 8, width: b - a, height: 44, class: 'hit' }, gg);
+      txt(rg, b, y + 50, '25 · coming back, locations not recorded', 'a-label', 'end');
+    } else {
+      const top = L.A(s3.a + 4).y, bot = L.A(s3.b - 4).y, bx = 352, step = (bot - top) / 25;
+      el('path', { d: `M${bx - 6},${top} L${bx},${top} L${bx},${bot} L${bx - 6},${bot}`, class: 'bracket whole' }, gg);
+      for (let i = 0; i < 25; i++) {
+        const cy = top + step * (i + 0.5) + (r() - 0.5) * step * 0.6, cx = bx + 12 + r() * 24, an = (25 + r() * 50) * (r() < 0.5 ? -1 : 1) * Math.PI / 180;
+        el('line', { x1: cx - Math.cos(an) * 6, y1: cy - Math.sin(an) * 6, x2: cx + Math.cos(an) * 6, y2: cy + Math.sin(an) * 6, class: 'tick loose' }, gg);
+      }
+      el('rect', { x: bx, y: top, width: 46, height: bot - top, class: 'hit' }, gg);
+      txt(rg, 398, bot + 16, '25 back,', 'a-label', 'end'); txt(rg, 398, bot + 30, 'not located', 'a-label', 'end');
+    }
   }
 
-  /* ================= journeys (scroll-driven, with controls) ================= */
-  // A journey maps scroll progress through a tall runway to the figure's position on the route.
+  /* ================= the route: one scroll-driven figure, three states ================= */
+  // Steps along the runway. 0–8: first pass, one per section. 9: the turn to Look Again.
+  // 10–19: Look Again (10–18 the sections, 19 coming back). 20–21: the difference.
+  const GATE = 9, LOOK0 = 10, DIFF0 = 20, STEPS_LOCKED = 10, STEPS_OPEN = 22;
+  const stateOf = (step) => step < GATE ? 'first' : step === GATE ? 'gate' : step < DIFF0 ? 'look' : 'diff';
   function makeJourney(cfg) {
     const wrap = $(cfg.wrap), stage = $('.journey-stage', wrap), runway = $('.journey-runway', wrap);
-    const J = { cfg, wrap, stage, runway, step: -1, steps: Number(wrap.dataset.steps), geo: null, enabled: cfg.enabled !== false };
-    J.render = () => {
-      J.geo = renderRoute($(cfg.route), cfg.routeOpts);
-      J.walker = $('.walker', J.geo.svg);
-      J.reserve();
-    };
+    const J = { cfg, wrap, stage, runway, step: -1, steps: STEPS_LOCKED, geo: null };
+    J.setSteps = (n) => { J.steps = n; runway.style.setProperty('--steps', n); };
+    J.render = () => { J.geo = renderRoute($(cfg.route), cfg.routeOpts); J.walker = $('.walker', J.geo.svg); J.reserve(); };
     // Reserve the panel height of the busiest step, so the panel never clips and the map
-    // (which takes the remaining space) keeps one size while the figure moves.
+    // (which takes the remaining space) keeps one size through all three states.
     J.measure = () => {
       const ex = $('.explorer', stage); if (!ex) return;
       ex.style.minHeight = '';
       let max = 0;
-      for (let i = 0; i < J.steps; i++) { cfg.onStep(J, i); max = Math.max(max, ex.offsetHeight); }
+      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); }
+      // the busiest date in the filter (16 September, five records) needs its room too
+      const keep = state.date; state.date = null; cfg.onStep(J, 0, true); setDate('2026-09-16'); max = Math.max(max, ex.offsetHeight); state.date = keep; $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterDay === keep)));
       ex.style.minHeight = `${Math.ceil(max)}px`;
     };
-    J.reserve = () => {
-      stage.classList.remove('compact');
-      J.measure(); J.pin();
-      J.step = -1; J.update(true);
-    };
-    // How far the stage may slide up under the masthead: only the legend may go, never the
-    // label row at the top of the map (or, on the vertical map, the map window itself).
+    J.reserve = () => { stage.classList.remove('compact'); J.measure(); J.pin(); J.step = -1; J.update(true); };
     J.allowance = () => {
       const st = stage.getBoundingClientRect().top;
       const names = J.geo && J.geo.L.o === 'h' ? $$('.sec-name', J.geo.svg) : [];
-      // on the vertical (phone) map, the dot key stays in view: only what sits above it may slide away
-      const key = J.geo && J.geo.L.o === 'v' ? $('.lg-key-label', stage) : null;
-      const first = names.length ? Math.min(...names.map((n) => n.getBoundingClientRect().top)) : (key ? key.getBoundingClientRect().top : $('.route-window', stage).getBoundingClientRect().top);
+      const first = names.length ? Math.min(...names.map((n) => n.getBoundingClientRect().top)) : $('.route-window', stage).getBoundingClientRect().top;
       return Math.max(0, first - st - 6);
     };
-    // Pin the stage under the masthead. If it is taller than the screen, first tighten its spacing,
-    // then let it slide up by at most the allowance. The panel and the label row both stay in view.
     J.pin = () => {
-      const mast = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mast')) || 0;
-      const over = () => stage.offsetHeight - (window.innerHeight - mast);
+      const over = () => stage.offsetHeight - (window.innerHeight - mastH());
       if (over() > 0 && !stage.classList.contains('compact')) { stage.classList.add('compact'); J.measure(); }
-      J.top = mast - Math.max(0, Math.min(over(), J.allowance()));
+      J.top = mastH() - Math.max(0, Math.min(over(), J.allowance()));
       stage.style.top = `${J.top}px`;
     };
     J.progress = () => {
@@ -255,40 +260,61 @@
       const run = wrap.offsetHeight - stage.offsetHeight;
       return run > 0 ? Math.max(0, Math.min(1, (top - r.top) / run)) : 0;
     };
-    // distance along the route for a step (and fraction inside it)
+    // where the walker stands: the first pass and Look Again each walk the route once
     J.distance = (step, frac) => {
-      const spans = J.geo.spans;
-      if (step >= spans.length) return spans[spans.length - 1].b - 22;  // keep the figure clear of the 'office' label
-      const s = spans[step];
+      const spans = J.geo.spans, local = step >= LOOK0 ? step - LOOK0 : step;
+      if (step === GATE || local >= spans.length) return spans[spans.length - 1].b - 22;
+      const s = spans[local];
       if (reduceMotion()) return (s.a + s.b) / 2;
       return s.a + (s.b - s.a) * frac;
     };
     J.update = (force) => {
       if (!J.geo) return;
-      let step = 0, frac = 0;
-      if (J.enabled) { const p = J.progress() * J.steps; step = Math.min(J.steps - 1, Math.floor(p)); frac = Math.min(1, Math.max(0, p - step)); }
-      const d = J.distance(step, Math.min(1, frac * 1.15));
+      const p = J.progress() * J.steps; const step = Math.min(J.steps - 1, Math.floor(p)); const frac = Math.min(1, Math.max(0, p - step));
+      const st = stateOf(step);
+      let d;
+      if (st === 'diff') d = J.geo.L.len * Math.min(1, ((step - DIFF0) + frac) / 2);   // on the phone the window pans over the whole route
+      else d = J.distance(step, Math.min(1, frac * 1.15));
       const pt = J.geo.L.P(d, 0);
-      if (J.walker) { J.walker.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); J.walker.style.display = J.enabled ? '' : 'none'; }
+      if (J.walker) { J.walker.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); J.walker.style.display = st === 'diff' ? 'none' : ''; }
       follow(J, pt);
-      if (step !== J.step || force) { J.step = step; cfg.onStep(J, step); }
+      if (step !== J.step || force) { const prev = J.step; J.step = step; cfg.onStep(J, step, false, prev); }
     };
     J.goto = (i) => {
       i = Math.max(0, Math.min(J.steps - 1, i));
-      const mast = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mast')) || 0;
       const run = wrap.offsetHeight - stage.offsetHeight;
-      const top = wrap.getBoundingClientRect().top + window.scrollY - (J.top ?? mast) + run * ((i + (reduceMotion() ? 0.5 : 0.15)) / J.steps);
+      const top = wrap.getBoundingClientRect().top + window.scrollY - (J.top ?? mastH()) + run * ((i + (reduceMotion() ? 0.5 : 0.15)) / J.steps);
       window.scrollTo({ top: Math.ceil(top), behavior: reduceMotion() ? 'instant' : 'smooth' });
     };
     return J;
   }
-  // On the vertical (phone) route, slide the map so the figure stays in view.
+  // On the vertical (phone) route, slide the map so the walker stays in view.
   function follow(J, pt) {
     const win = J.stage.querySelector('.route-window'); const inner = $(J.cfg.route);
     if (J.geo.L.o !== 'v' || !win) { inner.style.transform = ''; return; }
     const scale = inner.clientWidth / 400, svgH = 1160 * scale, winH = win.clientHeight;
     const off = Math.max(0, Math.min(svgH - winH, pt.y * scale - winH * 0.42));
     inner.style.transform = `translateY(${-off.toFixed(1)}px)`;
+  }
+
+  /* ----- one step of the route ----- */
+  function routeStep(J, step, measuring, prev) {
+    const st = stateOf(step), svg = J.geo.svg;
+    if (!measuring && prev !== undefined && prev !== step) clearDate(true);
+    J.wrap.dataset.state = st;
+    const neg = st === 'look';
+    J.wrap.classList.toggle('journey-look', neg); J.wrap.classList.toggle('negative', neg);
+    $$('[data-panel]', J.wrap).forEach((p) => { p.hidden = p.dataset.panel !== st; });
+    $$('.rs-btn').forEach((b) => { const k = b.dataset.stateGo; const cur = k === st || (k === 'first' && st === 'gate'); if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    // what can be reached from the keyboard follows what is in view
+    $$('.layer-diary .mark', svg).forEach((m) => m.setAttribute('tabindex', st === 'look' ? '-1' : '0'));
+    const tram = $('.tram-open', svg); if (tram) tram.setAttribute('tabindex', st === 'look' || st === 'diff' ? '0' : '-1');
+    if (st === 'first' || st === 'gate') {
+      $$('.a-sec', svg).forEach((g) => { g.classList.remove('shown', 'current'); $$('[data-group]', g).forEach((n) => n.setAttribute('tabindex', '-1')); });
+      if (st === 'first') firstStep(J, step); else gateStep(J);
+    } else if (st === 'look') lookStep(J, step - LOOK0);
+    else diffStep(J);
+    if (!measuring) markSelected();
   }
 
   /* ----- first pass ----- */
@@ -298,14 +324,48 @@
       return `<button type="button" class="pill" data-sec-index="${i}" aria-pressed="false"><span class="pill-n">${i + 1}</span> ${esc(s.short)} <span class="pill-c">${n}</span></button>`;
     }).join('');
   }
+  // The date filter: the thirty days of the diary. A date shows its records on the route itself.
   function renderStrip() {
     $('#date-strip').innerHTML = days.map((iso, i) => {
       const list = entries.filter((e) => e.date === iso); const d = parse(iso);
       const month = i === 0 || d.getUTCDate() === 1 ? `<span class="day-month">${MONTHS[d.getUTCMonth()]}</span>` : '';
       if (!list.length) return `<span class="day-cell empty" aria-hidden="true">${month}<span class="day-num">${d.getUTCDate()}</span></span>`;
-      const label = `${longDate(iso)}: ${list.length} ${list.length === 1 ? 'camera record' : 'camera records'}. ${list.length === 1 ? 'Read the record.' : 'Read the records.'}`;
-      return `<button type="button" class="day-cell has" data-day="${iso}" aria-label="${esc(label)}">${month}<span class="day-num">${d.getUTCDate()}</span><span class="day-dots" aria-hidden="true">${list.map((e) => `<i class="${dotClass(e)}"></i>`).join('')}</span></button>`;
+      const on = list.filter((e) => e.section).length, off = list.length - on;
+      const label = `${longDate(iso)}: ${on ? `${on} on my route` : 'none on my route'}${off ? `, ${off} away from it` : ''}. Show on the route.`;
+      return `<button type="button" class="day-cell has" data-filter-day="${iso}" aria-pressed="false" aria-label="${esc(label)}">${month}<span class="day-num">${d.getUTCDate()}</span><span class="day-dots" aria-hidden="true">${list.map((e) => `<i class="${dotClass(e)}"></i>`).join('')}</span></button>`;
     }).join('');
+    $$('#date-strip [data-filter-day]').forEach((b) => {
+      const on = (v) => { if (!state.date) highlight(v ? b.dataset.filterDay : null); };
+      b.addEventListener('mouseenter', () => on(true)); b.addEventListener('mouseleave', () => on(false));
+      b.addEventListener('focus', () => on(true)); b.addEventListener('blur', () => on(false));
+    });
+  }
+  function highlight(iso) { $$('#route-main .layer-diary .mark').forEach((m) => m.classList.toggle('hl', !!iso && m.dataset.date === iso)); }
+  function entryButton(e) {
+    const where = e.section ? secById[e.section].short : 'away from my route';
+    return `<li><button type="button" class="entry-btn" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record."><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><span class="eb-date">${e.date === state.date ? esc(where) : shortDate(e.date)}</span> <span class="eb-mode">${esc(REACT_SHORT[e.reaction])}</span><span class="eb-go" aria-hidden="true">→</span></button></li>`;
+  }
+  function setDate(iso) {
+    if (state.date === iso) { clearDate(); return; }
+    state.date = iso; highlight(null);
+    const list = entries.filter((e) => e.date === iso).sort((a, b) => a.id.localeCompare(b.id));
+    const on = list.filter((e) => e.section), off = list.filter((e) => !e.section);
+    $('#sec-index').textContent = `Day ${days.indexOf(iso) + 1} of 30`;
+    $('#sec-name').textContent = longDate(iso);
+    $('#sec-count').innerHTML = `${on.length ? `${on.length} camera ${on.length === 1 ? 'record' : 'records'} on my route` : 'No camera record on my route'}${off.length ? ` · ${off.length} away from it, not on the map` : ''} <button type="button" class="link-btn" data-clear-date>Show all dates</button>`;
+    $('#sec-entries').innerHTML = list.map(entryButton).join('');
+    $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterDay === iso)));
+    $$('#date-strip .day-cell').forEach((c) => c.classList.remove('lit'));
+    const svg = $('#route-main svg');
+    $$('.sec-band, .sec-name', svg).forEach((b) => b.classList.remove('active'));
+    $$('.layer-diary .mark', svg).forEach((m) => { const hit = m.dataset.date === iso; m.classList.toggle('lit', hit); m.classList.toggle('dim', !hit); });
+    $$('#section-pills .pill').forEach((p) => p.setAttribute('aria-pressed', 'false'));
+  }
+  function clearDate(silent) {
+    if (!state.date) return;
+    state.date = null;
+    $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    if (!silent && route.step >= 0) routeStep(route, route.step);
   }
   function firstStep(J, i) {
     const s = D.sections[i];
@@ -313,53 +373,49 @@
     $('#sec-index').textContent = `Section ${i + 1} of 9`;
     $('#sec-step').textContent = `${i + 1} / 9`;
     $('#sec-name').textContent = s.name;
-    $('#sec-count').textContent = list.length ? `${list.length} camera ${list.length === 1 ? 'record' : 'records'} here` : 'No camera record here. That doesn’t mean there was no camera.';
-    $('#sec-entries').innerHTML = list.map((e) => `<li><button type="button" class="entry-btn" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record."><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><span class="eb-date">${shortDate(e.date)}</span> <span class="eb-mode">${esc(REACT_SHORT[e.reaction])}</span><span class="eb-go" aria-hidden="true">→</span></button></li>`).join('');
+    $('#sec-count').textContent = list.length ? `${list.length} camera ${list.length === 1 ? 'record' : 'records'} here` : 'No camera record here.';
+    $('#sec-entries').innerHTML = list.map(entryButton).join('');
     const dates = new Set(list.map((e) => e.date));
-    $$('#date-strip .day-cell').forEach((c) => c.classList.toggle('lit', dates.has(c.dataset.day)));
-    $('#strip-note').textContent = list.length ? '' : 'No camera record in this section.';
+    $$('#date-strip .day-cell').forEach((c) => c.classList.toggle('lit', dates.has(c.dataset.filterDay)));
     $$('#section-pills .pill').forEach((p, k) => p.setAttribute('aria-pressed', String(k === i)));
     const svg = J.geo.svg;
     $$('.sec-band', svg).forEach((b) => b.classList.toggle('active', b.dataset.section === s.id));
     $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', b.dataset.section === s.id));
-    $$('.mark', svg).forEach((m) => { m.classList.toggle('lit', m.dataset.section === s.id); m.classList.toggle('dim', m.dataset.section !== s.id); });
-    $('#sec-prev').disabled = i === 0; $('#sec-next').disabled = i === 8;
-    markSelected();
+    $$('.layer-diary .mark', svg).forEach((m) => { m.classList.toggle('lit', m.dataset.section === s.id); m.classList.toggle('dim', m.dataset.section !== s.id); });
+    $('#sec-prev').disabled = i === 0; $('#sec-next').disabled = false;
+    if (state.date) { const d = state.date; state.date = null; setDate(d); }
+  }
+  // the turn: the end of the route, everything recorded, and the way into Look Again
+  function gateStep(J) {
+    const svg = J.geo.svg;
+    $$('.sec-band, .sec-name', svg).forEach((b) => b.classList.remove('active'));
+    $$('.layer-diary .mark', svg).forEach((m) => m.classList.remove('lit', 'dim'));
   }
 
-  /* ----- look again ----- */
+  /* ----- look again: the same route, what I found by looking ----- */
+  const foundBy = (i) => D.audit.filter((g) => g.part === 'return' ? i >= 9 : (g.section === 'S01|S02' ? i >= 1 : secIndex[g.section] <= i)).reduce((a, g) => a + g.count, 0);
   function lookStep(J, i) {
     const svg = J.geo.svg;
-    const looking = state.look;
     $$('.a-sec', svg).forEach((g) => {
-      const show = looking && Number(g.dataset.step) <= i;
+      const show = Number(g.dataset.step) <= i;
       g.classList.toggle('shown', show);
-      g.classList.toggle('current', looking && Number(g.dataset.step) === i);
+      g.classList.toggle('current', Number(g.dataset.step) === i);
       $$('[data-group]', g).forEach((n) => n.setAttribute('tabindex', show ? '0' : '-1'));
     });
-    const secIdx = Math.min(i, 8);
-    $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', looking && i < 9 && b.dataset.section === D.sections[secIdx].id));
-    // running tally of what has been revealed
-    const revealed = D.audit.filter((g) => g.part === 'return' ? i >= 9 : (g.section === 'S01|S02' ? i >= 1 : secIndex[g.section] <= i));
-    $('#look-tally').textContent = '';  // the count is carried by the ruler above the walk
-    $('#look-prev').disabled = !looking || i === 0; $('#look-next').disabled = !looking || i === 9;
-    if (!looking) {
-      $('#look-step').textContent = '';
-      $('#look-name').textContent = 'The same route';
-      $('#look-diary').textContent = 'From home to the office, before I look again.';
-      $('#look-rec-label').hidden = true; $('#look-recorded').innerHTML = '';
-      return;
-    }
-    $('#look-rec-label').hidden = false;
+    $$('.sec-band', svg).forEach((b) => b.classList.remove('active'));
+    $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', i < 9 && b.dataset.section === D.sections[i].id));
+    $$('.layer-diary .mark', svg).forEach((m) => m.classList.remove('lit', 'dim'));
+    $('#look-prev').disabled = false; $('#look-next').disabled = false;
+    $('#look-count').textContent = `${foundBy(i)} of 70 found`;
+    const tramBtn = '<button type="button" class="link-btn tram-link" data-tram="1">Tram 4/6, both directions: the detail →</button>';
     if (i >= 9) {
       $('#look-step').textContent = 'Coming back';
       $('#look-name').textContent = 'Then I went back';
-      $('#look-diary').textContent = 'On the tram back, I kept one total for the whole stretch, so these aren’t placed on the map.';
-      $('#look-recorded').innerHTML = `<p class="rec-line"><span class="rec-ticks" aria-hidden="true">${'<i></i>'.repeat(25)}</span><strong>25</strong> on the tram from Nyugati pályaudvar to Mechwart liget, right-hand window. One total for the whole stretch. <button type="button" class="link-btn" data-group="G-010">G-010 →</button></p><p class="rec-line muted">Apart from the tram, my way back isn’t in my records: it is neither a zero nor part of the 70.</p>`;
+      $('#look-diary').textContent = 'On the tram back, I kept one total for the whole stretch, so these ticks lie loose along it.';
+      $('#look-recorded').innerHTML = `<p class="rec-line"><span class="rec-ticks loose" aria-hidden="true">${'<i></i>'.repeat(25)}</span><strong>25</strong> on the tram from Nyugati pályaudvar to Mechwart liget, right-hand window. One total for the whole stretch. <button type="button" class="link-btn" data-group="G-010">G-010 →</button></p><p class="rec-line muted">Apart from the tram, my way back isn’t in my records: it is neither a zero nor part of the 70.</p><p class="rec-line">${tramBtn}</p>`;
       return;
     }
     const s = D.sections[i];
-    const nDiary = routeEntries.filter((e) => e.section === s.id).length;
     $('#look-step').textContent = `Section ${i + 1} of 9`;
     $('#look-name').textContent = s.name;
     $('#look-diary').textContent = '';
@@ -367,8 +423,23 @@
     let html = groups.map((g) => `<p class="rec-line${g.section === 'S01|S02' ? ' unresolved' : ''}"><span class="rec-ticks" aria-hidden="true">${'<i></i>'.repeat(g.count)}</span><strong>${g.count}</strong> ${esc(g.where)}${g.view ? ` <span class="muted">· ${esc(g.view)}</span>` : ''} <button type="button" class="link-btn" data-group="${g.id}">${g.id} →</button></p>`).join('');
     if (i === 1) html += `<p class="rec-line muted">These four were near home or on this walk. I can’t say which, so they sit in their own row.</p>`;
     if (D.sectionStates[s.id] === 'looked') html += `<p class="rec-line"><span class="lg-box" aria-hidden="true"></span> ${s.id === 'S09' ? 'I looked inside the elevator cabin and found nothing new. I already knew that camera.' : s.id === 'S05' ? 'I looked inside the train and found nothing new.' : 'I looked here and found nothing new.'}</p>`;
+    if (s.id === 'S03') html += `<p class="rec-line">${tramBtn}</p>`;
     if (!html) html = '<p class="rec-line muted">Nothing recorded here.</p>';
     $('#look-recorded').innerHTML = html;
+  }
+
+  /* ----- the difference: both layers on the same route ----- */
+  function diffStep(J) {
+    const svg = J.geo.svg;
+    $$('.a-sec', svg).forEach((g) => { g.classList.add('shown'); g.classList.remove('current'); $$('[data-group]', g).forEach((n) => n.setAttribute('tabindex', '0')); });
+    $$('.sec-band, .sec-name', svg).forEach((b) => b.classList.remove('active'));
+    $$('.layer-diary .mark', svg).forEach((m) => m.classList.remove('lit', 'dim'));
+  }
+  function setLayer(k) {
+    state.layer = k;
+    $('#route-main').dataset.layer = k;
+    $$('.diff-panel [data-layer]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === k)));
+    $('.diff-n13').classList.toggle('dimmed', k === 'a'); $('.diff-n70').classList.toggle('dimmed', k === 'd');
   }
 
   /* ================= other views ================= */
@@ -407,16 +478,6 @@
         </button>
       </li>`).join('');
   }
-  function renderCalendar() {
-    $('#calendar').innerHTML = days.map((iso, i) => {
-      const list = entries.filter((e) => e.date === iso); const d = parse(iso);
-      const monthStart = i === 0 || d.getUTCDate() === 1;
-      return `<div class="cal-day${list.length ? '' : ' blank'}${iso === '2026-09-27' ? ' method-change' : ''}">
-        <div class="cal-stack">${list.map((e) => `<button type="button" class="cal-dot ${dotClass(e)}" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record."></button>`).join('')}</div>
-        ${list.length ? `<button type="button" class="cal-date" data-day="${iso}" aria-label="${esc(longDate(iso))}: ${list.length} ${list.length === 1 ? 'camera record' : 'camera records'}. Read.">` : '<span class="cal-date">'}${d.getUTCDate()}${monthStart ? `<span class="cal-month">${MONTHS[d.getUTCMonth()]}</span>` : ''}${list.length ? '</button>' : '</span>'}
-      </div>`;
-    }).join('');
-  }
   const MODES = ['Accidental', 'Expected / remembered', 'Active scanning'];
   const BANDS = [
     { label: 'What I did', red: true, rows: ['Stopped / inhibited action', 'Inspected / photographed camera'] },
@@ -442,288 +503,9 @@
     $(holder).innerHTML = `<img src="${h.src}" width="${h.w}" height="${h.h}" alt="">`;
   }
 
-  /* ----- tram: direction of travel and the window I looked from ----- */
-  function tickGrid(parent, x, y, w, count, cls, pitch = 7, rowH = 20, h = 14) {
-    const per = Math.max(1, Math.floor((w + pitch * 0.4) / pitch)); const rows = Math.ceil(count / per);
-    for (let i = 0; i < count; i++) {
-      const r = Math.floor(i / per), inRow = r === rows - 1 ? count - r * per : per, rw = (inRow - 1) * pitch;
-      const cx = x + (w - rw) / 2 + (i % per) * pitch, cy = y + r * rowH;
-      el('line', { x1: cx, y1: cy, x2: cx, y2: cy + h, class: cls }, parent);
-    }
-    return rows * rowH;
-  }
-  // Plain ticks, one per camera, in groups of five so they can be counted. Left-aligned at x.
-  function tally(parent, x, y, count, cls, h = 16) {
-    const pitch = 5, gap = 9;
-    for (let i = 0; i < count; i++) { const cx = x + i * pitch + Math.floor(i / 5) * gap; el('line', { x1: cx, y1: y, x2: cx, y2: y + h, class: cls }, parent); }
-    return (count - 1) * pitch + Math.floor((count - 1) / 5) * gap;
-  }
-  function arrowLine(parent, xa, xb, y, dir, cls) {
-    el('line', { x1: xa, y1: y, x2: xb, y2: y, class: cls }, parent);
-    const tip = dir > 0 ? xb : xa; el('path', { d: `M${tip - dir * 14},${y - 8} L${tip},${y} L${tip - dir * 14},${y + 8}`, class: cls + ' arrow' }, parent);
-  }
-  // A small tram seen from the side, standing on the track, with its pantograph and windows, and a text label below the track.
-  function tramGlyph(parent, cx, y, dir) {
-    const g = el('g', { class: 'tram-glyph' }, parent);
-    const w = 58, h = 17, top = y - 4 - h;   // body sits just above the rail
-    el('path', { d: `M${cx - 6},${top} l6,-7 l6,7 M${cx},${top - 7} h-8`, class: 'tg-pole' }, g);
-    // body with a sloped front in the direction of travel
-    const back = cx - dir * w / 2, front = cx + dir * w / 2;
-    el('path', { d: `M${back},${top} L${front - dir * 6},${top} L${front},${top + 7} L${front},${top + h} L${back},${top + h} Z`, class: 'tg-body' }, g);
-    for (const k of [0, 1, 2, 3]) el('rect', { x: cx - w / 2 + 6 + k * 12, y: top + 3, width: 8, height: 6, class: 'tg-win' }, g);
-    for (const dx of [-w / 2 + 11, w / 2 - 11]) el('circle', { cx: cx + dx, cy: y - 3, r: 2.6, class: 'tg-wheel' }, g);
-    txt(g, cx, y + 17, 'tram 4/6', 'tg-label');
-    return g;
-  }
-  function renderTram() {
-    const narrow = isNarrow();
-    const W = narrow ? 400 : 960, x0 = narrow ? 16 : 40, x1 = narrow ? 384 : 720, len = x1 - x0;
-    const H = narrow ? 482 : 398;
-    const px = (f) => x0 + len * f;
-    const parts = secById.S03.parts;
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'tram-svg', role: 'group', 'aria-label': 'Counting cameras from tram 4/6, one part of the audit. Outbound tram ride, Mechwart liget to Nyugati pályaudvar across Margaret Bridge, counted by stretch: 7 cameras before the bridge, 1 on it, 13 on the Pest side. Return tram ride, Nyugati pályaudvar to Mechwart liget: 25 cameras counted on the return ride. Individual locations not recorded.' });
-
-    // ---- outbound ride: counted by stretch, crossing the bridge
-    const yT = 96, fTop = yT + 28, fH = narrow ? 64 : 58;
-    txt(svg, x0, 22, 'OUTBOUND TRAM RIDE', 'dir-label', 'start');
-    txt(svg, x0, 40, 'Mechwart liget → Nyugati pályaudvar · counted by stretch', 'dir-sub', 'start');
-    el('rect', { x: px(0.42), y: yT - 26, width: px(0.58) - px(0.42), height: fTop + fH + 30 - (yT - 26), class: 'river' }, svg);
-    arrowLine(svg, x0, x1 + (narrow ? 0 : 14), yT, 1, 'track');
-    for (const k of [-7, 7]) el('line', { x1: px(0.42), y1: yT + k, x2: px(0.58), y2: yT + k, class: 'deck' }, svg);
-    el('circle', { cx: x0, cy: yT, r: 5, class: 'stop' }, svg); el('circle', { cx: x1, cy: yT, r: 5, class: 'stop' }, svg);
-    // on the phone the tram drawing sits close to the start, so the stop names go up to the line of the bridge label
-    txt(svg, x0, yT - (narrow ? 30 : 14), 'Mechwart liget', 'stop-name small', 'start');
-    txt(svg, x1, yT - (narrow ? 30 : 14), narrow ? 'Nyugati' : 'Nyugati pályaudvar', 'stop-name small', 'end');
-    txt(svg, (px(0.42) + px(0.58)) / 2, yT - 30, narrow ? 'bridge' : 'Margaret Bridge', 'stop-name small');
-    tramGlyph(svg, px(narrow ? 0.335 : 0.22), yT, 1);
-    for (const p of parts) {
-      const gr = D.audit.find((q) => q.section === 'S03' && q.part === p.id);
-      const a = px(p.a) + (p.a > 0 ? 3 : 0), b = px(p.b) - (p.b < 1 ? 3 : 0);
-      const g = el('g', { class: 'agroup', role: 'button', tabindex: '0', 'data-group': gr.id, 'aria-label': `${gr.id}: ${gr.count} ${gr.count === 1 ? 'camera' : 'cameras'}, ${p.name}, going out. Open details.` }, svg);
-      el('rect', { x: a, y: fTop, width: b - a, height: fH, class: 'field' }, g);
-      tickGrid(g, a + 6, fTop + 10, b - a - 12, gr.count, 'tick', narrow ? 6 : 7, 20, 14);
-      txt(g, (a + b) / 2, fTop + fH - 9, String(gr.count), 'field-n');
-      const name = narrow ? (p.id === 'before' ? 'before bridge' : p.id === 'bridge' ? 'on it' : 'Pest side') : (p.id === 'before' ? 'before Margaret Bridge' : p.id === 'bridge' ? 'on the bridge' : 'on the Pest side');
-      txt(svg, (a + b) / 2, fTop + fH + 18, name, 'part-label');
-    }
-
-    // ---- return ride: the same stretch, one total, no stretches and no bridge marked
-    const y0 = 238, yR = y0 + 86;
-    txt(svg, x0, y0, 'RETURN TRAM RIDE', 'dir-label', 'start');
-    txt(svg, x0, y0 + 18, 'Nyugati pályaudvar → Mechwart liget · one total', 'dir-sub', 'start');
-    arrowLine(svg, x0 - (narrow ? 0 : 14), x1, yR, -1, 'track track-return');
-    el('circle', { cx: x0, cy: yR, r: 5, class: 'stop' }, svg); el('circle', { cx: x1, cy: yR, r: 5, class: 'stop' }, svg);
-    txt(svg, x0, yR + 24, 'Mechwart liget', 'stop-name small', 'start');
-    txt(svg, x1, yR + 24, narrow ? 'Nyugati' : 'Nyugati pályaudvar', 'stop-name small', 'end');
-    tramGlyph(svg, px(0.6), yR, -1);
-    // bracket over the whole stretch
-    const yb = yR - 36;
-    el('path', { d: `M${x0},${yb + 7} L${x0},${yb} L${x1},${yb} L${x1},${yb + 7}`, class: 'bracket whole' }, svg);
-    txt(svg, x0 + 4, yb - 7, 'the whole stretch', 'part-label', 'start');
-    const g = D.audit.find((q) => q.part === 'return');
-    const rg = el('g', { class: 'agroup', role: 'button', tabindex: '0', 'data-group': g.id, 'aria-label': `${g.id}: 25 cameras counted on the return ride. Individual locations not recorded. Open details.` }, svg);
-    if (narrow) {
-      const bx = x0, by = yR + 40, bw = len, bh = 84;
-      el('path', { d: `M${x0 + 130},${yb} L${x0 + 130},${by}`, class: 'leader' }, svg);
-      el('rect', { x: bx, y: by, width: bw, height: bh, class: 'field field-agg' }, rg);
-      txt(rg, bx + 14, by + 40, '25', 'agg-big', 'start');
-      tally(rg, bx + 62, by + 14, 25, 'tick', 16);
-      txt(rg, bx + 62, by + 50, 'cameras counted on the return ride', 'part-label strong', 'start');
-      txt(rg, bx + 62, by + 68, 'Individual locations not recorded', 'part-label', 'start');
-    } else {
-      const bx = 752, by = yb - 22, bw = 196, bh = 120;
-      el('path', { d: `M${x1},${yb} L${bx},${yb}`, class: 'leader' }, svg);
-      el('rect', { x: bx, y: by, width: bw, height: bh, class: 'field field-agg' }, rg);
-      txt(rg, bx + 14, by + 36, '25', 'agg-big', 'start');
-      txt(rg, bx + 62, by + 20, 'cameras counted', 'part-label strong', 'start'); txt(rg, bx + 62, by + 36, 'on the return ride', 'part-label strong', 'start');
-      tally(rg, bx + 14, by + 54, 25, 'tick', 16);
-      txt(rg, bx + 14, by + 92, 'Individual locations', 'part-label', 'start'); txt(rg, bx + 14, by + 108, 'not recorded', 'part-label', 'start');
-    }
-    // key
-    const ky = narrow ? H - 14 : 40, kx = narrow ? x0 : 790;
-    el('line', { x1: kx, y1: ky - 12, x2: kx, y2: ky + 2, class: 'tick' }, svg);
-    txt(svg, kx + 10, ky, 'one tick = one camera', 'part-label', 'start');
-    const box = $('#tram-graphic'); box.innerHTML = ''; box.appendChild(svg);
-  }
-
-  /* ----- 13 and 70: one route spine, two kinds of record ----- */
-  function renderCompare() {
-    const narrow = isNarrow();
-    const box = $('#compare'); box.innerHTML = '';
-    const len = narrow ? 620 : 900, spans = sectionSpans(len);
-    // P(d, off): d = distance along the route; off > 0 = the diary side, off < 0 = the afternoon side
-    const X = 196, Y = 196;
-    const G = narrow
-      ? { W: 400, H: len + 130, P: (d, off) => ({ x: X - off, y: 78 + d }) }
-      : { W: 1200, H: 430, P: (d, off) => ({ x: 170 + d, y: Y - off }) };
-    const svg = el('svg', { viewBox: `0 0 ${G.W} ${G.H}`, class: `compare-svg compare-${narrow ? 'v' : 'h'}`, role: 'group', 'aria-label': 'The route, once. On one side, the 13 camera records by section. On the other, the 70 cameras from 16 October by section, with 4 not placed in one section and 25 from the tram back recorded as one total.' }, box);
-    const s3 = spans.find((s) => s.id === 'S03'); const fr = (s, f) => s.a + (s.b - s.a) * f;
-    // two lanes, one per kind of record, either side of the shared route
-    if (narrow) { el('rect', { x: 66, y: 66, width: X - 14 - 66, height: len + 24, class: 'lane lane-d' }, svg); el('rect', { x: X + 14, y: 66, width: 316 - X - 14, height: len + 24, class: 'lane lane-a' }, svg); }
-    else { el('rect', { x: 170, y: Y - 128, width: len, height: 114, class: 'lane lane-d' }, svg); el('rect', { x: 170, y: Y + 30, width: len, height: 58, class: 'lane lane-a' }, svg); }
-    // the river, only across the route and its two lanes
-    { const a = G.P(fr(s3, 0.42), 0), b = G.P(fr(s3, 0.58), 0);
-      if (narrow) { el('rect', { x: 0, y: a.y, width: 318, height: b.y - a.y, class: 'river' }, svg); txt(svg, 312, (a.y + b.y) / 2 + 4, 'Danube', 'river-label', 'end'); }
-      else { el('rect', { x: a.x, y: 46, width: b.x - a.x, height: Y + 88 - 46, class: 'river' }, svg); txt(svg, (a.x + b.x) / 2, 38, 'Margaret Bridge · Danube', 'stop-name small'); } }
-    for (const s of spans) { const a = G.P(s.a, 0), b = G.P(s.b, 0); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: `seg seg-${s.mode}` }, svg); }
-    // landmarks on the shared route
-    for (const lm of D.landmarks) {
-      if (lm.bridge || lm.row === 2) continue;
-      const d = landmarkPos(spans, lm), p = G.P(d, 0);
-      el('circle', { cx: p.x, cy: p.y, r: 4.5, class: 'stop' }, svg);
-      if (narrow) txt(svg, p.x + 9, p.y - 4, lm.name, 'c-landmark', 'start');
-      else txt(svg, p.x + 6, p.y - 10, lm.name, 'c-landmark', 'start');
-    }
-    spans.forEach((s, i) => { if (i > 0) { const a = G.P(s.a, 7), b = G.P(s.a, -7); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'boundary' }, svg); } });
-    const st = G.P(0, 0), en = G.P(len, 0);
-    el('circle', { cx: st.x, cy: st.y, r: 8, class: 'start-ring' }, svg); el('circle', { cx: st.x, cy: st.y, r: 3.5, class: 'end-cap' }, svg);
-    el('rect', { x: en.x - 6, y: en.y - 6, width: 12, height: 12, class: 'end-cap' }, svg);
-    if (narrow) { txt(svg, st.x, st.y - 16, 'home', 'end-label'); txt(svg, en.x, en.y + 26, 'office', 'end-label'); }
-    else { txt(svg, st.x - 16, st.y + 4, 'home', 'end-label', 'end'); txt(svg, en.x + 16, en.y + 4, 'office', 'end-label', 'start'); }
-    for (const s of spans) {
-      const m = (s.a + s.b) / 2;
-      if (narrow) { const p = G.P(m, 0); txt(svg, 6, p.y + 4, s.short.toUpperCase(), 'sec-name', 'start'); }
-      else { const p = G.P(m, -20); txt(svg, p.x, p.y + 4, s.short.toUpperCase(), 'sec-name'); }
-    }
-
-    // diary: one dot per entry, stacked away from the spine
-    const dg = el('g', { class: 'c-diary' }, svg);
-    for (const s of spans) {
-      const list = routeEntries.filter((e) => e.section === s.id).sort((a, b) => a.date.localeCompare(b.date));
-      if (!list.length) continue;
-      if (s.id === 'S03') { list.forEach((e) => cDot(dg, G.P(fr(s, e.at) - (e.at === 1 ? 10 : 0), 26), e)); continue; }
-      const m = (s.a + s.b) / 2;
-      list.forEach((e, k) => cDot(dg, G.P(m, 26 + k * 17), e));
-      const c = G.P(m, 26 + list.length * 17);
-      txt(dg, c.x + (narrow ? 4 : 0), c.y + (narrow ? 5 : 4), String(list.length), 'c-count', narrow ? 'end' : 'middle');
-    }
-
-    // the afternoon: one tick per camera, in rows on the other side
-    const ag = el('g', { class: 'c-audit' }, svg);
-    const pitch = 6;
-    function tickRow(groups, mid, label, cls) {
-      const total = groups.reduce((x, g) => x + g.count, 0);
-      let i = 0;
-      for (const g of groups) {
-        const gg = el('g', { class: 'agroup', role: 'button', tabindex: '0', 'data-group': g.id, 'aria-label': `${g.id}: ${g.count} ${g.count === 1 ? 'camera' : 'cameras'}, ${g.where}. Open details.` }, ag);
-        const pts = [];
-        for (let k = 0; k < g.count; k++, i++) {
-          if (narrow) { const p = G.P(mid, -(26 + i * pitch)); pts.push(p); el('line', { x1: p.x, y1: p.y - 7, x2: p.x, y2: p.y + 7, class: cls }, gg); }
-          else { const p = G.P(mid - ((total - 1) * pitch) / 2 + i * pitch, -40); pts.push(p); el('line', { x1: p.x, y1: p.y, x2: p.x, y2: p.y + 14, class: cls }, gg); }
-        }
-        const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
-        el('rect', { x: Math.min(...xs) - 4, y: Math.min(...ys) - (narrow ? 11 : 4), width: Math.max(...xs) - Math.min(...xs) + 8, height: narrow ? 22 : 22, class: 'hit' }, gg);
-      }
-      if (narrow) { const p = G.P(mid, -(26 + (total - 1) * pitch + 10)); txt(ag, p.x, p.y + 5, label, 'c-count', 'start'); }
-      else { const p = G.P(mid, -72); txt(ag, p.x, p.y, label, 'c-count'); }
-    }
-    for (const s of spans) {
-      if (s.id === 'S03') { for (const part of s.parts) { const g = D.audit.filter((q) => q.section === 'S03' && q.part === part.id); tickRow(g, fr(s, (part.a + part.b) / 2), String(g[0].count), 'tick'); } continue; }
-      const g = D.audit.filter((q) => q.section === s.id);
-      if (g.length) tickRow(g, (s.a + s.b) / 2, String(g.reduce((x, q) => x + q.count, 0)), 'tick');
-      else if (D.sectionStates[s.id] === 'looked') { const p = G.P((s.a + s.b) / 2, narrow ? -24 : -48); txt(ag, p.x, p.y + 4, 'looked', 'c-looked', narrow ? 'start' : 'middle'); }
-    }
-
-    // four I can't place in one section: near home or the walk
-    {
-      const s1 = spans[0], s2 = spans[1]; const un = D.audit.filter((q) => q.section === 'S01|S02');
-      const gg = el('g', { class: 'c-unplaced' }, ag);
-      const mid = (s1.a + s2.b) / 2;
-      if (narrow) {
-        const a = G.P(s1.a + 6, -104), b = G.P(s2.b - 6, -104);
-        el('path', { d: `M${a.x + 6},${a.y} L${a.x},${a.y} L${b.x},${b.y} L${b.x + 6},${b.y}`, class: 'bracket dashed' }, gg);
-        let i = 0;
-        un.forEach((g) => { const sub = el('g', { class: 'agroup', role: 'button', tabindex: '0', 'data-group': g.id, 'aria-label': `${g.id}: ${g.count} ${g.count === 1 ? 'camera' : 'cameras'}, near home or on the walk, not placed. Open details.` }, gg);
-          const x0 = G.P(mid, -(116 + i * pitch)).x;
-          for (let k = 0; k < g.count; k++, i++) { const p = G.P(mid - 12, -(116 + i * pitch)); el('line', { x1: p.x, y1: p.y - 7, x2: p.x, y2: p.y + 7, class: 'tick unresolved' }, sub); }
-          el('rect', { x: x0 - 4, y: G.P(mid - 12, 0).y - 11, width: g.count * pitch + 4, height: 22, class: 'hit' }, sub); });
-        const p = G.P(mid, -116); txt(gg, p.x, p.y + 12, '4 not placed:', 'c-note', 'start'); txt(gg, p.x, p.y + 26, 'near home', 'c-note', 'start'); txt(gg, p.x, p.y + 40, 'or the walk', 'c-note', 'start');
-      } else {
-        const a = G.P(s1.a + 6, -112), b = G.P(s2.b - 6, -112);
-        el('path', { d: `M${a.x},${a.y - 6} L${a.x},${a.y} L${b.x},${b.y} L${b.x},${b.y - 6}`, class: 'bracket dashed' }, gg);
-        let i = 0;
-        un.forEach((g) => { const sub = el('g', { class: 'agroup', role: 'button', tabindex: '0', 'data-group': g.id, 'aria-label': `${g.id}: ${g.count} ${g.count === 1 ? 'camera' : 'cameras'}, near home or on the walk, not placed. Open details.` }, gg);
-          const x0 = G.P(mid - 9 + i * pitch, 0).x;
-          for (let k = 0; k < g.count; k++, i++) { const p = G.P(mid - 9 + i * pitch, -90); el('line', { x1: p.x, y1: p.y, x2: p.x, y2: p.y + 14, class: 'tick unresolved' }, sub); }
-          el('rect', { x: x0 - 4, y: G.P(0, -86).y, width: g.count * pitch + 2, height: 22, class: 'hit' }, sub); });
-        const p = G.P(mid, -130); txt(gg, p.x, p.y + 4, '4 near home or the walk,', 'c-note'); txt(gg, p.x, p.y + 18, 'not placed', 'c-note');
-      }
-    }
-
-    // the way back on the tram: one total, along the whole stretch, not placed
-    {
-      const g = D.audit.find((q) => q.part === 'return');
-      const gg = el('g', { class: 'agroup c-return', role: 'button', tabindex: '0', 'data-group': g.id, 'aria-label': `${g.id}: 25 cameras on the tram coming back, one total for the whole stretch, not placed. Open details.` }, ag);
-      // A bracket marks the whole tram stretch; the tally itself sits off to one side, away from the bridge.
-      if (narrow) {
-        const top = G.P(s3.a + 2, 0).y, bot = G.P(s3.b - 2, 0).y, bx = 352;
-        el('path', { d: `M${bx - 6},${top} L${bx},${top} L${bx},${bot} L${bx - 6},${bot}`, class: 'bracket whole' }, ag);
-        const s4 = spans.find((s) => s.id === 'S04'); const by = G.P(s4.a, 0).y + 14;
-        el('path', { d: `M${bx},${bot} L${bx},${by}`, class: 'leader' }, ag);
-        el('rect', { x: 314, y: by, width: 84, height: 122, class: 'field field-agg' }, gg);
-        for (let r = 0; r < 5; r++) tally(gg, 324, by + 10 + r * 16, 5, 'tick', 12);
-        txt(gg, 352, by + 22, '25', 'c-count c-agg', 'start');
-        txt(gg, 322, by + 96, 'tram back:', 'c-note strong', 'start'); txt(gg, 322, by + 110, 'one total', 'c-note', 'start');
-      } else {
-        const a = G.P(s3.a + 2, -100), b = G.P(s3.b - 2, -100);
-        el('path', { d: `M${a.x},${a.y - 7} L${a.x},${a.y} L${b.x},${b.y} L${b.x},${b.y - 7}`, class: 'bracket whole' }, ag);
-        txt(ag, a.x + 4, a.y + 16, 'the whole tram stretch, coming back', 'c-note', 'start');
-        const bx = b.x + 40, by = a.y - 22;
-        el('path', { d: `M${b.x},${a.y} L${bx},${a.y}`, class: 'leader' }, ag);
-        el('rect', { x: bx, y: by, width: 260, height: 44, class: 'field field-agg' }, gg);
-        txt(gg, bx + 12, by + 30, '25', 'c-count c-agg', 'start');
-        tally(gg, bx + 50, by + 14, 25, 'tick', 16);
-        txt(gg, bx, by + 62, 'one total, not placed along the stretch', 'c-note strong', 'start');
-      }
-    }
-
-    // each lane labelled directly: what one mark means
-    if (narrow) {
-      el('circle', { cx: X - 26, cy: 34, r: 6, class: 'mark-dot on-route' }, svg); txt(svg, X - 38, 30, 'DIARY · 13', 'c-key', 'end'); txt(svg, X - 38, 46, 'one dot =', 'c-key-sub', 'end'); txt(svg, X - 38, 60, 'one camera record', 'c-key-sub', 'end');
-      el('line', { x1: X + 26, y1: 27, x2: X + 26, y2: 41, class: 'tick key-tick' }, svg); txt(svg, X + 36, 30, '16 OCT · 70', 'c-key c-key-a', 'start'); txt(svg, X + 36, 46, 'one tick = one camera', 'c-key-sub', 'start');
-    } else {
-      const k1 = G.P(0, 92); txt(svg, 20, k1.y - 14, 'DIARY · 13', 'c-key', 'start'); txt(svg, 20, k1.y + 4, '30 days, on the route', 'c-key-sub', 'start');
-      el('circle', { cx: 26, cy: k1.y + 24, r: 6, class: 'mark-dot on-route' }, svg); txt(svg, 40, k1.y + 28, '= one camera record', 'c-key-sub', 'start');
-      const k2 = G.P(0, -50); txt(svg, 20, k2.y - 4, '16 OCTOBER · 70', 'c-key c-key-a', 'start'); txt(svg, 20, k2.y + 14, 'one afternoon', 'c-key-sub', 'start');
-      el('line', { x1: 26, y1: k2.y + 26, x2: 26, y2: k2.y + 40, class: 'tick key-tick' }, svg); txt(svg, 40, k2.y + 38, '= one camera', 'c-key-sub', 'start');
-    }
-    $('#compare-read').textContent = 'My diary gathers at the two ends of the route: near home and at the office. Looking on purpose, I found the most along the tram, in the station underpass and on the walk to the office, where the diary is almost empty.';
-  }
-  function cDot(parent, p, e) {
-    const g = el('g', { class: 'mark', role: 'button', tabindex: '0', 'data-entry': e.id, 'data-section': e.section, 'aria-label': entryLabel(e) + ' Read the record.' }, parent);
-    el('circle', { cx: p.x, cy: p.y, r: 11, class: 'hit' }, g);
-    el('circle', { cx: p.x, cy: p.y, r: 10, class: 'sel-ring' }, g);
-    el('circle', { cx: p.x, cy: p.y, r: 6, class: dotClass(e) }, g);
-  }
-
   function renderAuditList() {
     const secName = (g) => g.section === 'S01|S02' ? 'Near home or the walk to Mechwart liget · not placed in one section' : g.part === 'return' ? 'Tram 4/6, coming back · one total for the whole stretch' : g.part ? 'Tram 4/6, going out · ' + secById.S03.parts.find((p) => p.id === g.part).name : secById[g.section].name;
     $('#audit-list').innerHTML = D.audit.map((g) => `<li><button type="button" class="audit-btn" data-group="${g.id}" aria-label="${g.id}: ${g.count} ${g.count === 1 ? 'camera' : 'cameras'}. ${esc(secName(g))}. Open details."><span class="ab-id">${g.id}</span><span class="ab-n">${g.count} <small>${g.count === 1 ? 'camera' : 'cameras'}</small></span><span class="ab-where">${esc(secName(g))}</span><span class="ab-go" aria-hidden="true">→</span></button></li>`).join('');
-  }
-  // 13 under the number: the one camera my notes tie to three entries, and the other 10 as a remainder.
-  // The 10 are not grouped by camera: the diary does not establish how many cameras they are.
-  function renderSplit() {
-    const same = routeEntries.filter((e) => e.movingCamera).sort((a, b) => a.movingCamera - b.movingCamera);
-    const rest = routeEntries.filter((e) => !e.movingCamera).sort((a, b) => a.id.localeCompare(b.id));
-    const noticed = (e) => e.mode === 'Expected / remembered' ? 'remembered it' : 'noticed it';
-    const label = (e) => `${longDate(e.date)}, ${secById[e.section].name}. I ${noticed(e)}. Read the record.`;
-    const dot = (e) => `<li><button type="button" class="cal-dot ${dotClass(e)}" data-entry="${e.id}" aria-label="${esc(label(e))}"></button></li>`;
-    $('#entry-split').innerHTML = `
-      <div class="es-row es-camera" role="group" aria-labelledby="es-cam-h">
-        <p class="es-head" id="es-cam-h">One camera, three camera records.</p>
-        <div class="es-body">
-          <ol class="es-dots es-cluster">${same.map((e) => `<li><button type="button" class="cal-dot ${dotClass(e)}" data-entry="${e.id}" aria-label="${esc(label(e))}"></button><span class="es-date" aria-hidden="true">${shortDate(e.date)}</span></li>`).join('')}</ol>
-          <p class="es-note">The same camera near home: I noticed it, then remembered it, then noticed something new about it.</p>
-        </div>
-      </div>
-      <div class="es-row es-rest" role="group" aria-labelledby="es-rest-h">
-        <p class="es-head" id="es-rest-h">${rest.length} other camera records.</p>
-        <div class="es-body">
-          <ol class="es-dots">${rest.map(dot).join('')}</ol>
-          <p class="es-note">Not sorted by camera. My notes don’t say how many different cameras these are.</p>
-        </div>
-      </div>
-      <p class="es-sum" aria-label="${same.length} plus ${rest.length} equals ${same.length + rest.length} camera records">${same.length} + ${rest.length} = ${same.length + rest.length} records</p>`;
   }
   function renderRecords() {
     const rows = [{ s: D.sections[0] }, { unresolved: true }, ...D.sections.slice(1).map((s) => ({ s }))];
@@ -746,8 +528,9 @@
 
   /* ================= detail dialog ================= */
   const dlg = $('#detail');
-  function openDialog(html, returnFocus) {
+  function openDialog(html, returnFocus, wide) {
     $('#detail-body').innerHTML = html;
+    dlg.classList.toggle('wide', !!wide);
     dlg._returnFocus = returnFocus || document.activeElement;
     if (typeof dlg.showModal === 'function') { if (dlg.open) dlg.close(); dlg.showModal(); } else dlg.setAttribute('open', '');
     dlg.scrollTop = 0;
@@ -808,23 +591,34 @@
       </li>`).join('')}</ol>`);
   }
 
-  /* ================= wiring ================= */
-  const first = makeJourney({ wrap: '#journey-first', route: '#route-first', routeOpts: { diary: true, sectionBands: true, walker: true, tight: true, label: 'My route with the 13 camera records made along it' }, onStep: firstStep });
-  const look = makeJourney({ wrap: '#journey-look', route: '#route-look', routeOpts: { audit: true, walker: true, lookTight: true, label: 'The same route, with only what I found on 16 October, revealed as I reach each section' }, onStep: lookStep, enabled: false });
+  /* ----- the tram in both directions: a detail of the tram segment ----- */
+  function openTram() {
+    const narrow = window.innerWidth < 760;
+    openDialog(`<p class="eyebrow">Tram 4/6 · both directions · 16 October 2026</p>
+      <h2 id="detail-title">Counting cameras from the tram</h2>
+      <p class="d-para">Counted from inside tram 4/6: going out above the track, coming back below.</p>
+      <div class="tram-graphic" id="tram-graphic"></div>
+      <p class="d-note">Both rides were counted from the right-hand window. Going out, I noted each stretch; coming back, only the total, so where along the stretch the 25 were is not recorded.</p>
+      <p class="tram-groups">${['G-007', 'G-008', 'G-009', 'G-010'].map((id) => `<button type="button" class="link-btn" data-group="${id}">${id} · ${auditById[id].count} →</button>`).join(' ')}</p>`, null, true);
+    $('#tram-graphic').appendChild(window.RV.tramFigure(narrow));
+  }
 
-  // Before Look Again, the story ends at the transition: the audit, the comparison and the ending
-  // are hidden (out of view and out of the tab order). Look Again reveals them; the rewind hides them again.
-  const LOCKED = ['#audit-story', '#difference', '#ending'];
+  /* ================= wiring ================= */
+  const route = makeJourney({ wrap: '#journey-route', route: '#route-main', routeOpts: { label: 'My route from home to the office, drawn once, with the camera records from my diary above the line and the cameras I found on 16 October below it' }, onStep: routeStep });
+
+  // Before Look Again, the route ends at the turn: the rest of the runway, the notes after the
+  // figure and the ending are hidden (out of view and out of the tab order). Look Again opens them;
+  // the rewind closes them again.
+  const LOCKED = ['#route-after', '#ending'];
   function setLook(on) {
-    state.look = on; look.enabled = on;
+    state.look = on;
+    route.setSteps(on ? STEPS_OPEN : STEPS_LOCKED);
     document.body.classList.toggle('looking', on);
     document.body.classList.toggle('story-locked', !on);
     LOCKED.forEach((s) => { $(s).hidden = !on; });
-    look.wrap.classList.toggle('negative', on);
-    look.runway.hidden = !on;
-    $('#legend-look').classList.toggle('show-audit', on);
+    $$('.rs-btn').forEach((b) => { if (b.dataset.stateGo !== 'first') b.classList.toggle('locked', !on); });
     $$('.masthead nav a').forEach((a) => { const locked = !on && isLockedTarget(a.getAttribute('href')); a.classList.toggle('nav-locked', locked); if (locked) a.setAttribute('aria-describedby', 'gate-instruction'); else a.removeAttribute('aria-describedby'); });
-    if (on) look.reserve();
+    route.reserve();
   }
   function isLockedTarget(hash) {
     if (!hash || hash.charAt(0) !== '#' || hash.length < 2) return false;
@@ -836,107 +630,108 @@
     const top = node.getBoundingClientRect().top + window.scrollY - mastH() - 16;
     window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: smooth && !reduceMotion() ? 'smooth' : 'instant' });
   }
-  // A locked section was asked for: go to the Look Again transition instead.
-  function toGate(smooth) {
-    scrollToEl($('#look-gate'), smooth);
-    $('#h-look').focus({ preventScroll: true });
-  }
+  // A locked part was asked for: go to the turn instead.
+  function toGate() { route.goto(GATE); requestAnimationFrame(() => $('#h-look').focus({ preventScroll: true })); }
   function openAudit() {
     if (!state.look) setLook(true);
-    $('#look-status').textContent = 'The audit is open below.';
-    requestAnimationFrame(() => { scrollToEl($('#audit-story'), true); $('#h-audit').focus({ preventScroll: true }); });
+    $('#look-status').textContent = 'Look Again is open: the same route, with what I found.';
+    route.goto(LOOK0);
+    $('#look-name').focus({ preventScroll: true });
+  }
+  function goState(k) {
+    if (k === 'first') { route.goto(0); return; }
+    if (!state.look) { toGate(); return; }
+    route.goto(k === 'look' ? LOOK0 : DIFF0);
   }
   function rewind() {
     if (dlg.open) dlg.close();
-    setLook(false);
+    setLook(false); setLayer('b');
     $('#look-status').textContent = '';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    scrollToEl($('#first-pass'), false);
-    $('#h-first').focus({ preventScroll: true });
-    first.reserve();
+    scrollToEl($('#route'), false);
+    $('#h-route').focus({ preventScroll: true });
   }
 
   function activate(target) {
     const open = target.closest('[data-open]'); if (open) { openEntry(open.dataset.open); return true; }
     const ent = target.closest('[data-entry]'); if (ent) { openEntry(ent.dataset.entry); return true; }
     const grp = target.closest('[data-group]'); if (grp) { openGroup(grp.dataset.group); return true; }
+    const tram = target.closest('[data-tram]'); if (tram) { openTram(); return true; }
+    const fd = target.closest('[data-filter-day]'); if (fd) { setDate(fd.dataset.filterDay); return true; }
+    if (target.closest('[data-clear-date]')) { clearDate(); return true; }
     const day = target.closest('[data-day]'); if (day) { openDay(day.dataset.day); return true; }
-    const pill = target.closest('[data-sec-index]'); if (pill) { first.goto(Number(pill.dataset.secIndex)); return true; }
+    const pill = target.closest('[data-sec-index]'); if (pill) { route.goto(Number(pill.dataset.secIndex)); return true; }
+    const sg = target.closest('[data-state-go]'); if (sg) { goState(sg.dataset.stateGo); return true; }
+    const ly = target.closest('.diff-panel [data-layer]'); if (ly) { setLayer(state.layer === ly.dataset.layer ? 'b' : ly.dataset.layer); return true; }
     return false;
   }
   document.addEventListener('click', (ev) => {
     const link = ev.target.closest('a[href^="#"]');
-    if (link && !state.look && isLockedTarget(link.getAttribute('href'))) { ev.preventDefault(); toGate(true); return; }
+    if (link && !state.look && isLockedTarget(link.getAttribute('href'))) { ev.preventDefault(); toGate(); return; }
     if (ev.target.closest('#detail') && ev.target.closest('[data-open]')) { ev.preventDefault(); const id = ev.target.closest('[data-open]').dataset.open; const rf = dlg._returnFocus; dlg.close(); openEntry(id); dlg._returnFocus = rf; return; }
+    if (ev.target.closest('#detail') && ev.target.closest('[data-group]')) { ev.preventDefault(); const id = ev.target.closest('[data-group]').dataset.group; const rf = dlg._returnFocus; dlg.close(); openGroup(id); dlg._returnFocus = rf; return; }
     activate(ev.target);
   });
   document.addEventListener('keydown', (ev) => {
     const t = ev.target;
     if ((ev.key === 'Enter' || ev.key === ' ') && t instanceof SVGElement && t.getAttribute('role') === 'button') { ev.preventDefault(); activate(t); }
+    if (ev.key === 'Escape' && state.date && !dlg.open) clearDate();
   });
-  $('#sec-prev').addEventListener('click', () => first.goto(first.step - 1));
-  $('#sec-next').addEventListener('click', () => first.goto(first.step + 1));
-  $('#look-prev').addEventListener('click', () => look.goto(look.step - 1));
-  $('#look-next').addEventListener('click', () => look.goto(look.step + 1));
+  $('#sec-prev').addEventListener('click', () => route.goto(route.step - 1));
+  $('#sec-next').addEventListener('click', () => route.goto(route.step + 1));
+  $('#look-prev').addEventListener('click', () => route.goto(route.step - 1));
+  $('#look-next').addEventListener('click', () => route.goto(route.step + 1));
   $('#look-button').addEventListener('click', openAudit);
   $('#rewind').addEventListener('click', rewind);
-  window.addEventListener('hashchange', () => { if (!state.look && isLockedTarget(location.hash)) toGate(false); });
+  window.addEventListener('hashchange', () => { if (!state.look && isLockedTarget(location.hash)) toGate(); });
   $('#essay-link').href = D.essayUrl;
 
-  function legendHTML(kind) {
-    const walker = '<span class="lg-walker" aria-hidden="true"></span>';
-    const items = [`<li>${walker} <span>me<span class="lg-long">, moving along the route</span></span></li>`, '<li><span class="lg-dot on-route" aria-hidden="true"></span> <span>Camera record<span class="lg-long"> (16 Sep – 15 Oct)</span></span></li>'];
-    if (kind === 'diary') items.splice(0, 1, '<li><span class="lg-dot elsewhere" aria-hidden="true"></span> Camera record outside the study route</li>');
-    if (kind === 'look') items.splice(1);  // the negative map shows the audit only: no diary items
-    else items.push('<li><span class="lg-dot on-route action" aria-hidden="true"></span> noticing changed what I did</li>');
-    if (kind === 'first') {
-      // First pass: the dot key comes first, in full, with its explanation always visible underneath.
-      items.splice(1, 1);
-      return `<div class="lg-key"><p class="lg-key-label"><span class="lg-dot on-route" aria-hidden="true"></span> One dot = one camera record</p>
-        <p class="lg-key-text">Each record documents a moment when I noticed or remembered a camera. The same camera may appear in multiple records if I noticed or remembered it on different occasions.</p></div><ul>${items.join('')}</ul>`;
-    }
-    if (kind === 'look') items.push('<li class="audit-only"><span class="lg-tick" aria-hidden="true"><i></i></span> <span>One camera<span class="lg-long"> recorded during the audit, 16 Oct</span></span></li>', '<li class="audit-only"><span class="lg-tick unresolved" aria-hidden="true"><i></i></span> <span>dashed: not placed in one section</span></li>', '<li class="audit-only"><span class="lg-box" aria-hidden="true"></span> looked, nothing new</li>');
-    return `<ul>${items.join('')}</ul>`;
+  // One key for the figure. Each state shows the marks it uses; once explained, a mark keeps its meaning.
+  function routeLegend() {
+    const it = (states, glyph, text) => `<li data-in="${states}">${glyph} <span>${text}</span></li>`;
+    return `<ul>${[
+      it('first gate look', '<span class="lg-walker" aria-hidden="true"></span>', 'me<span class="lg-long">, moving along the route</span>'),
+      it('first gate diff', '<span class="lg-dot on-route" aria-hidden="true"></span>', 'camera record'),
+      it('first gate diff', '<span class="lg-dot on-route action" aria-hidden="true"></span>', 'noticing changed what I did'),
+      it('look diff', '<span class="lg-tick" aria-hidden="true"><i></i></span>', 'one camera<span class="lg-long"> found on 16 Oct</span>'),
+      it('look diff', '<span class="lg-tick unresolved" aria-hidden="true"><i></i></span>', 'dashed: not placed'),
+      it('look diff', '<span class="lg-tick loose" aria-hidden="true"><i></i></span>', 'loose: location not recorded'),
+      it('look diff', '<span class="lg-box" aria-hidden="true"></span>', 'looked, nothing new')
+    ].join('')}</ul>`;
   }
-  $('#legend-first').innerHTML = legendHTML('first');
-  $('#legend-diary').innerHTML = legendHTML('diary');
-  $('#legend-look').innerHTML = legendHTML('look');
+  $('#legend-route').innerHTML = routeLegend();
+  $('#legend-diary').innerHTML = '<ul><li><span class="lg-dot on-route" aria-hidden="true"></span> <span>Camera record on my route</span></li><li><span class="lg-dot elsewhere" aria-hidden="true"></span> Camera record outside the study route</li><li><span class="lg-dot on-route action" aria-hidden="true"></span> noticing changed what I did</li></ul>';
 
   function setMast() { document.documentElement.style.setProperty('--mast', `${$('.masthead').offsetHeight}px`); }
-  function renderAllRoutes() {
-    setMast();
-    renderRoute($('#route-opening'), { decorative: true, modes: true });
-    first.render(); look.render(); renderTram(); renderCompare(); markSelected();
-  }
-  renderPills(); renderStrip(); renderMoving(); renderAway(); renderCalendar(); renderMatrix(); renderAuditList(); renderSplit(); renderRecords();
+  function renderAll() { setMast(); route.render(); setLayer(state.layer || 'b'); markSelected(); }
+  renderPills(); renderStrip(); renderMoving(); renderAway(); renderMatrix(); renderAuditList(); renderRecords();
   renderInk('e006', '#ink-e006'); renderInk('e016', '#ink-e016');
-  renderAllRoutes(); setLook(false);
-  // A direct link into a locked section lands on the Look Again transition instead.
-  if (isLockedTarget(location.hash)) requestAnimationFrame(() => toGate(false));
+  renderAll(); setLook(false);
+  // A direct link into a locked part lands on the turn instead.
+  if (isLockedTarget(location.hash)) requestAnimationFrame(() => toGate());
 
   let raf = 0;
-  window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; first.update(); look.update(); }); }, { passive: true });
+  window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; route.update(); }); }, { passive: true });
   let lastNarrow = isNarrow();
-  window.addEventListener('resize', () => { setMast(); const n = isNarrow(); if (n !== lastNarrow) { lastNarrow = n; renderAllRoutes(); lookStep(look, Math.max(0, look.step)); } else { first.reserve(); look.reserve(); } });
+  window.addEventListener('resize', () => { setMast(); const n = isNarrow(); if (n !== lastNarrow) { lastNarrow = n; renderAll(); } else route.reserve(); });
   // Test hooks
   window.IOMS_CHECK = () => ({
     entries: entries.length, routeEntries: routeEntries.length, offRoute: entries.filter((e) => !e.section).length,
-    routeMarks: $$('#route-first .layer-diary [data-entry]').length, lookMarks: $$('#route-look .layer-diary [data-entry]').length,
-    auditGroupsOnRoute: new Set($$('#route-look .layer-audit [data-group]').map((n) => n.dataset.group)).size,
+    routeMarks: $$('#route-main .layer-diary [data-entry]').length,
+    auditGroupsOnRoute: new Set($$('#route-main .layer-audit [data-group]').map((n) => n.dataset.group)).size,
+    auditTicksOnRoute: $$('#route-main .layer-audit line.tick').length,
     auditGroupsTotal: D.audit.length, auditObservations: D.audit.reduce((a, g) => a + g.count, 0),
-    calendarDots: $$('#calendar .cal-dot').length, matrixDots: $$('#matrix .cal-dot').length,
+    matrixDots: $$('#matrix .cal-dot').length,
     recordsDiaryDots: $$('#records .cal-dot').length, recordsGroups: new Set($$('#records [data-group]').map((n) => n.dataset.group)).size,
-    compareDots: $$('#compare [data-entry]').length, compareGroups: new Set($$('#compare [data-group]').map((n) => n.dataset.group)).size,
-    compareTicks: $$('#compare .c-audit line.tick').length,
-    splitSame: $$('#entry-split .es-camera [data-entry]').map((n) => n.dataset.entry).join(','), splitRest: $$('#entry-split .es-rest [data-entry]').map((n) => n.dataset.entry).join(','),
-    awayCards: $$('#away-list [data-entry]').length
+    listGroups: $$('#audit-list [data-group]').length, awayCards: $$('#away-list [data-entry]').length,
+    stripDays: $$('#date-strip [data-filter-day]').length
   });
   window.IOMS_STATE = () => ({
-    firstStep: first.step, firstWalker: first.walker && first.walker.getAttribute('transform'),
-    litFirst: $$('#route-first .mark.lit').map((m) => m.dataset.entry).join(','),
-    lookStep: look.step, lookWalker: look.walker && look.walker.getAttribute('transform'), lookWalkerVisible: !!look.walker && look.walker.style.display !== 'none',
-    shownAuditGroups: new Set($$('#route-look .a-sec.shown [data-group]').map((n) => n.dataset.group)).size,
-    tally: $('#look-tally').textContent, negative: look.wrap.classList.contains('negative'),
-    firstPanel: $('#sec-name').textContent, lookPanel: $('#look-name').textContent
+    step: route.step, state: route.wrap.dataset.state, steps: route.steps, walker: route.walker && route.walker.getAttribute('transform'),
+    lit: $$('#route-main .mark.lit').map((m) => m.dataset.entry).join(','),
+    shownAuditGroups: new Set($$('#route-main .a-sec.shown [data-group]').map((n) => n.dataset.group)).size,
+    negative: route.wrap.classList.contains('negative'), date: state.date, layer: state.layer,
+    firstPanel: $('#sec-name').textContent, lookPanel: $('#look-name').textContent, count: $('#look-count').textContent
   });
+  window.IOMS_GO = (i) => route.goto(i);
 })();
