@@ -3,6 +3,10 @@
  * Built by hand from my 30-day diary log (version of 15 Nov 2026) and my 16 October audit records.
  * Deliberately excluded: field notes, reaction notes, activity text, photo file names,
  * home address, venue names near home, workplace name, and every workbook column not listed here.
+ * Further reduced for privacy (Dec 2026): clock times are given only as a part of the day
+ * (morning <12:00, midday <14:00, afternoon <18:00, evening <22:00, night); companions are not named;
+ * health details, a regular venue and identifying landmarks near home are generalized.
+ * Record ids are chronological, so they give the order of records within a day.
  * "summary" and "doing" texts are short paraphrases of my own diary notes, written for this site;
  * summaries are labelled as paraphrases in the interface.
  */
@@ -35,40 +39,40 @@ window.IOMS = (function () {
   // Original reaction and notice categories are preserved exactly.
   const ACTION_REACTIONS = ['Stopped / inhibited action', 'Inspected / photographed camera'];
 
-  // 21 diary entries, 16 Sep – 15 Oct 2026. section = route section from DAILY_LOG (null = elsewhere).
+  // 21 diary entries, 16 Sep – 15 Oct 2026. part = part of the day. section = route section from DAILY_LOG (null = elsewhere).
   // journey: 'out' = standard commute Home → Office, 'home' = standard commute Office → Home, null = not a commute.
   const entries = [
-    { id: 'E-001', doing: 'Walking with my boyfriend', date: '2026-09-16', time: '12:04', approx: false, section: null, place: 'A street in Buda', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes' },
-    { id: 'E-002', doing: 'Walking with my boyfriend', date: '2026-09-16', time: '12:07', approx: false, section: null, place: 'A street in Buda', setting: 'Street', journey: null, mode: 'Active scanning', reaction: 'No noticeable reaction', frame: 'Probably yes' },
-    { id: 'E-003', doing: 'Looking at the buildings', date: '2026-09-16', time: '18:17', approx: false, section: null, place: 'A street in the city centre', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Unclear', away: 1,
+    { id: 'E-001', doing: 'Walking with someone close to me', date: '2026-09-16', part: 'midday', section: null, place: 'A street in Buda', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes' },
+    { id: 'E-002', doing: 'Walking with someone close to me', date: '2026-09-16', part: 'midday', section: null, place: 'A street in Buda', setting: 'Street', journey: null, mode: 'Active scanning', reaction: 'No noticeable reaction', frame: 'Probably yes' },
+    { id: 'E-003', doing: 'Looking at the buildings', date: '2026-09-16', part: 'evening', section: null, place: 'A street in the city centre', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Unclear', away: 1,
       awayTitle: 'Watched for watching',
       summary: 'I was admiring the buildings on a busy street and took a photo of a camera. A security guard came over and paid extra attention to me, and I became noticeably tense.' },
-    { id: 'E-004', doing: 'At an exhibition opening, looking at the paintings', date: '2026-09-16', time: '18:55', approx: false, section: null, place: 'An exhibition opening in the city centre', setting: 'Cultural venue', journey: null, mode: 'Accidental', reaction: 'Stopped / inhibited action', frame: 'Probably yes', away: 2,
+    { id: 'E-004', doing: 'At an exhibition, looking at the paintings', date: '2026-09-16', part: 'evening', section: null, place: 'An exhibition in the city centre', setting: 'Cultural venue', journey: null, mode: 'Accidental', reaction: 'Stopped / inhibited action', frame: 'Probably yes', away: 2,
       awayTitle: 'I stopped',
-      summary: 'At an exhibition opening I was being affectionate with my boyfriend when I noticed a camera. I didn’t feel relaxed any more, and I stopped.' },
-    { id: 'E-005', doing: 'Walking home', date: '2026-09-16', time: '20:55', approx: false, section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Inspected / photographed camera', frame: 'Probably no', movingCamera: 1, moveNote: 'I notice it, and stop to watch it turn.',
-      summary: 'Walking home, I noticed a camera I had passed for two years without ever seeing it. It turned as the cars went by, and I stopped to watch it.' },
-    { id: 'E-006', date: '2026-09-18', time: '08:33', approx: false, section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: 'out', mode: 'Expected / remembered', reaction: 'Stopped / inhibited action', frame: 'Probably yes', handwritten: 'e006' },
-    { id: 'E-007', doing: 'Walking with my mum', date: '2026-09-18', time: '16:48', approx: false, section: null, place: 'A street in Pest', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Unclear' },
-    { id: 'E-008', doing: 'Still walking with my mum', date: '2026-09-18', time: '17:44', approx: false, section: null, place: 'A street in Pest', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes' },
-    { id: 'E-009', doing: 'Ordering a drink at the bar', date: '2026-09-18', time: '22:00', approx: true, section: null, place: 'A bar in the city centre', setting: 'Bar', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes', away: 3,
+      summary: 'At an exhibition, I was being affectionate with someone close to me when I noticed a camera. I didn’t feel relaxed any more, and I stopped.' },
+    { id: 'E-005', doing: 'Walking home', date: '2026-09-16', part: 'evening', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Inspected / photographed camera', frame: 'Probably no', movingCamera: 1, moveNote: 'I notice it, and stop to watch it turn.',
+      summary: 'Walking home, I noticed a camera I had passed many times without ever seeing it. It turned as the cars went by, and I stopped to watch it.' },
+    { id: 'E-006', date: '2026-09-18', part: 'morning', section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: 'out', mode: 'Expected / remembered', reaction: 'Stopped / inhibited action', frame: 'Probably yes', handwritten: 'e006' },
+    { id: 'E-007', doing: 'Walking with someone close to me', date: '2026-09-18', part: 'afternoon', section: null, place: 'A street in Pest', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Unclear' },
+    { id: 'E-008', doing: 'Still walking with someone close to me', date: '2026-09-18', part: 'afternoon', section: null, place: 'A street in Pest', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes' },
+    { id: 'E-009', doing: 'Ordering a drink at the bar', date: '2026-09-18', part: 'night', section: null, place: 'A bar', setting: 'Bar', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes', away: 3,
       awayTitle: 'Looking straight back',
-      summary: 'Ordering a drink in my favourite bar, I noticed a small camera behind the bartender. I looked straight into it, amused and suspicious at once. It reminded me of working in a bar, when remembering the camera above me made me self-conscious.' },
-    { id: 'E-010', doing: 'An evening walk with my boyfriend', date: '2026-09-19', time: '20:06', approx: false, section: null, place: 'An evening walk in the Castle District', setting: 'Outdoors', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Unclear' },
-    { id: 'E-011', doing: 'Going out for brunch', date: '2026-09-20', time: '11:00', approx: true, section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Expected / remembered', reaction: 'Self-conscious / tense', frame: 'Probably yes', movingCamera: 2, moveNote: 'I wonder whether it is pointed at me.',
+      summary: 'Ordering a drink in a bar, I noticed a small camera behind the bartender. I looked straight into it, amused and suspicious at once. It reminded me of an earlier time when remembering a camera above me made me self-conscious.' },
+    { id: 'E-010', doing: 'An evening walk with someone close to me', date: '2026-09-19', part: 'evening', section: null, place: 'An evening walk in the Castle District', setting: 'Outdoors', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Unclear' },
+    { id: 'E-011', doing: 'Going out for brunch', date: '2026-09-20', part: 'morning', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Expected / remembered', reaction: 'Self-conscious / tense', frame: 'Probably yes', movingCamera: 2, moveNote: 'I wonder whether it is pointed at me.',
       summary: 'This time I already knew it was there. Because it moved, I started to wonder whether it was pointed at me rather than at the street, and I felt self-conscious. I couldn’t know what it was actually doing.' },
-    { id: 'E-012', doing: 'Leaving work, feeling a little sick', date: '2026-09-24', time: '16:49', approx: false, section: 'S08', place: 'Office lobby', setting: 'Workplace', journey: 'home', mode: 'Expected / remembered', reaction: 'No noticeable reaction', frame: 'Probably no' },
-    { id: 'E-013', doing: 'Going to get lunch', date: '2026-09-28', time: '11:48', approx: false, section: 'S09', place: 'Office elevator area', setting: 'Workplace', journey: null, mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes',
+    { id: 'E-012', doing: 'Leaving work', date: '2026-09-24', part: 'afternoon', section: 'S08', place: 'Office lobby', setting: 'Workplace', journey: 'home', mode: 'Expected / remembered', reaction: 'No noticeable reaction', frame: 'Probably no' },
+    { id: 'E-013', doing: 'Going to get lunch', date: '2026-09-28', part: 'morning', section: 'S09', place: 'Office elevator area', setting: 'Workplace', journey: null, mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes',
       reviewNote: 'Recorded in the office elevator area. There is a camera inside the cabin and a separate one in the small lobby outside it; this entry is not confirmed as the camera inside the cabin.' },
-    { id: 'E-014', doing: 'Going home', date: '2026-09-28', time: '16:39', approx: false, section: 'S06', place: 'Dózsa György út, underpass', setting: 'Station', journey: 'home', mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes' },
-    { id: 'E-015', doing: 'Going down for a coffee', date: '2026-09-30', time: '08:52', approx: false, section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Amused / curious', frame: 'Probably yes', movingCamera: 3, moveNote: 'I see two lenses in one housing.',
+    { id: 'E-014', doing: 'Going home', date: '2026-09-28', part: 'afternoon', section: 'S06', place: 'Dózsa György út, underpass', setting: 'Station', journey: 'home', mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably yes' },
+    { id: 'E-015', doing: 'Going down for a coffee', date: '2026-09-30', part: 'morning', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Amused / curious', frame: 'Probably yes', movingCamera: 3, moveNote: 'I see two lenses in one housing.',
       summary: 'A third time, the same camera. Looking more closely, I saw two lenses inside the one housing.' },
-    { id: 'E-016', doing: 'Waiting for the tram', date: '2026-10-01', time: '17:00', approx: true, section: 'S03', at: 1.0, place: 'Nyugati pályaudvar, tram stop', setting: 'Tram stop', journey: 'home', mode: 'Accidental', reaction: 'Amused / curious', frame: 'Unclear', handwritten: 'e016' },
-    { id: 'E-017', doing: 'Looking at my phone', date: '2026-10-02', time: '16:40', approx: true, section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: null, mode: 'Expected / remembered', reaction: 'Unsure / hard to separate', frame: 'Probably yes' },
-    { id: 'E-018', doing: 'Walking home from the shop', date: '2026-10-07', time: '11:11', approx: false, section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Probably no' },
-    { id: 'E-019', date: '2026-10-10', time: '14:00', approx: true, section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Expected / remembered', reaction: 'Amused / curious', frame: 'Probably yes' },
-    { id: 'E-020', doing: 'Sitting on the tram, looking out of the window', date: '2026-10-13', time: '08:45', approx: true, section: 'S03', at: 0.66, place: 'Jászai Mari tér, from the tram', setting: 'Tram', journey: 'out', mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably no' },
-    { id: 'E-021', doing: 'Going down to get a snack', date: '2026-10-15', time: '10:30', approx: true, section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: null, mode: 'Expected / remembered', reaction: 'Unsure / hard to separate', frame: 'Probably yes' }
+    { id: 'E-016', doing: 'Waiting for the tram', date: '2026-10-01', part: 'afternoon', section: 'S03', at: 1.0, place: 'Nyugati pályaudvar, tram stop', setting: 'Tram stop', journey: 'home', mode: 'Accidental', reaction: 'Amused / curious', frame: 'Unclear', handwritten: 'e016' },
+    { id: 'E-017', doing: 'Looking at my phone', date: '2026-10-02', part: 'afternoon', section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: null, mode: 'Expected / remembered', reaction: 'Unsure / hard to separate', frame: 'Probably yes' },
+    { id: 'E-018', doing: 'Walking home from the shop', date: '2026-10-07', part: 'morning', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Probably no' },
+    { id: 'E-019', date: '2026-10-10', part: 'afternoon', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Expected / remembered', reaction: 'Amused / curious', frame: 'Probably yes' },
+    { id: 'E-020', doing: 'Sitting on the tram, looking out of the window', date: '2026-10-13', part: 'morning', section: 'S03', at: 0.66, place: 'Jászai Mari tér, from the tram', setting: 'Tram', journey: 'out', mode: 'Accidental', reaction: 'No noticeable reaction', frame: 'Probably no' },
+    { id: 'E-021', doing: 'Going down to get a snack', date: '2026-10-15', part: 'morning', section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: null, mode: 'Expected / remembered', reaction: 'Unsure / hard to separate', frame: 'Probably yes' }
   ];
 
   // PRE-001: before the study, not one of the 21.
@@ -86,11 +90,11 @@ window.IOMS = (function () {
   // 14 audit groups, 16 Oct 2026 afternoon. count = cameras recorded in the group.
   // place: where the group sits. 'S01|S02' = cannot be assigned to one of two adjacent sections.
   const audit = [
-    { id: 'G-001', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: a café entrance, the first of two cameras there' },
-    { id: 'G-002', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: across from a building entrance' },
-    { id: 'G-003', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: the same café, the second of two cameras' },
-    { id: 'G-004', section: 'S01|S02', count: 2, view: 'On foot, outward', where: 'An office building’s entrance and façade', note: 'Near home or on the walk to Mechwart liget. Not placed in one section.' },
-    { id: 'G-005', section: 'S01|S02', count: 1, view: 'On foot, outward', where: 'A bank entrance or the façade next to it', note: 'Borderline: I was not sure it was a camera. Near home or on the walk to Mechwart liget.' },
+    { id: 'G-001', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: at a business entrance' },
+    { id: 'G-002', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: on a residential street' },
+    { id: 'G-003', section: 'S01', count: 1, view: 'On foot, outward', where: 'Near home: a second camera at the same entrance as G-001' },
+    { id: 'G-004', section: 'S01|S02', count: 2, view: 'On foot, outward', where: 'A large building’s entrance and façade', note: 'Near home or on the walk to Mechwart liget. Not placed in one section.' },
+    { id: 'G-005', section: 'S01|S02', count: 1, view: 'On foot, outward', where: 'A business entrance or the façade next to it', note: 'Borderline: I was not sure it was a camera. Near home or on the walk to Mechwart liget.' },
     { id: 'G-006', section: 'S01|S02', count: 1, view: 'On foot, outward', where: 'Above a shop entrance: two lenses in one housing, counted once', note: 'Near home or on the walk to Mechwart liget.' },
     { id: 'G-007', section: 'S03', part: 'before', count: 7, view: 'Tram, right-hand window, outward', where: 'Before Margaret Bridge' },
     { id: 'G-008', section: 'S03', part: 'bridge', count: 1, view: 'Tram, right-hand window, outward', where: 'On Margaret Bridge' },

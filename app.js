@@ -704,7 +704,7 @@
   // The 10 are not grouped by camera: the diary does not establish how many cameras they are.
   function renderSplit() {
     const same = routeEntries.filter((e) => e.movingCamera).sort((a, b) => a.movingCamera - b.movingCamera);
-    const rest = routeEntries.filter((e) => !e.movingCamera).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const rest = routeEntries.filter((e) => !e.movingCamera).sort((a, b) => a.id.localeCompare(b.id));
     const noticed = (e) => e.mode === 'Expected / remembered' ? 'remembered it' : 'noticed it';
     const label = (e) => `${longDate(e.date)}, ${secById[e.section].name}. I ${noticed(e)}. Read the record.`;
     const dot = (e) => `<li><button type="button" class="cal-dot ${dotClass(e)}" data-entry="${e.id}" aria-label="${esc(label(e))}"></button></li>`;
@@ -755,7 +755,8 @@
   dlg.addEventListener('close', () => { const f = dlg._returnFocus; if (f && document.contains(f)) f.focus({ preventScroll: true }); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
   const placeLabel = (e) => e.section ? `${secById[e.section].name}${e.place && !['Near home', 'Office elevator', 'Office elevator area', 'Office lobby'].includes(e.place) ? ' · ' + e.place : ''}` : `Away from my route · ${e.place}`;
-  const whenLabel = (e) => `${longDate(e.date)}, ${e.approx ? 'about ' : ''}${e.time}`;
+  // Times are public only as a part of the day (privacy). Ids are chronological.
+  const whenLabel = (e) => `${longDate(e.date)}, ${e.part}`;
   // The essentials, always visible. Missing details are left out rather than marked as missing.
   function essentials(e) {
     const rows = [['When', whenLabel(e)], ['Where', placeLabel(e)]];
@@ -796,12 +797,12 @@
   }
   // One entry on a date: open it. Several: show them all with their essentials.
   function openDay(iso) {
-    const list = entries.filter((e) => e.date === iso).sort((a, b) => a.time.localeCompare(b.time));
+    const list = entries.filter((e) => e.date === iso).sort((a, b) => a.id.localeCompare(b.id));
     if (list.length === 1) { openEntry(list[0].id); return; }
     if (!list.length) return;
     openDialog(`<p class="eyebrow">Day ${days.indexOf(iso) + 1} of 30 · ${list.length} camera records</p><h2 id="detail-title">${esc(longDate(iso))}</h2>
       <ol class="day-cards">${list.map((e) => `<li class="day-card">
-        <p class="dc-head"><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><strong>${e.approx ? 'about ' : ''}${e.time}</strong> · ${esc(e.section ? secById[e.section].name : 'Away from my route · ' + e.place)} <span class="dc-id">${e.id}</span></p>
+        <p class="dc-head"><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><strong>${esc(e.part)}</strong> · ${esc(e.section ? secById[e.section].name : 'Away from my route · ' + e.place)} <span class="dc-id">${e.id}</span></p>
         <dl class="dc-grid">${e.doing ? `<div><dt>Doing</dt><dd>${esc(e.doing)}</dd></div>` : ''}<div><dt>Noticed</dt><dd>${esc(e.mode)}</dd></div><div><dt>Felt or did</dt><dd>${esc(REACT_TEXT[e.reaction])}</dd></div></dl>
         <button type="button" class="link-btn" data-open="${e.id}">Full record →</button>
       </li>`).join('')}</ol>`);
