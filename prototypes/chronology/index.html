@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Prototype · How the study changed · Images of Me, Somewhere</title>
+  <link rel="stylesheet" href="../../assets/fonts/plex.css">
+  <link rel="stylesheet" href="chronology.css">
+</head>
+<body>
+  <p class="proto-banner">REVIEW PROTOTYPE · not part of the live site · development branch only</p>
+
+  <main>
+    <header class="head">
+      <p class="eyebrow">03 · The diary · proposal for a new figure</p>
+      <h1>How the study changed</h1>
+    </header>
+
+    <figure class="chrono" id="chrono">
+      <div class="controls" role="group" aria-label="Arrangement of the 21 camera records">
+        <button type="button" class="state-btn" data-state="0" aria-pressed="true"><span>1</span> By day</button>
+        <button type="button" class="state-btn" data-state="1" aria-pressed="false"><span>2</span> By where</button>
+        <button type="button" class="state-btn" data-state="2" aria-pressed="false"><span>3</span> How I worked</button>
+        <button type="button" class="state-btn" data-state="3" aria-pressed="false"><span>4</span> Onto the route</button>
+        <button type="button" class="play-btn" id="play">Replay the 30 days</button>
+      </div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <div class="stage" id="stage"></div>
+      <p class="readout" id="readout" aria-live="polite">Select a dot to read which record it is.</p>
+      <ul class="key">
+        <li><span class="k-dot" aria-hidden="true"></span> one camera record, on my route</li>
+        <li><span class="k-dot elsewhere" aria-hidden="true"></span> one camera record, away from my route</li>
+        <li><span class="k-dot action" aria-hidden="true"></span> noticing changed what I did</li>
+      </ul>
+    </figure>
+
+    <section class="review" aria-labelledby="rv-h">
+      <h2 id="rv-h">Review notes</h2>
+      <p class="rv-lede">For Liza’s evaluation. These notes are about the prototype, not part of the proposed figure.</p>
+      <h3>What it tries to show</h3>
+      <p>That the method developed during the study, without a paragraph saying so and without an invented decision date. The same 21 dots move between arrangements and keep their identity, so the visitor sees one set of records read in different ways.</p>
+      <ol>
+        <li><strong>By day.</strong> The diary as recorded. It is the calendar that’s already on the site, reduced to dots.</li>
+        <li><strong>By where.</strong> The same dots separate into two lanes. The upper lane goes quiet after 19 September. That is a fact in the data, and the figure doesn’t add a line to say why or when.</li>
+        <li><strong>How I worked.</strong> Dated traces of the method appear where they happened. The 27 September change in what you noted. The handwritten question of 1 October, placed in the space the narrowing left. And 16 October, one step past the diary, pointing on to the audit. No counts from the audit appear here, so 70 never stands next to these dots.</li>
+        <li><strong>Onto the route.</strong> The same dots settle onto the schematic route from chapter 02, and the off-route records gather in their own field. This is the link between the calendar and the map that the site currently lacks.</li>
+      </ol>
+      <p><em>Replay the 30 days</em> brings the records in day by day, in any arrangement.</p>
+      <h3>What is data and what is proposal</h3>
+      <ul>
+        <li><strong>Data</strong> (from <code>data.js</code>, unchanged): dates, on or off the route, route sections, the dot types, E-016’s handwriting.</li>
+        <li><strong>Proposal:</strong> the four arrangements, the order they come in, and the motion.</li>
+        <li><strong>Placeholder copy:</strong> the one-line captions are drafts for you to rewrite in your own voice.</li>
+      </ul>
+      <h3>Open before this can go further</h3>
+      <ul>
+        <li><strong>After you narrowed the scope, did you deliberately stop logging cameras elsewhere?</strong> If you did, the quiet upper lane means “no longer recorded”, and caption 2 should say so. For now it only states the fact.</li>
+        <li><strong>Question 3 (details before 27 September) is still open.</strong> The 27 September marker repeats wording that is already on the live site. If the originals show otherwise, the marker changes.</li>
+        <li><strong>Placement.</strong> This could replace the current calendar in chapter 03, or sit between the calendar and the chapter text that explains the narrowing, which it would then shorten.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../../data.js"></script>
+  <script src="chronology.js"></script>
+</body>
+</html>
