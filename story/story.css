@@ -403,7 +403,7 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
    The frame has the photograph's width rule and proportions; the circle sits where the lens sits. */
 .threshold { min-height: calc(100vh - var(--mast, 40px)); min-height: calc(100svh - var(--mast, 40px)); display: grid; place-items: center; padding: 0 var(--gutter); max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
 .threshold-frame { position: relative; width: min(100%, 1120px, max(340px, calc((100svh - 130px) * 1.237))); aspect-ratio: 2000 / 1617; }
-.threshold-dot { position: absolute; left: 51.85%; top: 50.2%; width: 3.1%; aspect-ratio: 1 / 1; border-radius: 50%; background: #0b0b0b; transform: translate(-50%, -50%); }
+.threshold-dot { position: absolute; left: 51.88%; top: 50.22%; width: 3.11%; aspect-ratio: 1 / 1; border-radius: 50%; background: #0b0b0b; transform: translate(-50%, -50%); }
 .opening { padding-top: clamp(32px, 6vh, 72px); }
 
 /* the route chapter: explained once, at its first appearance */
@@ -435,7 +435,8 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
 
 /* what each state shows of the one figure */
 #route-main .layer-diary, #route-main .layer-audit { transition: opacity .45s; }
-#journey-route[data-state="look"] .layer-diary { opacity: 0; pointer-events: none; }
+#journey-route[data-state="look"] .layer-diary { opacity: .3; pointer-events: none; }
+#journey-route .legend .lg-dot.faded { opacity: .3; }
 #journey-route[data-state="diff"] .a-sec.shown { opacity: 1; }
 #journey-route[data-state="diff"] #route-main[data-layer="d"] .layer-audit, #journey-route[data-state="diff"] #route-main[data-layer="a"] .layer-diary { opacity: .1; }
 #route-main .mark.hl .sel-ring { stroke: var(--ink); stroke-width: 2; }
@@ -473,6 +474,7 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
   .route-states { gap: 0 .7rem; font-size: 11px; }
   .route-states li + li::before { margin-right: .7rem; }
   #journey-route .legend { display: none; }
+  .look-key { display: flex; }
   .panel-gate { grid-template-columns: 1fr; gap: .6rem; }
   .panel-gate .reflection .ink img { max-height: 13vh; }
   .panel-gate .reflection figcaption { display: none; }
@@ -486,3 +488,34 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
 #journey-route .legend ul { flex-wrap: nowrap; gap: .4rem 1.4rem; font-size: 13px; }
 .panel-gate .look-gate { border: 0; }
 @media (max-width: 1100px) { #journey-route .legend ul { flex-wrap: wrap; } }
+
+/* ================= the ending: the opening's circle, and the photograph around it =================
+   The stage repeats the opening's geometry exactly (same frame rule, same centring under the masthead),
+   so the circle and the lens share one place and one size on screen. Scrolling widens how much of the
+   photograph is visible around it; nothing moves or scales. */
+#ending { padding-top: 0; border-top: 0; scroll-margin-top: var(--mast); }
+.lens-reveal { position: relative; margin: 0 calc(-1 * var(--gutter)) clamp(48px, 9vh, 96px); height: calc((100vh - var(--mast)) * 3.2); height: calc((100svh - var(--mast)) * 3.2); }
+.lens-stage { position: sticky; top: var(--mast); height: calc(100vh - var(--mast)); height: calc(100svh - var(--mast)); display: grid; place-items: center; padding: 0 var(--gutter); max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+.lens-frame { margin: 0; container-type: inline-size; }
+.lens-frame img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lens-reveal.lens-on .lens-frame img { -webkit-mask-image: radial-gradient(circle at 51.88% 50.22%, #000 var(--r, 0px), transparent var(--r2, 0px)); mask-image: radial-gradient(circle at 51.88% 50.22%, #000 var(--r, 0px), transparent var(--r2, 0px)); }
+.lens-frame .threshold-dot { opacity: 0; }
+.lens-reveal.lens-on .lens-frame .threshold-dot { opacity: var(--dot, 1); }
+.lens-words { position: absolute; left: 0; right: 0; top: calc(100% + .9rem); margin: 0; text-align: left; }
+.lens-reveal.lens-on .lens-words { opacity: var(--words, 0); visibility: var(--words-vis, hidden); }
+.lens-words .ending-last { margin: 0 0 .8rem; max-width: none; color: var(--ink); text-align: left; font-size: clamp(15px, 4.2vw, 17px); line-height: 1.5; }
+.lens-words .rv4-credit { margin: 0; }
+@container (min-width: 700px) {
+  .lens-words { position: static; }
+  .lens-words .ending-last { position: absolute; left: 70.5%; top: 72%; width: 26%; margin: 0; font-size: clamp(14px, 1.65cqw, 19px); }
+  .lens-words .rv4-credit { position: absolute; right: 0; top: calc(100% + .7rem); }
+}
+.diff-panel .diff-cap { margin: .9rem 0 0; max-width: 72ch; }
+@media (max-width: 760px) { .diff-panel .diff-cap { font-size: 11.5px; margin-top: .5rem; } }
+/* the legend wraps between whole items, never inside one; its height is reserved for the fullest state */
+#journey-route .legend ul { flex-wrap: wrap; }
+#journey-route .legend li { white-space: nowrap; }
+/* the faded rings' label: in the legend on wider screens, in the Look Again panel on the phone */
+.look-key { display: none; align-items: center; gap: .5rem; margin: 0 0 .5rem; font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
+.look-key .lg-dot { opacity: .3; }
+@media (max-width: 760px) { .look-key { display: flex; } }

@@ -199,6 +199,7 @@
                   <p class="sec-count" id="look-diary"></p>
                 </div>
                 <div class="look-recorded">
+                  <p class="look-key"><span class="lg-dot on-route" aria-hidden="true"></span> faded: camera record from my diary</p>
                   <p class="eyebrow" id="look-rec-label">What I recorded on 16 October</p>
                   <div id="look-recorded"></div>
                 </div>
@@ -218,6 +219,7 @@
                   <p class="method">Distinct cameras I hadn’t noticed before, recorded on the afternoon of 16 October while deliberately looking. Not a count of every camera on the route.</p>
                 </div>
               </div>
+              <p class="compare-cap diff-cap">The two totals count different things: 13 is not a share of 70, and the gap between them is not a number of missed cameras.</p>
             </div>
 
           </div>
@@ -227,7 +229,6 @@
 
       <div class="route-after" id="route-after">
         <p class="compare-read">My diary gathers at the two ends of the route: near home and at the office. Looking deliberately, I found the most along the tram, in the station underpass and on the walk to the office, where the diary is almost empty.</p>
-        <p class="compare-cap">The two totals count different things: 13 is not a share of 70, and the gap between them is not a number of missed cameras.</p>
         <details class="records-details audit-all">
           <summary>All 14 groups from 16 October, as a list</summary>
           <ul class="audit-list" id="audit-list" aria-label="All 14 audit groups"></ul>
@@ -242,13 +243,19 @@
     <!-- 05 · Ending -->
     <section class="ending" id="ending" aria-labelledby="h-end">
       <h2 id="h-end" class="sr">Ending</h2>
-      <figure class="rv4-photo end-photo">
-        <div class="rv4-ph">
-          <img src="assets/photo/ending-photograph.jpg" srcset="assets/photo/ending-photograph-1000.jpg 1000w, assets/photo/ending-photograph.jpg 2000w" sizes="(max-width: 760px) 92vw, 1120px" width="2000" height="1617" decoding="async" loading="lazy" alt="Black-and-white photograph looking up into the corner of a white room. A small dome camera is mounted high in the corner; below it and to the right, plain walls and the edge of a door.">
-          <p class="ending-last rv4-last">I can photograph a camera.<br>I cannot see the images it may have made of me.</p>
+      <!-- the opening's black circle, again: the photograph opens around it as you scroll -->
+      <div class="lens-reveal" id="lens-reveal">
+        <div class="lens-stage">
+          <figure class="threshold-frame lens-frame">
+            <img src="assets/photo/ending-photograph.jpg" srcset="assets/photo/ending-photograph-1000.jpg 1000w, assets/photo/ending-photograph.jpg 2000w" sizes="(max-width: 760px) 92vw, 1120px" width="2000" height="1617" decoding="async" alt="Black-and-white photograph looking up into the corner of a white room. A small dome camera is mounted high in the corner; below it and to the right, plain walls and the edge of a door.">
+            <span class="threshold-dot" aria-hidden="true"></span>
+            <figcaption class="lens-words">
+              <p class="ending-last">I can photograph a camera.<br>I cannot see the images it may have made of me.</p>
+              <p class="rv4-credit">Photograph by me</p>
+            </figcaption>
+          </figure>
         </div>
-        <figcaption class="rv4-phcap"><p class="rv4-credit">Photograph by me</p></figcaption>
-      </figure>
+      </div>
       <div class="after">
         <a class="essay-link" id="essay-link" href="#" target="_blank" rel="noopener noreferrer">Read the essay behind this project: “Smile, you’re on camera”, Punkt, 2026 <span aria-hidden="true">↗</span></a>
         <details class="methods">
