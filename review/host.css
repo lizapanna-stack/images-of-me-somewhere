@@ -1,0 +1,36 @@
+/* Review overlay, monochrome like the site. Only marks what changed; adds nothing to the design. */
+
+/* replaced sentences, marks view: struck through, numbered */
+.rv-marks .rv-del { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--ink); color: var(--muted); }
+.rv-marks .rv-del::before, .rv-marks .rv-del-el::before, .rv-current .rv-cur::before, .rv-current .rv-cur-el::before {
+  content: attr(data-rv-t); display: inline-block; margin: 0 .35em 0 0; padding: 0 .3em;
+  font: 600 9.5px/1.5 var(--mono); letter-spacing: .02em; color: var(--paper); background: var(--ink);
+  text-decoration: none; vertical-align: .15em; white-space: nowrap;
+}
+.rv-marks .rv-del-el { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--muted); opacity: .62; }
+.rv-marks .rv-del-el.sr, .rv-marks .key-flow.rv-del-el { opacity: .62; }
+.rv-marks figure.rv-del-el, .rv-marks div.rv-del-el { outline: 1px dashed var(--muted); outline-offset: 6px; }
+.rv-marks figure.rv-del-el::before, .rv-marks div.rv-del-el::before { content: attr(data-rv-t) " · replaced"; }
+/* new text standing in for a replaced sentence */
+.rv-marks .rv-ins, .rv-marks .rv-ins-el { text-decoration: underline; text-decoration-style: solid; text-underline-offset: 3px; }
+/* current view: the sentences this opportunity is about */
+.rv-current .rv-cur { text-decoration: underline dashed var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.rv-current .rv-cur-el { outline: 1px dashed var(--ink); outline-offset: 4px; }
+
+/* result view: removed */
+.rv-result .rv-gone, .rv-result .rv-gone-el, .rv-result .rv-emptied { display: none !important; }
+.rv-result #gate-instruction.rv-gone-el { display: block !important; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* new elements added by a prototype: outlined and named in the marks view only */
+.rv-new { position: relative; }
+.rv-marks .rv-new { outline: 1px solid var(--ink); outline-offset: 8px; margin-top: 30px !important; margin-bottom: 18px !important; }
+.rv-marks .rv-new::before {
+  content: "NEW · " attr(data-rv); position: absolute; top: -16px; left: -8px; z-index: 3;
+  font: 600 9.5px/1.5 var(--mono); padding: 0 .35em; color: var(--paper); background: var(--ink); white-space: nowrap;
+}
+.rv-marks svg.rv-new-svg { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* flash a sentence the reviewer selected in the panel */
+.rv-flash { animation: rv-flash 1.6s ease-out 1; }
+@keyframes rv-flash { 0%, 40% { background: var(--ink); color: var(--paper); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .rv-flash { animation: none; outline: 2px solid var(--ink); } }

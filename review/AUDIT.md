@@ -353,7 +353,7 @@ Panel text: about 95 repeated words per full scroll are removed (five C2 lines, 
 
 ## 7. What the review environment will show
 
-This part is not built yet; this is the plan for the next step.
+*Now built: see `review/index.html`, and the note at the end of this file. The plan as first written:*
 
 - `review/index.html`: one page per section. On the left, the **current section** rendered from the real `index.html`, `app.js` and `data.js` (not a screenshot). On the right, each alternative, built as working code.
 - A width toggle: **desktop 1440 / phone 390**, rendered at true size in an iframe, not scaled.
@@ -370,3 +370,14 @@ This part is not built yet; this is the plan for the next step.
 - **Commute direction (out/home)** for E-006, E-012, E-014, E-016 and E-020 is not in the CSV; its source is unverified.
 - **Interpretive text (T152–153).** Whether to annotate it on the figure is the author's call.
 - **Credit** for the Punkt essay and Ingrid's project: wording to be decided by the author.
+
+---
+
+## 9. Errata and notes added with the review environment
+
+- **Erratum, concept 02-A.** The first-pass date strip on the current site already darkens the days of the section being walked. Concept 02-A (“light the section’s days”) therefore partly exists already. The review environment treats it that way: opportunity 2 (“Place is not time”) compares the existing strip with two different alternatives (a time trace and one route per day), and does not present the highlight as new.
+- **The comparison is broader than section 4.** At the author’s request, the review environment does not limit itself to the recommended concepts. It covers 11 opportunities with 2–3 distinct alternatives each (26 in total), always beside the current version. Their rationale and sources are in `review/RESEARCH.md`, generated from `review/catalog.js`.
+- **One change from the concepts above.** In opportunity 8, alternative C (“Absences drawn”) no longer removes T112–114. The caveat “no exact camera positions” stays, because the drawing alone could not carry it honestly.
+- **Phone limitation.** In opportunity 10, alternative C (“Annotated overlay”), the left-hand brackets (“the diary gathers here”) are drawn only at desktop width. At phone width, the left margin holds the section names.
+- **Display sizes.** Desktop is rendered at 1440 × 900 and phone at 390 × 844, inside the real page. The desktop frame is scaled to fit the window unless “Actual size” is chosen. The phone frame is always shown at actual size.
+

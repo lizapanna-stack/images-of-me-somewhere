@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Review · Images of Me, Somewhere · prototypes, not published</title>
+<link rel="stylesheet" href="../assets/fonts/plex.css">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the prototype</a>
+<header class="bar">
+  <p class="bar-title"><strong>Images of Me, Somewhere</strong> · design review</p>
+  <p class="bar-status">Prototypes on the development branch. Nothing here is on the live site.</p>
+  <nav class="bar-links" aria-label="Documents">
+    <a href="AUDIT.md">Text audit</a>
+    <a href="RESEARCH.md">Research dossier</a>
+    <a href="../index.html" target="_blank" rel="noopener">Current site ↗</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <nav class="opps" aria-label="Visual opportunities">
+    <p class="opps-head">11 opportunities · 26 alternatives</p>
+    <ol id="opp-list"></ol>
+    <details class="legend" open>
+      <summary>How to read the marks</summary>
+      <dl>
+        <dt><span class="lg lg-del">struck</span></dt><dd>a sentence this alternative removes. The tag (T9) is its number in the text audit.</dd>
+        <dt><span class="lg lg-ins">underlined</span></dt><dd>shorter wording that stands in for it.</dd>
+        <dt><span class="lg lg-new">NEW</span></dt><dd>a graphic the alternative adds, made from the site’s own dots, ticks and lines.</dd>
+        <dt><span class="lg lg-cur">dashed</span></dt><dd>in Current: the sentences this opportunity is about.</dd>
+      </dl>
+      <p>“Result” hides the marks and shows the page as it would read.</p>
+    </details>
+  </nav>
+
+  <main class="main" id="main">
+    <header class="opp-head">
+      <p class="opp-chapter" id="opp-chapter"></p>
+      <h1 id="opp-title"></h1>
+      <p class="opp-question" id="opp-question"></p>
+    </header>
+
+    <div class="tools">
+      <div class="versions" role="tablist" aria-label="Versions" id="versions"></div>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Width">
+          <button type="button" data-view="desktop">Desktop 1440</button>
+          <button type="button" data-view="phone">Phone 390</button>
+          <button type="button" data-view="all">All versions, phone</button>
+        </div>
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-mode="marks">Changes marked</button>
+          <button type="button" data-mode="result">Result</button>
+        </div>
+        <div class="seg" role="group" aria-label="Desktop scale" id="scale-seg">
+          <button type="button" data-scale="fit">Fit</button>
+          <button type="button" data-scale="1">Actual size</button>
+        </div>
+        <a class="open-new" id="open-new" href="#" target="_blank" rel="noopener">Open alone ↗</a>
+      </div>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Prototype in the page" tabindex="-1"></section>
+    <p class="status" id="announce" aria-live="polite"></p>
+
+    <section class="panel" id="panel" aria-label="About this version"></section>
+  </main>
+</div>
+
+<script src="catalog.js"></script>
+<script src="review.js"></script>
+</body>
+</html>
