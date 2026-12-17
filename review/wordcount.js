@@ -1,6 +1,7 @@
 /* Word counts for review/INTEGRATED.md and review/V3.md. Serve the repository root (python3 -m http.server 8765), then:
    node review/wordcount.js                      (V2: o=int, inta,intb,intc)
    node review/wordcount.js v3 v3,v3o9b,v3o11b   (V3 and the alternatives that change the count)
+   node review/wordcount.js v4 v4,v4t            (V4, with and without the tram section)
    Counts visible text only, by chapter: prose, headings, data labels, interaction instructions; and the text that changes per step. */
 const { chromium } = require('playwright');
 const CH = [['01 Opening', '.opening'], ['02 First pass', '#first-pass'], ['03 Diary', '#diary'], ['04 Look Again', '#look-again'], ['05 Difference', '#difference'], ['06 Ending', '#ending']];
@@ -10,10 +11,10 @@ async function count(p) {
     const words = (s) => (String(s || '').match(/[\p{L}\p{N}’'-]+/gu) || []).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
     const vis = (el) => { if (!el) return false; if (el.closest('.sr, [hidden], dialog, details:not([open]) > :not(summary), .rv-gone, .rv-gone-el, .rv-emptied')) return false; if (el.closest('svg')) { const s = el.closest('svg'); return s.checkVisibility ? s.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && getComputedStyle(el).display !== 'none' && (!el.closest('.rv-layer') || el.closest('.rv-layer.on')) && (!el.closest('.a-sec') || el.closest('.a-sec.shown')) : true; } return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : !!el.getClientRects().length; };
     const cat = (el) => {
-      if (el.closest('summary, .card-go, .look-button, .rewind-btn, .rv-btn, .link-btn, #gate-instruction, a.essay-link, .eb-go')) return 'instr';
+      if (el.closest('summary, .rv4-solo, .card-go, .look-button, .rewind-btn, .rv-btn, .link-btn, #gate-instruction, a.essay-link, .eb-go')) return 'instr';
       if (el.closest('h1, h2, h3')) return 'head';
-      if (el.closest('.ms-text, .away-title, .rv-cap, .rv-diary-notes, .rv3-lg-foot, .rv3-lg-rule, .rv3-layer-cap, .rv3-reg, .rv3-keyB, .rv3-infer')) return 'prose';
-      if (el.closest('svg, button, .legend, .key-num, .key-label, .eyebrow, .chapter-num, .tag, .moment-date, .strip-title, .date-strip, .calendar, .matrix, .entry-split, .big, .unit, .rv-keyunit, .ms-meta, .ms-top, .away-tag, .ms-note, .lg-key-label, .route-label, .kicker, .es-sum, .rv-pair figcaption, .tally, .rv-keyline, .rv3-sub, .rv3-count, .rv3-lg, .rv3-ledger > figcaption .eyebrow')) return 'label';
+      if (el.closest('.rv4-doing, .ms-text, .away-title, .rv-cap, .rv-diary-notes, .rv3-lg-foot, .rv3-lg-rule, .rv3-layer-cap, .rv3-reg, .rv3-keyB, .rv3-infer')) return 'prose';
+      if (el.closest('svg, button, .legend, .key-num, .key-label, .eyebrow, .chapter-num, .tag, .moment-date, .strip-title, .date-strip, .calendar, .matrix, .entry-split, .big, .unit, .rv-keyunit, .ms-meta, .ms-top, .away-tag, .ms-note, .lg-key-label, .route-label, .kicker, .es-sum, .rv-pair figcaption, .tally, .rv-keyline, .rv3-sub, .rv3-count, .rv3-lg, .rv3-ledger > figcaption .eyebrow, .rv4-mh, .rv4-credit')) return 'label';
       return 'prose';
     };
     const out = {};

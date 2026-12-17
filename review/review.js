@@ -156,7 +156,7 @@
         <h3>Movement</h3><p>${esc(a.motion)}</p>
         <h3>Risk</h3><p>${esc(a.risk)}</p>
       </div>
-      <div><h2>Research behind it</h2>${o.integrated ? '' + (o.v3 ? '<p>V3 follows your selections. Its change list, the prose before and after, word counts and the focused research for 6, 9, 10 and 11 are in <a href="' + BASE + 'V3.md">V3.md</a>.</p>' : '<p>Superseded by V3. The integrated version draws on the research of the 26 alternatives and on the targeted round in RESEARCH.md (section “Round 2”). Its section-by-section change list, notation table and word counts are in <a href="' + BASE + 'INTEGRATED.md">INTEGRATED.md</a>.</p>') : ''}
+      <div><h2>Research behind it</h2>${o.integrated ? '' + (o.v4 ? '<p>V4 applies your decisions on V3. What changed, what is open, and the word counts are in <a href="' + BASE + 'V4.md">V4.md</a>.</p>' : o.v3 ? '<p>Superseded by V4. V3 follows your selections. Its change list, the prose before and after, word counts and the focused research for 6, 9, 10 and 11 are in <a href="' + BASE + 'V3.md">V3.md</a>.</p>' : '<p>Superseded by V3. The integrated version draws on the research of the 26 alternatives and on the targeted round in RESEARCH.md (section “Round 2”). Its section-by-section change list, notation table and word counts are in <a href="' + BASE + 'INTEGRATED.md">INTEGRATED.md</a>.</p>') : ''}
         ${a.refs.map(refCard).join('') || '<p class="note">No artwork reference: this alternative rests on the papers below and on the site’s own vocabulary.</p>'}
         ${a.papers.length ? `<h3>Papers</h3><ul class="papers">${a.papers.map((k) => PAPERS[k] ? `<li><a href="${esc(PAPERS[k][1])}" target="_blank" rel="noopener">${esc(PAPERS[k][0])} ↗</a></li>` : '').join('')}</ul>` : ''}
       </div>`;

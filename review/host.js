@@ -57,7 +57,7 @@
   // 2. data, prototype, engine, prototype after render
   await load('data.js');
   await load('review/variants/common.js');
-  if (alt) await load(`review/variants/${opp.id}.js`);
+  if (alt) for (const f of (opp.files || [opp.id])) await load(`review/variants/${f}.js`);
   const RV = window.RV;
   RV.mode = mode; RV.alt = alt; RV.opp = opp;
   /* integrated version only: chapters the reviewer keeps original (?keep=o2,o9) */

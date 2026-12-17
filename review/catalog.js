@@ -371,6 +371,35 @@ window.RV_CATALOG = (function () {
     v3o11c: { refs: ['onuoha', 'magid'], papers: [], why: 'Inventory as structure: what I can count (70 cameras) against what I cannot (their images of me). The empty row has a precise function and a precise label.', motion: 'None.', risk: 'The equal row length could be read as one image per camera; the label “if any” and “not known to me” must stay.', keeps: 'All ending text.' }
   };
 
+  /* ================= V4: after the author's V3 decisions ================= */
+  const V4_REPLACES = V3_REPLACES.filter((r) => !['o9'].includes(r.o) && !['T79', 'T84', 'T139'].includes(r.t)).concat([
+    // 05: the numbers move to their layers; the same sentence as V3 goes from under 13 (the drawing on the route shows it)
+    { o: 'o10', t: 'T139', sel: '.rv4-n13 .method', text: ' A camera could appear in more than one record.' },
+    // 05: the units now stand beside their layers; the caption keeps the caveat about the two totals
+    { o: 'o10', t: 'T154–156', sel: '.compare-cap', text: 'The same route, with both records on it for the first time. One dot is one camera record, and several records can be about the same camera. One tick is one camera I recorded during the audit. ' },
+    // 04 · tram, F: one figure; the sentences it now shows go
+    { o: 'o9', c: ['f'], t: 'T124–125', sel: '.tram-intro', text: ' The diagram shows what I could see from the tram in each direction. On the way out, I recorded counts by stretch. On the way back, I recorded only a total.' },
+    { o: 'o9', c: ['f'], t: 'diagram', sel: '#tram-graphic', el: true },
+    { o: 'o9', c: ['f'], t: 'T126–128', sel: '.tram-foot', el: true },
+    // 04 · tram, R: the standalone section goes; its data stays in the audit route, the ruler, chapter 05 and G-007 to G-010
+    { o: 'o9', c: ['r'], t: 'T120–128', sel: '#tram', el: true }
+  ]);
+  const V4_KEEPS = 'Everything you settled in V3, unchanged: 01 A, 02 and 03 as on the live site, 02 A with the drawing as the source of the three lines, the ledger, the gate with “My diary recorded what I noticed, not what I missed.”, the ruler. Every handwritten excerpt, the recollection and its caption, the matrix, the records table, all record and group pop-ups, and every sentence carrying a caveat.';
+  const V4_ALTS = [
+    { id: 'v4', tab: 'V4', name: 'The whole page', choice: { o9: 'f' }, anchor: '.opening', open: false,
+      idea: 'Your decisions applied together. 6 A refined: the documents sit inside the alignment. Tram: one new figure, the same ticks in two states. 05: the two numbers stand against their own layer of the route; the drawing there is mirrored. Ending: your photograph, with the closing sentence and credit under it. Labels trimmed where a graphic already says the same.',
+      refs: [], papers: [],
+      why: 'Each graphic now has one job. 02: which records are one camera. 03: when and where I recorded (ledger), and what came before the moment (elevator). 04: how much of the route I found, and how precisely each count is placed. 05: where each method found things, under two numbers that name their units. 06: the phenomenon in the world.',
+      motion: 'As V3. The tram figure and the photograph have none.',
+      risk: 'Proposed wording for your decision: the ledger annotation, the tram caption and labels, “show alone”, “one camera, three records”, “Order only: I recorded no durations.” The overlay on the photograph was tested and not used (see V4.md).',
+      keeps: V4_KEEPS },
+    { id: 'v4t', tab: 'V4, no tram section', name: 'Without the tram section', choice: { o9: 'r' }, anchor: '#journey-look', open: true,
+      idea: 'The same page without the standalone tram section. What it showed remains in three places: the audit route (7 · 1 · 13 going out, and the “Coming back” step), the ruler (“back”: 25 under one bracket), and chapter 05, where the 25 lie loose over the tram stretch.',
+      refs: [], papers: [],
+      why: 'A shorter page. The difference in how precisely the two rides were recorded is still visible where the audit is told.',
+      motion: 'As V4.', risk: 'Loses the heading and the one sentence that the rides were counted from the right-hand window; that detail stays in the G-007 to G-010 pop-ups.', keeps: V4_KEEPS }
+  ];
+
   const OPPS = [
     {
       id: 'o1', chapter: '01 · Opening', title: 'The two methods', anchor: '.two-keys', open: false,
@@ -697,7 +726,13 @@ window.RV_CATALOG = (function () {
       ]
     },
     {
-      id: 'v3', chapter: 'All chapters · V3', title: 'Integrated narrative, V3', anchor: '.opening', open: false, integrated: true, v3: true,
+      id: 'v4', chapter: 'All chapters · V4', title: 'Integrated narrative, V4', anchor: '.opening', open: false, integrated: true, v3: true, v4: true, files: ['v3', 'v4'],
+      modules: [['o1', '01 Opening strips'], ['o4', '02 One camera'], ['o5', '03 Ledger'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Ruler'], ['o9', '04 Tram'], ['o10', '05 Difference'], ['o11', '06 Ending']],
+      question: 'Your V3 decisions, applied. The second tab is the same page without the standalone tram section, for comparison. Any chapter can be switched back to the live site below.',
+      alts: V4_ALTS.map((a) => Object.assign({}, a, { replaces: V4_REPLACES.filter((r) => !r.c || r.c.includes(a.choice[r.o])) }))
+    },
+    {
+      id: 'v3', chapter: 'All chapters · V3 (superseded)', title: 'Integrated narrative, V3', anchor: '.opening', open: false, integrated: true, v3: true,
       modules: [['o1', '01 Opening strips'], ['o4', '02 One camera'], ['o5', '03 Ledger'], ['o6', '03 Elevator'], ['o7', '04 Gate'], ['o8', '04 Ruler'], ['o9', '04 Tram'], ['o10', '05 Difference'], ['o11', '06 Ending']],
       question: 'Your selections from the creative-direction review, applied together. 2 and 3 are the live site. For 6, 9 and 11, each tab shows one new alternative in place on the same page. Any chapter can be switched back to the live site below.',
       alts: V3_ALTS.map((a) => {

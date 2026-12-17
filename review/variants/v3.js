@@ -513,5 +513,7 @@
     if (on('o10')) { unitFrames(); compareLayers(); }
     if (on('o11')) ({ a: endingA, b: endingB, c: endingC })[choice('o11', 'a')]();
   }
+  /* V4 reuses the settled modules */
+  RV.V3 = { CAM, MODE, REACT, label, byDate, near, three, noticed, camera, recBtn, fall, drawIn, opening, convergence, ledger, gate, ruler };
   ['v3', 'v3o6a', 'v3o6b', 'v3o6c', 'v3o9a', 'v3o9b', 'v3o11a', 'v3o11b', 'v3o11c'].forEach((id) => RV.def(id, { post: run }));
 })();
