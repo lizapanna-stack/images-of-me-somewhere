@@ -21,6 +21,23 @@
   <!-- IBM Plex Mono and Serif, hosted with the site (SIL Open Font License 1.1, see assets/fonts/OFL.txt) -->
   <link rel="stylesheet" href="assets/fonts/plex.css">
   <link rel="stylesheet" href="design.css">
+  <style>
+    .opening .two-keys { max-width:1100px; gap:clamp(28px,5vw,68px); }
+    .opening .key-label { margin:0 0 .7rem; font-size:clamp(12px,1.15vw,15px); color:var(--ink); }
+    .opening .key-num { margin:0 0 1rem; }
+    .opening .key-result { margin:0 0 .8rem; line-height:1.45; }
+    .opening .key-result strong { display:block; font-size:clamp(19px,2vw,27px); letter-spacing:-.035em; font-weight:600; }
+    .opening .key-result span { display:block; font:400 13px/1.5 var(--mono); color:var(--muted); margin-top:.15rem; }
+    .opening .key p.key-method { margin:0 0 1.2rem; max-width:58ch; font:400 15px/1.6 var(--mono); color:var(--ink-2); }
+    .opening .rv3-key { margin:0; }
+    .opening .rv3-key .mark-dot.elsewhere.action { fill:var(--ink); }
+    .opening .rv3-key .rv3-sub { display:block; }
+    .opening .rv3-key .rv-keyline { display:grid; gap:.3rem; font-size:12px; }
+    .opening .rv3-sub { font-size:12px; line-height:1.55; margin-top:.4rem; }
+    .opening .opening-takeaway { max-width:75ch; font:400 15px/1.65 var(--mono); margin:1.6rem 0 0; border-top:1px solid var(--ink); padding-top:1rem; color:var(--ink-2); }
+    .opening .opening-takeaway strong { display:block; color:var(--ink); font-size:clamp(19px,2.1vw,25px); letter-spacing:-.035em; margin-bottom:.3rem; }
+    @media(max-width:640px) { .opening .key + .key { border-top:1px solid var(--ink); padding-top:1.2rem; } .opening .key-result strong{font-size:21px;} }
+  </style>
 </head>
 <body>
   <a class="skip" href="#route">Skip to the route</a>
@@ -44,20 +61,23 @@
     <section class="opening" aria-labelledby="title">
       <p class="kicker">AN INTERACTIVE DATA VISUALIZATION BASED ON A PERSONAL FIELD STUDY<br>BUDAPEST · 2026</p>
       <h1 id="title">Images of Me, <span class="title-break">Somewhere<img class="sketch sketch-walking" src="assets/ink/sketch-walking.png" width="593" height="523" alt="" aria-hidden="true" decoding="async"></span></h1>
-      <p class="lede">For 30 days, I documented the cameras that entered my attention and how I responded to them. Then I returned to my familiar route to work, this time looking on purpose.</p>
+      <p class="lede">How much of a familiar route do I actually notice? I studied surveillance cameras on my everyday journey to work in Budapest, first by keeping a diary, then by looking for them on purpose.</p>
       <p class="lede-3">I was photographing cameras that might have been photographing me.</p>
-      <div class="two-keys">
+      <div class="two-keys" aria-label="Two ways of collecting observations">
         <div class="key">
+          <p class="key-label">01 / Everyday noticing · the diary</p>
           <p class="key-num">30 days</p>
-          <p class="key-label">The diary · everyday noticing</p>
-          <p>Whenever I noticed a camera, or remembered one, I logged the moment: where I was, what I was doing, and how I reacted, when I could tell.</p>
+          <p class="key-result"><strong>21 diary records</strong><span>13 on my route · 8 elsewhere</span></p>
+          <p class="key-method">16 Sep – 15 Oct. Whenever I noticed or remembered a surveillance camera, I wrote down the moment and my reaction. I did not systematically search for cameras.</p>
         </div>
         <div class="key">
+          <p class="key-label">02 / Deliberate looking · the audit</p>
           <p class="key-num">1 afternoon</p>
-          <p class="key-label">Looking again · deliberate looking</p>
-          <p>I wanted to see what would come into view if I changed how I paid attention. I noted what I found; it was not a census of every camera.</p>
+          <p class="key-result"><strong>70 newly noticed cameras</strong><span>On my route, there and back</span></p>
+          <p class="key-method">16 Oct. I travelled the same route, this time actively looking for cameras I had not noticed before. One identification was uncertain; this was not a complete camera inventory.</p>
         </div>
       </div>
+      <p class="opening-takeaway"><strong>What changed was how I looked.</strong> The diary counts moments of noticing or remembering; the audit counts newly noticed cameras. The numbers are not a detection rate or a count of the cameras I missed.</p>
     </section>
 
     <!-- 02 · The diary and how the method developed -->
@@ -297,7 +317,7 @@
 
   <script src="data.js"></script>
   <script src="story/common.js?v=ef62c57fe9"></script>
-  <script src="story/v3.js?v=9169fcee"></script>
+  <script src="story/v3.js?v=opening-clarity-2"></script>
   <script src="story/o9.js"></script>
   <script src="story/v4.js"></script>
   <script src="app.js?v=7c867b28eb"></script>
