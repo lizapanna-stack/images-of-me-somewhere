@@ -37,6 +37,37 @@
     .opening .opening-takeaway { max-width:75ch; font:400 15px/1.65 var(--mono); margin:1.6rem 0 0; border-top:1px solid var(--ink); padding-top:1rem; color:var(--ink-2); }
     .opening .opening-takeaway strong { display:block; color:var(--ink); font-size:clamp(19px,2.1vw,25px); letter-spacing:-.035em; margin-bottom:.3rem; }
     @media(max-width:640px) { .opening .key + .key { border-top:1px solid var(--ink); padding-top:1.2rem; } .opening .key-result strong{font-size:21px;} }
+    /* Keep the transition between the diary and its source material quiet. */
+    #moments { border-top:0; padding-top:clamp(34px,5vh,64px); }
+    #diary { padding-bottom:clamp(28px,4vh,48px); }
+    #diary .matrix-fig { margin-bottom:0; }
+    #moments .moving { border-top:0; margin-top:clamp(24px,4vh,48px); padding-top:0; }
+    .attention-result { margin:clamp(32px,6vh,68px) 0 1.8rem; max-width:1100px; }
+    .attention-result figcaption { font:400 clamp(27px,4.2vw,52px)/1.17 var(--display); letter-spacing:-.025em; max-width:24ch; margin:0 0 1.6rem; }
+    .attention-row { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:clamp(16px,4vw,48px); align-items:center; padding:1.2rem 0; border-top:1px solid var(--rule); }
+    .attention-label p { margin:0; font:400 14px/1.45 var(--mono); max-width:34ch; }
+    .attention-label strong { display:block; font:400 clamp(48px,7vw,92px)/1 var(--mono); letter-spacing:-.075em; margin:.2rem 0; }
+    .attention-found .attention-label strong { font-weight:600; }
+    .attention-rings { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .attention-rings i { display:block; box-sizing:border-box; width:12px; height:12px; border:2px solid var(--ink); border-radius:50%; flex:none; }
+    .attention-rings i.filled { background:var(--ink); }
+    .attention-ticks { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:14px 12px; align-items:center; max-width:650px; width:100%; }
+    .attention-ten { display:flex; align-items:center; justify-content:space-between; gap:2px; min-width:0; }
+    .attention-ten i { display:block; height:22px; width:2px; flex:none; background:var(--ink); }
+    .attention-note { border-top:1px solid var(--rule); margin:0; padding-top:.9rem; color:var(--muted); font:400 13px/1.6 var(--mono); max-width:78ch; }
+    .route-after .compare-read { padding:0; border:0; max-width:74ch; margin:1.5rem 0; }
+    .ending-bridge { font:400 clamp(23px,3.8vw,46px)/1.3 var(--display); letter-spacing:-.02em; text-align:left; margin:0 0 clamp(16px,3vh,36px); max-width:29ch; }
+    @media(max-width:760px) {
+      #moments .chapter-head { margin-bottom:1.4rem; }
+      #moments .moving { margin-top:1.25rem; }
+      .attention-row { grid-template-columns:1fr; gap:1.1rem; padding:1rem 0 1.4rem; }
+      .attention-ticks { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:420px; }
+      .attention-ten i { height:20px; }
+      .ending { padding-top:2.4rem; }
+      .ending .lens-reveal { margin-bottom:1.25rem; }
+      .ending-bridge { margin-bottom:1rem; }
+    }
+    @media(min-width:761px) and (max-width:1000px) { .attention-ticks { grid-template-columns:repeat(4,minmax(0,1fr)); } }
   </style>
 </head>
 <body>
@@ -67,17 +98,17 @@
         <div class="key">
           <p class="key-label">01 / Everyday noticing · the diary</p>
           <p class="key-num">30 days</p>
-          <p class="key-result"><strong>21 diary records</strong><span>13 on my route · 8 elsewhere</span></p>
+          <p class="key-result"><strong>13 diary records on my route</strong><span>21 records in total · 8 elsewhere</span></p>
           <p class="key-method">16 Sep – 15 Oct. Whenever I noticed or remembered a surveillance camera, I wrote down the moment and my reaction. I did not systematically search for cameras.</p>
         </div>
         <div class="key">
           <p class="key-label">02 / Deliberate looking · the audit</p>
           <p class="key-num">1 afternoon</p>
-          <p class="key-result"><strong>70 newly noticed cameras</strong><span>On my route, there and back</span></p>
+          <p class="key-result"><strong>70 newly noticed cameras</strong><span>On the same route, there and back · one uncertain</span></p>
           <p class="key-method">16 Oct. I travelled the same route, this time actively looking for cameras I had not noticed before. One identification was uncertain; this was not a complete camera inventory.</p>
         </div>
       </div>
-      <p class="opening-takeaway"><strong>What changed was how I looked.</strong> The diary counts moments of noticing or remembering; the audit counts newly noticed cameras. The numbers are not a detection rate or a count of the cameras I missed.</p>
+      <p class="opening-takeaway"><strong>In one afternoon, I recorded 70 cameras I hadn’t noticed before.</strong> Over the previous 30 days, I had made only 13 diary records on that route, some of the same camera. I wanted to understand the difference between passing through a place and actively looking at it.</p>
     </section>
 
     <!-- 02 · The diary and how the method developed -->
@@ -202,7 +233,7 @@
               <div class="look-gate" id="look-gate">
                 <p class="eyebrow">First pass complete · next: 16 October 2026</p>
                 <h3 id="h-look" tabindex="-1">I went back to <em class="h-stress">look</em> for cameras.</h3>
-                <p class="gate-body">My diary recorded what I noticed, not what I missed. The next view shows only the deliberate search.</p>
+                <p class="gate-body">Thirty days, just 13 moments on this route. How much more would I see if I spent one afternoon actively looking?</p>
                 <p class="gate-instruction sr" id="gate-instruction">Scroll to continue, or select Look Again to walk the same route with what I found when I deliberately looked.</p>
                 <button type="button" class="look-button" id="look-button" aria-describedby="gate-instruction" aria-controls="journey-route">Look Again <span aria-hidden="true">→</span></button>
                 <p class="continue-note">Or continue scrolling ↓</p>
@@ -240,16 +271,16 @@
               <div class="diff-numbers">
                 <div class="number diff-n13">
                   <p class="big" aria-hidden="true">13</p>
-                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Diary camera records</strong></p>
-                  <p class="method">Moments on my route, over 30 days, when I noticed or remembered a camera.</p>
+                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Diary records · 30 days</strong></p>
+                  <p class="method">Moments of noticing or remembering on my route; repeat encounters included.</p>
                 </div>
                 <div class="number diff-n70">
                   <p class="big" aria-hidden="true">70</p>
-                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Audit observations</strong></p>
-                  <p class="method">Cameras recorded as distinct and newly noticed on 16 October. One uncertain identification is included. Not a census.</p>
+                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Newly noticed cameras · one afternoon</strong></p>
+                  <p class="method">Recorded as distinct on 16 October; one identification uncertain. Not a census.</p>
                 </div>
               </div>
-              <p class="compare-cap diff-cap">Different units: the diary counts occasions of noticing or remembering; the audit counts cameras recorded as distinct and newly noticed. These are not a detection rate or a count of missed cameras.</p>
+              <p class="compare-cap diff-cap">Rings count moments; ticks count newly noticed cameras. The two counts have different units.</p>
             </div>
 
           </div>
@@ -258,8 +289,19 @@
       </div>
 
       <div class="route-after" id="route-after">
-        <p class="figure-note audit-caveat">The audit total of 70 includes one object I could not confidently identify as a camera (G-005). The count follows my field notes; exact locations were not recorded.</p>
-        <p class="compare-read">My diary gathers at the two ends of the route: near home and at the office. Looking deliberately, I found the most along the tram, in the station underpass and on the walk to the office, where the diary is almost empty.</p>
+        <figure class="attention-result" aria-labelledby="attention-title">
+          <figcaption id="attention-title">The same route. A different way of looking.</figcaption>
+          <div class="attention-row">
+            <div class="attention-label"><p>30 days · diary</p><strong>13</strong><p>moments of noticing or remembering</p></div>
+            <div class="attention-rings" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+          </div>
+          <div class="attention-row attention-found">
+            <div class="attention-label"><p>One afternoon · deliberate search</p><strong>70</strong><p>newly noticed cameras, recorded as distinct</p></div>
+            <div class="attention-ticks" aria-hidden="true"><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="attention-ten"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <p class="attention-note">Three of the diary records were of the same camera. The afternoon count includes one uncertain identification. These are two different kinds of record, not a detection rate or a count of every camera on the route.</p>
+        </figure>
+        <p class="compare-read">Ten of my thirteen diary records were near home or at the office. When I deliberately looked, forty-six of the seventy newly noticed cameras were recorded from the tram, going there and coming back. The tram journey alone had yielded just two diary records.</p>
         <details class="records-details audit-all">
           <summary>All 14 groups from 16 October, as a list</summary>
           <ul class="audit-list" id="audit-list" aria-label="All 14 audit groups"></ul>
@@ -274,6 +316,7 @@
     <!-- 05 · Ending -->
     <section class="ending" id="ending" aria-labelledby="h-end">
       <h2 id="h-end" class="sr">Ending</h2>
+      <p class="ending-bridge">The route was familiar.<br>The cameras I found were not.</p>
       <!-- the opening's black circle, again: the photograph opens around it as you scroll -->
       <div class="lens-reveal" id="lens-reveal">
         <div class="lens-stage">
