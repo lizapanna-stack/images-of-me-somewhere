@@ -58,11 +58,11 @@
     a.appendChild(RV.html('p', { class:'rv3-sub' }, 'One column = one day. An empty column means no diary record, not no cameras.'));
     const b = RV.newBlock('figure', 'Audit count', 'rv3-key');
     const s2 = RV.svg(b, W, H, '70 newly noticed cameras recorded on 16 October, including one uncertain identification. Each of the 70 marks is one observation. The arrangement is a count, not a timeline.');
-    // Seven rows, each with ten distinct marks. No invented sequence, positions or times.
-    const sx = 14, gap = (W - 28) / 10, rh = (H - 15) / 7, th = rh * .55;
-    for (let i=0;i<70;i++) RV.tick(s2, sx + (i%10+.5)*gap, 3 + Math.floor(i/10)*rh, th);
+    // Seven visually distinct groups of ten; the grouping expresses only the count.
+    const groupW = (W - 8)/4, pitch10 = groupW * .075;
+    for (let i=0;i<70;i++) { const g=Math.floor(i/10), k=i%10; RV.tick(s2, 4 + (g%4)*groupW + 7 + k*pitch10, 12 + Math.floor(g/4)*38, 17); }
     b.appendChild(RV.html('figcaption', { class:'rv-keyline' }, '<span class="rv-ki"><span class="rv-g rv-g-tick"></span>One newly noticed camera observation</span>'));
-    b.appendChild(RV.html('p', { class:'rv3-sub' }, '7 rows of 10 marks = 70. All recorded on 16 Oct; no exact times or order shown.'));
+    b.appendChild(RV.html('p', { class:'rv3-sub' }, '7 groups of 10 marks = 70. All recorded on 16 Oct; no exact times or order shown.'));
     K[0].appendChild(a); K[1].appendChild(b);
   }
 
