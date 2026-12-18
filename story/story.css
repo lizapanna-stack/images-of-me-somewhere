@@ -560,3 +560,50 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
   .panel-gate .reflection figcaption { display: none; }
   .mobile-transcript { display: inline-block; font-size: 12px; margin-top: .2rem; }
 }
+
+/* The route is three distinct reading modes. Keep the original route geometry and marks. */
+#journey-route .stage-top { gap: .55rem; width: 100%; }
+#journey-route .route-states { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; width: 100%; }
+#journey-route .route-states li { display: block; min-width: 0; }
+#journey-route .route-states li + li::before { display: none; content: none; }
+#journey-route .rs-btn { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .15rem; min-height: 59px; width: 100%; height: 100%; padding: 8px 12px; border: 1px solid var(--rule); border-bottom: 3px solid var(--rule); text-align: left; color: var(--ink); background: transparent; line-height: 1.25; }
+#journey-route .rs-btn span { margin-right: 0; }
+#journey-route .rs-btn .rs-title { font: 600 clamp(14px,1.3vw,17px)/1.25 var(--mono); display: flex; align-items: baseline; gap: .55rem; }
+#journey-route .rs-btn .rs-n { font-size: .78em; font-weight: 400; opacity: .8; }
+#journey-route .rs-btn .rs-detail { font: 400 12px/1.35 var(--mono); opacity: .83; }
+#journey-route .rs-btn[aria-current] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+#journey-route .rs-btn:hover:not([aria-current]) { border-color: var(--ink); }
+#journey-route .route-state-note { display: block; width: 100%; font: 400 13px/1.4 var(--mono); margin: 0; color: var(--ink); }
+#journey-route .route-state-note strong { font-weight: 600; }
+#journey-route[data-state="diff"] .journey-stage { --paper: #ededed; --paper-2: #e4e4e4; --rule: #a9a9a9; --river: #dedede; background: var(--paper); }
+#journey-route[data-state="diff"] { background: #ededed; }
+#journey-route[data-state="diff"] .route-window { border-top: 1px solid var(--rule); }
+#journey-route[data-state="look"] .layer-diary,
+#journey-route[data-state="first"] .layer-audit,
+#journey-route[data-state="gate"] .layer-audit,
+#journey-route[data-state="diff"] #route-main[data-layer="d"] .layer-audit,
+#journey-route[data-state="diff"] #route-main[data-layer="a"] .layer-diary,
+#journey-route[data-state="diff"] #route-main[data-layer="d"] .tram-open { visibility: hidden; opacity: 0; pointer-events: none; }
+#journey-route .a-sec:not(.shown) { visibility: hidden; }
+#journey-route .compare-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 .8rem; font: 12px/1.3 var(--mono); }
+#journey-route .compare-controls > span { margin-right: .4rem; }
+#journey-route .compare-controls button { border: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+#journey-route .compare-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#journey-route .compare-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#journey-route .look-key .lg-tick { opacity: 1; }
+#journey-route .look-count { font-size: 13px; }
+#journey-route .legend li { white-space: normal; }
+#journey-route .legend ul { gap: .25rem 1rem; }
+@media (max-width: 760px) {
+  #journey-route .stage-top { gap: .35rem; }
+  #journey-route .route-states { gap: 3px; }
+  #journey-route .rs-btn { padding: 6px 5px; min-height: 62px; gap: .15rem; }
+  #journey-route .rs-btn .rs-title { font-size: clamp(11px,3vw,14px); gap: .25rem; flex-wrap: wrap; }
+  #journey-route .rs-btn .rs-detail { font-size: clamp(10px,2.7vw,12px); line-height: 1.25; }
+  #journey-route .route-state-note { font-size: 11.5px; }
+  #journey-route .compare-controls { gap: 4px; margin: 0 0 .45rem; }
+  #journey-route .compare-controls button { min-height: 38px; padding: 6px 8px; }
+  #journey-route .compare-controls > span { flex-basis: 100%; }
+  #journey-route .look-count { font-size: 11.5px; margin-left: .2rem; }
+  #journey-route .look-key { display: none; } /* the same explanation is in the persistent header */
+}

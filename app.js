@@ -236,11 +236,12 @@
     J.measure = () => {
       const ex = $('.explorer', stage); if (!ex) return;
       // the legend changes its items between states: keep the height of its fullest state, so the map never moves
-      const lg = $('.legend', stage); if (lg) lg.style.height = '';
+      const lg = $('.legend', stage), note = $('.route-state-note', stage); if (lg) lg.style.height = ''; if (note) note.style.minHeight = '';
       ex.style.minHeight = '';
-      let max = 0, lmax = 0;
-      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); if (lg) lmax = Math.max(lmax, lg.getBoundingClientRect().height); }
+      let max = 0, lmax = 0, nmax = 0;
+      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); if (lg) lmax = Math.max(lmax, lg.getBoundingClientRect().height); if (note) nmax = Math.max(nmax, note.getBoundingClientRect().height); }
       if (lg && lmax) lg.style.height = `${Math.ceil(lmax)}px`;
+      if (note && nmax) note.style.minHeight = `${Math.ceil(nmax)}px`;
       // the busiest date in the filter (16 September, five records) needs its room too
       const keep = state.date; state.date = null; cfg.onStep(J, 0, true); setDate('2026-09-16'); max = Math.max(max, ex.offsetHeight); state.date = keep; $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterDay === keep)));
       ex.style.minHeight = `${Math.ceil(max)}px`;
@@ -305,18 +306,34 @@
     const st = stateOf(step), svg = J.geo.svg;
     if (!measuring && prev !== undefined && prev !== step) clearDate(true);
     J.wrap.dataset.state = st;
+    const descriptions = {
+      first: '<strong>Diary only.</strong> 16 Sep – 15 Oct · Rings: recorded moments. The current section is emphasised.',
+      gate: '<strong>End of the diary.</strong> Next: a deliberate search on 16 October.',
+      look: '<strong>Audit only.</strong> 16 Oct · Ticks accumulate on the outward route and return tram (one uncertain identification).',
+      diff: '<strong>Comparison.</strong> Diary rings and audit ticks share a route, not a unit of measurement.'
+    };
+    const note = $('#route-state-note');
+    if (note.dataset.view !== st) {
+      note.dataset.view = st;
+      note.innerHTML = descriptions[st];
+    }
+    const enteringDiff = st === 'diff' && !measuring && (prev < DIFF0 || prev === undefined);
+    if (enteringDiff) setLayer('b');
     const neg = st === 'look';
     J.wrap.classList.toggle('journey-look', neg); J.wrap.classList.toggle('negative', neg);
     $$('[data-panel]', J.wrap).forEach((p) => { p.hidden = p.dataset.panel !== st; });
     $$('.rs-btn').forEach((b) => { const k = b.dataset.stateGo; const cur = k === st || (k === 'first' && st === 'gate'); if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     // what can be reached from the keyboard follows what is in view
+    $('.layer-diary', svg).setAttribute('aria-hidden', String(st === 'look'));
+    $('.layer-audit', svg).setAttribute('aria-hidden', String(st === 'first' || st === 'gate'));
     $$('.layer-diary .mark', svg).forEach((m) => m.setAttribute('tabindex', st === 'look' ? '-1' : '0'));
+    svg.setAttribute('aria-label', st === 'first' || st === 'gate' ? 'My route: diary camera records only.' : st === 'look' ? 'My route: observations from the deliberate search on 16 October only.' : 'My route: comparison of diary records (rings) and audit observations (ticks).');
     const tram = $('.tram-open', svg); if (tram) tram.setAttribute('tabindex', st === 'look' || st === 'diff' ? '0' : '-1');
     if (st === 'first' || st === 'gate') {
       $$('.a-sec', svg).forEach((g) => { g.classList.remove('shown', 'current'); $$('[data-group]', g).forEach((n) => n.setAttribute('tabindex', '-1')); });
       if (st === 'first') firstStep(J, step); else gateStep(J);
     } else if (st === 'look') lookStep(J, step - LOOK0);
-    else diffStep(J);
+    else { diffStep(J); setLayer(state.layer); }
     if (!measuring) markSelected();
   }
 
@@ -409,7 +426,7 @@
     $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', i < 9 && b.dataset.section === D.sections[i].id));
     $$('.layer-diary .mark', svg).forEach((m) => m.classList.remove('lit', 'dim'));
     $('#look-prev').disabled = false; $('#look-next').disabled = false;
-    $('#look-count').textContent = `${foundBy(i)} of 70 found`;
+    $('#look-count').textContent = `${foundBy(i)} / 70 audit observations`;
     const tramBtn = '<button type="button" class="link-btn tram-link" data-tram="1">Tram 4/6, both directions: the detail →</button>';
     if (i >= 9) {
       $('#look-step').textContent = 'Coming back';
@@ -442,7 +459,19 @@
     state.layer = k;
     $('#route-main').dataset.layer = k;
     $$('.diff-panel [data-layer]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === k)));
-    $('.diff-n13').classList.toggle('dimmed', k === 'a'); $('.diff-n70').classList.toggle('dimmed', k === 'd');
+    const svg = $('#route-main svg');
+    if (svg && $('#journey-route').dataset.state === 'diff') {
+      $('.layer-diary', svg).setAttribute('aria-hidden', String(k === 'a'));
+      $('.layer-audit', svg).setAttribute('aria-hidden', String(k === 'd'));
+      $$('.layer-diary .mark', svg).forEach(m => m.setAttribute('tabindex', k === 'a' ? '-1' : '0'));
+      $$('.layer-audit [data-group]', svg).forEach(m => m.setAttribute('tabindex', k === 'd' ? '-1' : '0'));
+      const tram = $('.tram-open', svg); if (tram) tram.setAttribute('tabindex', k === 'd' ? '-1' : '0');
+      svg.setAttribute('aria-label', k === 'd' ? 'Comparison view: diary rings only.' : k === 'a' ? 'Comparison view: audit ticks only.' : 'Comparison view: both datasets, diary rings and audit ticks.');
+      const note = $('#route-state-note');
+      const line = k === 'd' ? '<strong>Comparison · diary only.</strong> Audit ticks hidden. Select Both to compare.' : k === 'a' ? '<strong>Comparison · audit only.</strong> Diary rings hidden. Select Both to compare.' : '<strong>Comparison · both datasets.</strong> Rings and ticks share a route, not a unit of measurement.';
+      if (note.innerHTML !== line) note.innerHTML = line;
+
+    }
   }
 
   /* ================= other views ================= */
@@ -641,7 +670,7 @@
     const day = target.closest('[data-day]'); if (day) { openDay(day.dataset.day); return true; }
     const pill = target.closest('[data-sec-index]'); if (pill) { route.goto(Number(pill.dataset.secIndex)); return true; }
     const sg = target.closest('[data-state-go]'); if (sg) { goState(sg.dataset.stateGo); return true; }
-    const ly = target.closest('.diff-panel [data-layer]'); if (ly) { setLayer(state.layer === ly.dataset.layer ? 'b' : ly.dataset.layer); return true; }
+    const ly = target.closest('.diff-panel [data-layer]'); if (ly) { setLayer(ly.dataset.layer); return true; }
     return false;
   }
   document.addEventListener('click', (ev) => {
@@ -667,10 +696,9 @@
     const it = (states, glyph, text, cls) => `<li data-in="${states}"${cls ? ` class="${cls}"` : ''}>${glyph} <span>${text}</span></li>`;
     return `<ul>${[
       it('first gate look', '<span class="lg-walker" aria-hidden="true"></span>', 'me<span class="lg-long">, moving along the route</span>'),
-      it('first gate diff', '<span class="lg-dot on-route" aria-hidden="true"></span>', 'camera record'),
+      it('first gate diff', '<span class="lg-dot on-route" aria-hidden="true"></span>', 'ring = one diary record'),
       it('first gate diff', '<span class="lg-dot on-route action" aria-hidden="true"></span>', 'noticing changed what I did'),
-      it('look', '<span class="lg-dot on-route faded" aria-hidden="true"></span>', 'faded: camera record from my diary'),
-      it('look diff', '<span class="lg-tick" aria-hidden="true"><i></i></span>', 'one camera<span class="lg-long"> found on 16 Oct</span>'),
+      it('look diff', '<span class="lg-tick" aria-hidden="true"><i></i></span>', 'tick = one audit observation'),
       it('look diff', '<span class="lg-tick unresolved" aria-hidden="true"><i></i></span>', 'dashed: not placed'),
       it('look diff', '<span class="lg-tick loose" aria-hidden="true"><i></i></span>', 'loose: location not recorded'),
       it('look diff', '<span class="lg-box" aria-hidden="true"></span>', 'looked, nothing new')

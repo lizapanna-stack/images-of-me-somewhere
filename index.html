@@ -129,12 +129,12 @@
       <header class="chapter-head">
         <p class="chapter-num">04 · The route</p>
         <h2 id="h-route" tabindex="-1">The same route, seen three ways</h2>
-        <p class="chapter-lede">My usual route to work, from home to the office, drawn once. First, the 13 camera records I made along it. Then what I found when I went back to look on 16 October. Then both together.</p>
+        <p class="chapter-lede">One familiar route, two ways of collecting records, three views. First, what entered my attention over 30 days. Next, what I recorded when I deliberately looked on 16 October. Finally, both sets of marks on the same route.</p>
         <div class="route-key">
           <p><span class="lg-dot on-route" aria-hidden="true"></span> <strong>One ring = one camera record:</strong> a moment I noticed or remembered a camera. The same camera can appear in several records.</p>
-          <p><span class="lg-tick" aria-hidden="true"><i></i></span> <strong>One tick = one camera</strong> I hadn’t noticed before, found on 16 October.</p>
-          <p class="route-key-mobile">Filled ring: noticing changed what I did. Faded ring: earlier diary record. Dashed ticks: not placed in one section. Loose ticks: exact location not recorded. Empty outlined area: looked, nothing new.</p>
-          <p class="figure-note">Schematic: the order of places, not distances. Marks sit in the section where I recorded them, not at a camera’s exact position. Scroll to move along the route, or use the arrows. Select a mark or a date to read the record.</p>
+          <p><span class="lg-tick" aria-hidden="true"><i></i></span> <strong>One tick = one audit observation:</strong> a camera recorded as newly noticed on 16 October (one identification was uncertain).</p>
+          <p class="route-key-mobile">Filled ring: noticing changed what I did. Dashed ticks: not placed in one section. Loose ticks: exact location not recorded. Empty outlined area: looked, nothing new.</p>
+          <p class="figure-note">Schematic: the order of places, not distances. Marks sit in the section where I recorded them, not at a camera’s exact position. Scroll through the three views, or jump between them using the buttons. Select a mark or a date to read the record.</p>
         </div>
       </header>
 
@@ -142,10 +142,11 @@
         <div class="journey-stage">
           <div class="stage-top">
             <ol class="route-states" aria-label="Three ways of seeing the route">
-              <li><button type="button" class="rs-btn" data-state-go="first" aria-current="step"><span>1</span> First pass</button></li>
-              <li><button type="button" class="rs-btn" data-state-go="look"><span>2</span> Look Again</button></li>
-              <li><button type="button" class="rs-btn" data-state-go="diff"><span>3</span> The difference</button></li>
+              <li><button type="button" class="rs-btn" data-state-go="first" aria-current="step"><span class="rs-title"><span class="rs-n">01</span> First pass</span><span class="rs-detail">13 diary records · 30 days</span></button></li>
+              <li><button type="button" class="rs-btn" data-state-go="look"><span class="rs-title"><span class="rs-n">02</span> Look Again</span><span class="rs-detail">70 audit observations · 1 afternoon</span></button></li>
+              <li><button type="button" class="rs-btn" data-state-go="diff"><span class="rs-title"><span class="rs-n">03</span> Comparison</span><span class="rs-detail">Both datasets · one route</span></button></li>
             </ol>
+            <p class="route-state-note" id="route-state-note" aria-live="polite"><strong>Diary only.</strong> 16 September – 15 October. One ring per occasion of noticing or remembering.</p>
             <div class="legend" id="legend-route"></div>
           </div>
           <div class="route-window"><div class="route-figure" id="route-main"></div></div>
@@ -179,9 +180,9 @@
                 <button type="button" class="link-btn mobile-transcript" data-entry="E-016">Read diary record E-016 →</button>
               </figure>
               <div class="look-gate" id="look-gate">
-                <p class="eyebrow">16 October 2026</p>
+                <p class="eyebrow">First pass complete · next: 16 October 2026</p>
                 <h3 id="h-look" tabindex="-1">I went back to <em class="h-stress">look</em> for cameras.</h3>
-                <p class="gate-body">My diary recorded what I noticed, not what I missed.</p>
+                <p class="gate-body">My diary recorded what I noticed, not what I missed. The next view shows only the deliberate search.</p>
                 <p class="gate-instruction sr" id="gate-instruction">Scroll to continue, or select Look Again to walk the same route with what I found when I deliberately looked.</p>
                 <button type="button" class="look-button" id="look-button" aria-describedby="gate-instruction" aria-controls="journey-route">Look Again <span aria-hidden="true">→</span></button>
                 <p class="continue-note">Or continue scrolling ↓</p>
@@ -202,7 +203,7 @@
                   <p class="sec-count" id="look-diary"></p>
                 </div>
                 <div class="look-recorded">
-                  <p class="look-key"><span class="lg-dot on-route" aria-hidden="true"></span> faded: camera record from my diary</p>
+                  <p class="look-key"><span class="lg-tick" aria-hidden="true"><i></i></span> One tick = one audit observation. Diary rings are not shown.</p>
                   <p class="eyebrow" id="look-rec-label">What I recorded on 16 October</p>
                   <div id="look-recorded"></div>
                 </div>
@@ -210,16 +211,22 @@
             </div>
 
             <div class="panel diff-panel" data-panel="diff" hidden>
+              <div class="compare-controls" role="group" aria-label="Choose which dataset to display on the comparison map">
+                <span>Show on map</span>
+                <button type="button" data-layer="b" aria-pressed="true">Both</button>
+                <button type="button" data-layer="d" aria-pressed="false">Diary rings</button>
+                <button type="button" data-layer="a" aria-pressed="false">Audit ticks</button>
+              </div>
               <div class="diff-numbers">
                 <div class="number diff-n13">
                   <p class="big" aria-hidden="true">13</p>
-                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Diary camera records</strong> <button type="button" class="rv4-solo" data-layer="d" aria-pressed="false" aria-label="Show only the 13 records on the route">show alone</button></p>
+                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Diary camera records</strong></p>
                   <p class="method">Moments on my route, over 30 days, when I noticed or remembered a camera.</p>
                 </div>
                 <div class="number diff-n70">
                   <p class="big" aria-hidden="true">70</p>
-                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Newly noticed cameras</strong> <button type="button" class="rv4-solo" data-layer="a" aria-pressed="false" aria-label="Show only the 70 cameras on the route">show alone</button></p>
-                  <p class="method">Cameras recorded as distinct and newly noticed on 16 October. Includes one uncertain identification. Not a census.</p>
+                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Audit observations</strong></p>
+                  <p class="method">Cameras recorded as distinct and newly noticed on 16 October. One uncertain identification is included. Not a census.</p>
                 </div>
               </div>
               <p class="compare-cap diff-cap">Different units: the diary counts occasions of noticing or remembering; the audit counts cameras recorded as distinct and newly noticed. These are not a detection rate or a count of missed cameras.</p>
@@ -268,7 +275,7 @@
             <h3>Privacy</h3>
             <p>The site uses a reduced dataset. My home address and the names of places near my home are left out, and places away from the route are kept general. Times are shown only as a part of the day, and the people I was with are not named. Short texts about what I was doing and what happened are paraphrases of my diary; the handwritten passages are mine.</p>
             <h3>Authorship and implementation</h3>
-            <p>The original project, concept, research, data collection, diary, photography and creative direction are my own. Claude Code and ChatGPT assisted only with technical implementation and editorial refinement of the website.</p>
+            <p>The original project, concept, research, data collection, diary, photography and creative direction are my own. Claude Code assisted only with the technical implementation of the website.</p>
           </div>
         </details>
       </div>
@@ -289,11 +296,11 @@
   </dialog>
 
   <script src="data.js"></script>
-  <script src="story/common.js?v=20261218r2"></script>
+  <script src="story/common.js?v=ef62c57fe9"></script>
   <script src="story/v3.js?v=9169fcee"></script>
   <script src="story/o9.js"></script>
   <script src="story/v4.js"></script>
-  <script src="app.js?v=b6a67cb9"></script>
+  <script src="app.js?v=7c867b28eb"></script>
   <script src="story/run.js"></script>
 <script>
   /* when the web fonts arrive, let the route engine re-measure through its own resize handler */
