@@ -38,7 +38,7 @@
   <main id="top">
 
     <!-- the first thing in view: a black circle on its own -->
-    <div class="threshold" aria-hidden="true"><div class="threshold-frame"><span class="threshold-dot"></span></div></div>
+    <div class="threshold"><div class="threshold-frame" aria-hidden="true"><span class="threshold-dot"></span></div><a class="threshold-scroll" href="#title">Scroll <span aria-hidden="true">↓</span></a></div>
 
     <!-- 01 · Opening -->
     <section class="opening" aria-labelledby="title">
@@ -64,7 +64,7 @@
     <section class="chapter" id="diary" aria-labelledby="h-diary">
       <header class="chapter-head">
         <p class="chapter-num">02 · The diary</p>
-        <h2 id="h-diary">Thirty days, twenty-one entries</h2>
+        <h2 id="h-diary">Thirty days, twenty-one camera records</h2>
         <p class="chapter-lede">When I started this project, I thought I’d document the cameras I noticed wherever I went in Budapest. As the diary grew, I narrowed the project to one fixed route so I could go back over the same ground and compare what caught my eye in daily life with what I found when I actively looked.</p>
         <p class="chapter-lede">The diary keeps all 21 camera records from those thirty days. Thirteen were made on the route I eventually chose. The other eight were made elsewhere in Budapest and aren’t included in the comparison with the audit. Select any dot to read the record.</p>
       </header>
@@ -129,10 +129,11 @@
       <header class="chapter-head">
         <p class="chapter-num">04 · The route</p>
         <h2 id="h-route" tabindex="-1">The same route, seen three ways</h2>
-        <p class="chapter-lede">My usual route to work, from home to the office, drawn once. First, the 13 camera records my diary made on it. Then what I found when I went back to look on 16 October. Then both together.</p>
+        <p class="chapter-lede">My usual route to work, from home to the office, drawn once. First, the 13 camera records I made along it. Then what I found when I went back to look on 16 October. Then both together.</p>
         <div class="route-key">
           <p><span class="lg-dot on-route" aria-hidden="true"></span> <strong>One ring = one camera record:</strong> a moment I noticed or remembered a camera. The same camera can appear in several records.</p>
           <p><span class="lg-tick" aria-hidden="true"><i></i></span> <strong>One tick = one camera</strong> I hadn’t noticed before, found on 16 October.</p>
+          <p class="route-key-mobile">Filled ring: noticing changed what I did. Faded ring: earlier diary record. Dashed ticks: not placed in one section. Loose ticks: exact location not recorded. Empty outlined area: looked, nothing new.</p>
           <p class="figure-note">Schematic: the order of places, not distances. Marks sit in the section where I recorded them, not at a camera’s exact position. Scroll to move along the route, or use the arrows. Select a mark or a date to read the record.</p>
         </div>
       </header>
@@ -175,13 +176,15 @@
               <figure class="reflection">
                 <div class="ink" id="ink-e016"></div>
                 <figcaption class="ink-cap">Photographed excerpt from my original diary: camera record E-016, 1 October, at the Nyugati pályaudvar tram stop. <span class="ink-words">(I was just waiting for the tram. I’d never noticed a camera at any of these stops before. Now I keep spotting them without even meaning to. Is that still noticing by chance?)</span></figcaption>
+                <button type="button" class="link-btn mobile-transcript" data-entry="E-016">Read diary record E-016 →</button>
               </figure>
               <div class="look-gate" id="look-gate">
                 <p class="eyebrow">16 October 2026</p>
                 <h3 id="h-look" tabindex="-1">I went back to <em class="h-stress">look</em> for cameras.</h3>
                 <p class="gate-body">My diary recorded what I noticed, not what I missed.</p>
-                <p class="gate-instruction sr" id="gate-instruction">Select Look Again to walk the same route with what I found when I deliberately looked. This continues the story.</p>
+                <p class="gate-instruction sr" id="gate-instruction">Scroll to continue, or select Look Again to walk the same route with what I found when I deliberately looked.</p>
                 <button type="button" class="look-button" id="look-button" aria-describedby="gate-instruction" aria-controls="journey-route">Look Again <span aria-hidden="true">→</span></button>
+                <p class="continue-note">Or continue scrolling ↓</p>
                 <p class="sr" id="look-status" aria-live="polite"></p>
               </div>
             </div>
@@ -210,16 +213,16 @@
               <div class="diff-numbers">
                 <div class="number diff-n13">
                   <p class="big" aria-hidden="true">13</p>
-                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Camera records</strong> <button type="button" class="rv4-solo" data-layer="d" aria-pressed="false" aria-label="Show only the 13 records on the route">show alone</button></p>
+                  <p class="unit"><span class="unit-mark dot" aria-hidden="true"></span><strong><span class="sr">13 </span>Diary camera records</strong> <button type="button" class="rv4-solo" data-layer="d" aria-pressed="false" aria-label="Show only the 13 records on the route">show alone</button></p>
                   <p class="method">Moments on my route, over 30 days, when I noticed or remembered a camera.</p>
                 </div>
                 <div class="number diff-n70">
                   <p class="big" aria-hidden="true">70</p>
-                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Cameras</strong> <button type="button" class="rv4-solo" data-layer="a" aria-pressed="false" aria-label="Show only the 70 cameras on the route">show alone</button></p>
-                  <p class="method">Distinct cameras I hadn’t noticed before, recorded on the afternoon of 16 October while deliberately looking. Not a count of every camera on the route.</p>
+                  <p class="unit"><span class="unit-mark tick" aria-hidden="true"></span><strong><span class="sr">70 </span>Newly noticed cameras</strong> <button type="button" class="rv4-solo" data-layer="a" aria-pressed="false" aria-label="Show only the 70 cameras on the route">show alone</button></p>
+                  <p class="method">Cameras recorded as distinct and newly noticed on 16 October. Includes one uncertain identification. Not a census.</p>
                 </div>
               </div>
-              <p class="compare-cap diff-cap">The two totals count different things: 13 is not a share of 70, and the gap between them is not a number of missed cameras.</p>
+              <p class="compare-cap diff-cap">Different units: the diary counts occasions of noticing or remembering; the audit counts cameras recorded as distinct and newly noticed. These are not a detection rate or a count of missed cameras.</p>
             </div>
 
           </div>
@@ -228,6 +231,7 @@
       </div>
 
       <div class="route-after" id="route-after">
+        <p class="figure-note audit-caveat">The audit total of 70 includes one object I could not confidently identify as a camera (G-005). The count follows my field notes; exact locations were not recorded.</p>
         <p class="compare-read">My diary gathers at the two ends of the route: near home and at the office. Looking deliberately, I found the most along the tram, in the station underpass and on the walk to the office, where the diary is almost empty.</p>
         <details class="records-details audit-all">
           <summary>All 14 groups from 16 October, as a list</summary>
@@ -257,14 +261,14 @@
         </div>
       </div>
       <div class="after">
-        <a class="essay-link" id="essay-link" href="#" target="_blank" rel="noopener noreferrer">Read the essay behind this project: “Smile, you’re on camera”, Punkt, 2026 <span aria-hidden="true">↗</span></a>
+        <a class="essay-link" id="essay-link" href="#" target="_blank" rel="noopener noreferrer">Read the essay behind this project: “Smile, you’re on camera”, Punkt, 2026 (in Hungarian) <span aria-hidden="true">↗</span></a>
         <details class="methods">
           <summary>Privacy &amp; authorship</summary>
           <div class="methods-body">
             <h3>Privacy</h3>
             <p>The site uses a reduced dataset. My home address and the names of places near my home are left out, and places away from the route are kept general. Times are shown only as a part of the day, and the people I was with are not named. Short texts about what I was doing and what happened are paraphrases of my diary; the handwritten passages are mine.</p>
             <h3>Authorship and implementation</h3>
-            <p>The original project, concept, research, data collection, diary, photography and creative direction are my own. Claude Code assisted only with the technical implementation of the website.</p>
+            <p>The original project, concept, research, data collection, diary, photography and creative direction are my own. Claude Code and ChatGPT assisted only with technical implementation and editorial refinement of the website.</p>
           </div>
         </details>
       </div>

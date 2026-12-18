@@ -28,7 +28,7 @@
   const modeText = { 'Accidental': 'Accidental: it caught my eye', 'Expected / remembered': 'Expected / remembered: I knew it was there', 'Active scanning': 'Active scanning: I was looking for one' };
   const journeyText = (e) => e.journey === 'out' ? 'On my way to work (standard commute)' : e.journey === 'home' ? 'On my way home from work (standard commute)' : (e.section ? 'At a place on my route, not on a commute' : 'Away from my route');
 
-  const state = { selected: null, group: null, look: false, date: null, layer: 'b' };
+  const state = { selected: null, group: null, date: null, layer: 'b' };
 
   function dotClass(e) { return ['mark-dot', e.section ? 'on-route' : 'elsewhere', isAction(e) ? 'action' : ''].join(' ').trim(); }
   function entryLabel(e) {
@@ -224,11 +224,11 @@
   /* ================= the route: one scroll-driven figure, three states ================= */
   // Steps along the runway. 0–8: first pass, one per section. 9: the turn to Look Again.
   // 10–19: Look Again (10–18 the sections, 19 coming back). 20–21: the difference.
-  const GATE = 9, LOOK0 = 10, DIFF0 = 20, STEPS_LOCKED = 10, STEPS_OPEN = 22;
+  const GATE = 9, LOOK0 = 10, DIFF0 = 20, STEPS_OPEN = 22;
   const stateOf = (step) => step < GATE ? 'first' : step === GATE ? 'gate' : step < DIFF0 ? 'look' : 'diff';
   function makeJourney(cfg) {
     const wrap = $(cfg.wrap), stage = $('.journey-stage', wrap), runway = $('.journey-runway', wrap);
-    const J = { cfg, wrap, stage, runway, step: -1, steps: STEPS_LOCKED, geo: null };
+    const J = { cfg, wrap, stage, runway, step: -1, steps: STEPS_OPEN, geo: null };
     J.setSteps = (n) => { J.steps = n; runway.style.setProperty('--steps', n); };
     J.render = () => { J.geo = renderRoute($(cfg.route), cfg.routeOpts); J.walker = $('.walker', J.geo.svg); J.reserve(); };
     // Reserve the panel height of the busiest step, so the panel never clips and the map
@@ -609,47 +609,22 @@
   /* ================= wiring ================= */
   const route = makeJourney({ wrap: '#journey-route', route: '#route-main', routeOpts: { label: 'My route from home to the office, drawn once, with the camera records from my diary above the line and the cameras I found on 16 October below it' }, onStep: routeStep });
 
-  // Before Look Again, the route ends at the turn: the rest of the runway, the notes after the
-  // figure and the ending are hidden (out of view and out of the tab order). Look Again opens them;
-  // the rewind closes them again.
-  const LOCKED = ['#route-after', '#ending'];
-  function setLook(on) {
-    state.look = on;
-    route.setSteps(on ? STEPS_OPEN : STEPS_LOCKED);
-    document.body.classList.toggle('looking', on);
-    document.body.classList.toggle('story-locked', !on);
-    LOCKED.forEach((s) => { $(s).hidden = !on; });
-    $$('.rs-btn').forEach((b) => { if (b.dataset.stateGo !== 'first') b.classList.toggle('locked', !on); });
-    $$('.masthead nav a').forEach((a) => { const locked = !on && isLockedTarget(a.getAttribute('href')); a.classList.toggle('nav-locked', locked); if (locked) a.setAttribute('aria-describedby', 'gate-instruction'); else a.removeAttribute('aria-describedby'); });
-    route.reserve();
-    if (typeof lensUpdate === 'function') requestAnimationFrame(lensUpdate);
-  }
-  function isLockedTarget(hash) {
-    if (!hash || hash.charAt(0) !== '#' || hash.length < 2) return false;
-    const t = document.getElementById(hash.slice(1));
-    return !!t && LOCKED.some((s) => $(s).contains(t));
-  }
+  // Look Again is a shortcut, not a gate.
+  route.setSteps(STEPS_OPEN);
   function mastH() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mast')) || 0; }
   function scrollToEl(node, smooth) {
     const top = node.getBoundingClientRect().top + window.scrollY - mastH() - 16;
     window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: smooth && !reduceMotion() ? 'smooth' : 'instant' });
   }
-  // A locked part was asked for: go to the turn instead.
-  function toGate() { route.goto(GATE); requestAnimationFrame(() => $('#h-look').focus({ preventScroll: true })); }
   function openAudit() {
-    if (!state.look) setLook(true);
-    $('#look-status').textContent = 'Look Again is open: the same route, with what I found.';
+    $('#look-status').textContent = 'Look Again: the same route, with what I found.';
     route.goto(LOOK0);
-    $('#look-name').focus({ preventScroll: true });
+    $('.rs-btn[data-state-go="look"]').focus({ preventScroll: true });
   }
-  function goState(k) {
-    if (k === 'first') { route.goto(0); return; }
-    if (!state.look) { toGate(); return; }
-    route.goto(k === 'look' ? LOOK0 : DIFF0);
-  }
+  function goState(k) { route.goto(k === 'first' ? 0 : k === 'look' ? LOOK0 : DIFF0); }
   function rewind() {
     if (dlg.open) dlg.close();
-    setLook(false); setLayer('b');
+    clearDate(true); setLayer('b');
     $('#look-status').textContent = '';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     scrollToEl($('#route'), false);
@@ -670,8 +645,6 @@
     return false;
   }
   document.addEventListener('click', (ev) => {
-    const link = ev.target.closest('a[href^="#"]');
-    if (link && !state.look && isLockedTarget(link.getAttribute('href'))) { ev.preventDefault(); toGate(); return; }
     if (ev.target.closest('#detail') && ev.target.closest('[data-open]')) { ev.preventDefault(); const id = ev.target.closest('[data-open]').dataset.open; const rf = dlg._returnFocus; dlg.close(); openEntry(id); dlg._returnFocus = rf; return; }
     if (ev.target.closest('#detail') && ev.target.closest('[data-group]')) { ev.preventDefault(); const id = ev.target.closest('[data-group]').dataset.group; const rf = dlg._returnFocus; dlg.close(); openGroup(id); dlg._returnFocus = rf; return; }
     activate(ev.target);
@@ -687,7 +660,6 @@
   $('#look-next').addEventListener('click', () => route.goto(route.step + 1));
   $('#look-button').addEventListener('click', openAudit);
   $('#rewind').addEventListener('click', rewind);
-  window.addEventListener('hashchange', () => { if (!state.look && isLockedTarget(location.hash)) toGate(); });
   $('#essay-link').href = D.essayUrl;
 
   // One key for the figure. Each state shows the marks it uses; once explained, a mark keeps its meaning.
@@ -711,9 +683,7 @@
   function renderAll() { setMast(); route.render(); setLayer(state.layer || 'b'); markSelected(); }
   renderPills(); renderStrip(); renderMoving(); renderAway(); renderMatrix(); renderAuditList(); renderRecords();
   renderInk('e006', '#ink-e006'); renderInk('e016', '#ink-e016');
-  renderAll(); setLook(false);
-  // A direct link into a locked part lands on the turn instead.
-  if (isLockedTarget(location.hash)) requestAnimationFrame(() => toGate());
+  renderAll();
 
   /* ----- the ending: the photograph opens around the opening's circle ----- */
   // The circle and the lens keep one position and one size; only the visible area around them grows.
@@ -729,13 +699,13 @@
     const w = lens.frame.clientWidth, h = lens.frame.clientHeight, rl = lens.ld * w / 2;
     const cx = lens.lx * w, cy = lens.ly * h, far = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, h - cy), Math.hypot(w - cx, h - cy));
     // hold the circle alone, then open: the radius grows geometrically, so each stretch of scroll adds a similar amount of the room
-    const a = reduceMotion() ? (p > 0.35 ? 1 : 0) : smooth(clamp01((p - 0.14) / 0.6));
+    const a = reduceMotion() ? 1 : smooth(clamp01((p - 0.14) / 0.6));
     const end = far * 1.25, r = rl * Math.pow(end / rl, a), soft = (r - rl) * 0.55;
     const st = lens.wrap.style;
     st.setProperty('--r', `${r.toFixed(2)}px`); st.setProperty('--r2', `${(r + soft).toFixed(2)}px`);
     // the circle drawn by the page gives way to the lens in the photograph, in the same place, once the room around it is visible
     st.setProperty('--dot', String(reduceMotion() ? (a ? 0 : 1) : 1 - clamp01((r / rl - 3) / 4)));
-    const words = reduceMotion() ? (p > 0.35 ? 1 : 0) : clamp01((p - 0.8) / 0.12);
+    const words = reduceMotion() ? 1 : clamp01((p - 0.8) / 0.12);
     st.setProperty('--words', words.toFixed(3)); st.setProperty('--words-vis', words > 0 ? 'visible' : 'hidden');
   }
   lensUpdate();

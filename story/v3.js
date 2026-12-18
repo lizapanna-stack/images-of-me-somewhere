@@ -56,31 +56,28 @@
       byDate(iso).sort((p, q) => !!q.section - !!p.section).forEach((e, k) => rings.push([i, RV.ring(s1, cx(i), base - 4 - r - k * pitch, e, r)]));
     });
     RV.txt(s1, 1, H - 4, '16 Sep', 'rv-lab', 'start'); RV.txt(s1, 1 + 30 * cw, H - 4, '15 Oct', 'rv-lab', 'end');
-    a.appendChild(RV.html('figcaption', { class: 'rv-keyline' }, '<span class="rv-ki"><span class="rv-g rv-g-ring"></span>a moment I noticed or remembered a camera</span><span class="rv-ki"><span class="rv-g rv-g-else"></span>away from my route</span>'));
+    a.appendChild(RV.html('figcaption', { class: 'rv-keyline' }, '<span class="rv-ki"><span class="rv-g rv-g-ring"></span>a moment I noticed or remembered a camera</span><span class="rv-ki"><span class="rv-g rv-g-else"></span>away from my route</span><span class="rv-ki"><span class="rv-g rv-g-action"></span>noticing changed what I did</span>'));
 
     // the afternoon: the same days, passed; one more cell, and in it the cameras found by looking
     const b = RV.newBlock('figure', 'O1 · A refined', 'rv3-key');
-    const s2 = RV.svg(b, W, H, 'The day after the diary ended, 16 October 2026: one afternoon on the same route, there and back. 70 cameras I hadn’t noticed before, one tick each, in rows of ten.');
+    const s2 = RV.svg(b, W, H, 'The day after the diary ended, 16 October 2026: one afternoon on the same route, there and back. 70 recorded camera observations, including one uncertain identification, one tick each, in rows of ten.');
     RV.el('line', { x1: 1, y1: base, x2: 1 + 30 * cw, y2: base, class: 'rv-hair rv-faint' }, s2);
     const c31 = 1 + 30 * cw;
     RV.el('rect', { x: c31 + 0.5, y: top, width: cw - 1, height: ch, class: 'rv-cell rv-cell-strong' }, s2);
-    // the 70 stand beside their day, in rows of ten, bottom-aligned to it
-    const tp = n ? 4.2 : 5, rh = n ? 9.6 : 11.4, th = rh - 3.4, bw = 9 * tp + 2 * tp;
-    const bx = c31 - 8 - bw, by = base - 2 - 7 * rh;
-    const ticks = [];
-    for (let i = 0; i < 70; i++) { const row = Math.floor(i / 10), col = i % 10; ticks.push(RV.tick(s2, bx + col * tp + (col >= 5 ? 2 * tp : 0), by + 3 + row * rh, th)); }
+    // Grouped count, not a time series; only the date was recorded.
+    const tp = n ? 8 : 10, rh = n ? 9 : 11, th = rh - 3;
+    const bx = W * .38, by = base - 7 * rh - 1;
+    for (let i = 0; i < 70; i++) { const row = Math.floor(i / 10), col = i % 10; RV.tick(s2, bx + col * tp + (col >= 5 ? tp : 0), by + 3 + row * rh, th); }
+    RV.txt(s2, bx - 12, by + 17, '70', 'rv-lab rv-count', 'end');
+    RV.el('path', { d: `M${bx + 10 * tp + 8},${base - 12} H${c31 + cw/2}`, class: 'rv-leader rv-solid' }, s2);
+    RV.txt(s2, 1, H - 4, '16 Sep', 'rv-lab', 'start');
     RV.txt(s2, 1 + 31 * cw, H - 4, '16 Oct', 'rv-lab', 'end');
     b.appendChild(RV.html('figcaption', { class: 'rv-keyline' }, '<span class="rv-ki"><span class="rv-g rv-g-tick"></span>a camera I hadn’t noticed before, found by looking</span>'));
-    b.appendChild(RV.html('p', { class: 'rv3-sub' }, 'the same route, there and back'));
+    b.appendChild(RV.html('p', { class: 'rv3-sub' }, 'all 70 grouped at 16 Oct; no exact times shown'));
 
     K[0].querySelector('.key-label').after(a); K[1].querySelector('.key-label').after(b);
-    if (!RV.reduce()) {
-      rings.forEach(([, m]) => m.classList.add('rv-pre')); ticks.forEach((t) => t.classList.add('rv-pre'));
-      RV.inView(a, () => {
-        rings.forEach(([i, m]) => setTimeout(() => m.classList.remove('rv-pre'), 150 + i * 55));
-        ticks.forEach((t, i) => setTimeout(() => t.classList.remove('rv-pre'), 1900 + i * 9));
-      });
-    }
+    // Both counts remain visible independently of scroll position.
+
   }
 
   /* ================= 02 · one camera, three records: the drawing is the source ================= */

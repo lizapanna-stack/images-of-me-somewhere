@@ -519,3 +519,44 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
 .look-key { display: none; align-items: center; gap: .5rem; margin: 0 0 .5rem; font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
 .look-key .lg-dot { opacity: .3; }
 @media (max-width: 760px) { .look-key { display: flex; } }
+
+/* Editorial refinement: keep original marks, photography and lens geometry. */
+.threshold { position: relative; }
+.threshold-scroll { position: absolute; bottom: clamp(12px, 3vh, 30px); left: 50%; transform: translateX(-50%); font: 12px/1.5 var(--mono); color: var(--muted); text-decoration: none; padding: 8px; }
+.threshold-scroll:hover, .threshold-scroll:focus-visible { text-decoration: underline; }
+#title { scroll-margin-top: calc(var(--mast) + 16px); }
+#journey-route .journey-runway { height: calc(var(--steps, 22) * 38vh); }
+.continue-note { font: 13px/1.5 var(--mono); margin: .55rem 0 0; color: var(--muted); }
+.rv-g-action { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+.rv3-key .rv-ki { white-space: normal; }
+.rv3-key .rv-keyline, .rv3-sub { font-size: 13px; }
+.rv-count { font-size: 20px; font-weight: 600; }
+.rv3-key .tick { stroke-width: 2; }
+.diff-numbers .number { display: block; }
+.diff-numbers .big { font-size: clamp(28px, 3vw, 42px); line-height: 1.15; margin: 0 0 .35rem; }
+.diff-numbers .method, .diff-panel .diff-cap, .route-key .figure-note, .panel-gate .reflection figcaption { font-size: 13.5px; line-height: 1.5; }
+.diff-panel .diff-cap { max-width: 76ch; }
+.route-after { margin-top: .8rem; }
+.lens-reveal { height: calc((100svh - var(--mast)) * 2.4); }
+@media (max-width: 760px) {
+  #journey-route .journey-runway { height: calc(var(--steps, 22) * 42vh); }
+  .diff-numbers .number { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .diff-numbers .big { font-size: 30px; }
+  .diff-numbers .method, .diff-panel .diff-cap { font-size: 12.5px; }
+  .panel-gate .reflection figcaption { display: block; font-size: 12px; }
+  .panel-gate .reflection .ink img { max-height: 10vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens-reveal { height: auto; min-height: calc(100svh - var(--mast)); }
+  .lens-stage { position: relative; top: auto; }
+}
+/* The two independent diary encodings must both survive on the same mark (e.g. E-004). */
+.mark-dot.elsewhere.action { fill: var(--ink); stroke: var(--else-line); }
+.rv-t-dot.elsewhere.action, .entry-btn .mark-dot.elsewhere.action, .day-dots i.elsewhere.action { background: var(--ink); border-color: var(--else-line); border-style: dashed; }
+.route-key-mobile, .mobile-transcript { display: none; }
+.audit-caveat { margin: 0 0 .8rem; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .route-key-mobile { display: block; font-size: 12.5px; }
+  .panel-gate .reflection figcaption { display: none; }
+  .mobile-transcript { display: inline-block; font-size: 12px; margin-top: .2rem; }
+}
