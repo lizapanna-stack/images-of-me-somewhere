@@ -721,7 +721,7 @@
   function setMast() { document.documentElement.style.setProperty('--mast', `${$('.masthead').getBoundingClientRect().height}px`); }
   function renderAll() { setMast(); route.render(); setLayer(state.layer || 'b'); markSelected(); }
   renderPills(); renderStrip(); renderMoving(); renderAway(); renderMatrix(); renderAuditList(); renderRecords();
-  renderInk('e006', '#ink-e006'); renderInk('e016', '#ink-e016');
+  renderInk('e016', '#ink-e016');
   renderAll();
 
   /* ----- the ending: the photograph opens around the opening's circle ----- */

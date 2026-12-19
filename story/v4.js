@@ -1,5 +1,5 @@
 /* The figures around the route chapter, settled in the design review: the opening keys and the one-camera
-   drawing (from v3.js), the diary ledger with its editorial pass, and the two elevator moments.
+   drawing (from v3.js), the diary ledger with its editorial pass, and the project’s opening figures.
    Marks keep the site's vocabulary: ring = a diary record, upright tick = a camera found on 16 October and
    sorted by where it was, a tick lying loose = a camera counted but not sorted by place. */
 (function () {
@@ -33,41 +33,11 @@
     if (foot) foot.textContent = `No record away from my route after ${RV.short(RV.away.map((e) => e.date).sort().pop())}. I narrowed the study to a familiar route.`;
   }
 
-  /* ================= 03 · same elevator: 6 A refined ================= */
-  /* One rule for the moment the camera came to mind. Each moment is a row: what I was doing runs up to the rule
-     (1 May) or nothing does (18 Sep); after the rule, what happened, and under it the document itself. */
-  function elevator() {
-    const art = RV.$('.elevator'), pair = RV.$('.elevator-pair', art);
-    const [pre, e6] = RV.$$('.moment', pair);
-    const fig = RV.newBlock('div', 'O6 · A refined', 'rv4-moments');
-    fig.setAttribute('role', 'group'); fig.setAttribute('aria-label', 'Two moments in the same elevator, aligned on the moment the camera came to mind');
-    fig.innerHTML = '<p class="rv4-mh" aria-hidden="true"><span>before</span><span>after</span></p>';
-    const row = (m, isPre) => {
-      const seq = RV.$('.sequence', m), parts = RV.$$(':scope > span, :scope > strong', seq);
-      const r = RV.html('div', { class: `rv4-m${isPre ? ' rv4-pre' : ''}` });
-      const head = RV.html('div', { class: 'rv4-mhead' }); head.append(RV.$('.moment-date', m), RV.$('.tag', m));
-      const before = RV.html('div', { class: 'rv4-before' });
-      if (isPre) {
-        // the action was under way: a line with no beginning (no duration was recorded), ending at the rule
-        before.innerHTML = `<span class="rv4-trace" aria-hidden="true"></span><span class="rv4-doing">${RV.esc(parts[0].textContent)}</span>`;
-        parts[0].remove(); parts[1].remove();
-      } else before.setAttribute('aria-label', 'Nothing before the moment: the action had not begun');
-      const now = RV.html('div', { class: 'rv4-now' }); seq.classList.add('rv4-seq'); now.appendChild(seq);
-      const doc = RV.html('div', { class: 'rv4-doc' });
-      RV.$$(':scope > blockquote, :scope > .ink, :scope > .ink-cap', m).forEach((n) => doc.appendChild(n));
-      r.append(head, before, now, doc);
-      return r;
-    };
-    fig.append(row(pre, true), row(e6, false));
-    fig.appendChild(RV.html('p', { class: 'rv-keyline rv4-mkey' }, 'Order only: I recorded no durations.'));
-    pair.before(fig); pair.hidden = true;
-  }
-
   /* ================= run ================= */
   /* The route chapter (one figure, three states) is drawn by app.js; these are the figures around it. */
   RV.loose = loose;
   RV.def('final', { post() {
     document.documentElement.classList.add('rv-v3', 'rv-v4');
-    V.opening(); V.convergence(); ledgerTrim(); elevator();
+    V.opening(); V.convergence(); ledgerTrim();
   } });
 })();

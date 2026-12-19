@@ -120,8 +120,31 @@
         <p class="chapter-lede">The diary keeps all 21 camera records from those thirty days. Thirteen were made on the route I eventually chose. The other eight were made elsewhere in Budapest and aren’t included in the comparison with the audit. Select any dot to read the record.</p>
       </header>
 
-      <div class="legend" id="legend-diary"></div>
-      <div class="ledger-slot"></div>
+      <div class="diary-origin-layout">
+        <aside class="diary-origin" aria-labelledby="h-origin">
+          <h3 id="h-origin">Before the diary</h3>
+          <p class="origin-date">1 May 2026 · Office elevator</p>
+          <figure class="origin-figure" aria-label="A remembered moment: I was picking cereal out of my teeth and practising my work smile. I looked up and saw the camera. I stopped and felt self-conscious.">
+            <div class="origin-before">
+              <p>Picking cereal out of my teeth.<br>Practising my work smile.</p>
+              <span class="origin-trace" aria-hidden="true"></span>
+            </div>
+            <div class="origin-turn">
+              <span class="origin-stop" aria-hidden="true"></span>
+              <p>I looked up and saw the camera.</p>
+            </div>
+            <div class="origin-after">
+              <p>I stopped.</p>
+              <p>I felt self-conscious.</p>
+            </div>
+            <figcaption>Recalled later, from before the study. Not included in the 21 diary records.</figcaption>
+          </figure>
+        </aside>
+        <div class="diary-ledger-column">
+          <div class="legend" id="legend-diary"></div>
+          <div class="ledger-slot"></div>
+        </div>
+      </div>
 
       <figure class="matrix-fig">
         <figcaption><span class="eyebrow">By how I noticed and what happened next</span> One main reaction per record, in the categories I used at the time. A moment under “what I did” could also have come with a feeling.</figcaption>
@@ -142,28 +165,6 @@
         <h3 id="h-moving">One camera. Three camera records.</h3>
         <ol class="moving-steps" id="moving-steps"></ol>
         <p class="moving-foot">Handwritten versions of my diary entries.</p>
-      </article>
-
-      <article class="elevator" aria-labelledby="h-elevator">
-        <h3 id="h-elevator">Same elevator, two moments</h3>
-        <p class="elevator-lede">Once, I looked up and stopped. This happened before I started keeping the diary.</p>
-        <div class="elevator-pair">
-          <figure class="moment moment-recollection">
-            <p class="moment-date">1 May 2026 · office elevator</p>
-            <p class="tag tag-dashed">PRE-001 · PRE-STUDY RECOLLECTION</p>
-            <blockquote class="recollection"><p>Picking cereal out of my teeth and practising my work smile. I had completely forgotten there was a camera until I looked up. Stopped immediately and felt self-conscious.</p></blockquote>
-            <p class="ink-cap">A later recollection of an experience from before the study, written down from memory. It is not a diary record from that day and is not one of the 21 camera records.</p>
-            <p class="sequence"><span>I was doing something</span><span aria-hidden="true">→</span><span>looked up</span><span aria-hidden="true">→</span><strong>stopped</strong></p>
-          </figure>
-          <figure class="moment">
-            <p class="moment-date">18 September 2026 · morning · office elevator</p>
-            <p class="tag">E-006 · camera record · day 3 of 30</p>
-            <div class="ink" id="ink-e006"></div>
-            <p class="ink-cap">Photographed excerpt from my original diary. <span class="ink-words">(I did not do anything because I remembered there was a camera.)</span></p>
-            <p class="sequence"><span>remembered the camera</span><span aria-hidden="true">→</span><strong>held back before starting</strong></p>
-          </figure>
-        </div>
-        <p class="elevator-foot">Two moments, not a pattern. Of the 21 records, three show that noticing changed what I did: twice I stopped or held back, and once I stopped to inspect the camera.</p>
       </article>
 
       <article class="away" aria-labelledby="h-away">
@@ -361,11 +362,11 @@
   </dialog>
 
   <script src="data.js?v=diary-flow-1"></script>
-  <script src="story/common.js?v=diary-flow-1"></script>
+  <script src="story/common.js?v=origin-1"></script>
   <script src="story/v3.js?v=opening-clarity-3"></script>
   <script src="story/o9.js"></script>
-  <script src="story/v4.js"></script>
-  <script src="app.js?v=route-fit-1"></script>
+  <script src="story/v4.js?v=origin-1"></script>
+  <script src="app.js?v=origin-1"></script>
   <script src="story/run.js"></script>
 <script>
   /* when the web fonts arrive, let the route engine re-measure through its own resize handler */

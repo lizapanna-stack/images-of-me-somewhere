@@ -810,3 +810,38 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
     grid-template-rows: auto auto auto;
   }
 }
+
+/* A remembered moment precedes the diary, without becoming one of its records. */
+.diary-origin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-areas: "ledger origin";
+  align-items: start;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.diary-ledger-column { grid-area: ledger; min-width: 0; }
+.diary-ledger-column .rv4-ledger { max-width: none; }
+.diary-origin {
+  grid-area: origin;
+  min-width: 0;
+  align-self: start;
+  margin: 0;
+  padding: clamp(1.25rem, 2.4vw, 2.3rem);
+  border: 1px dashed var(--rule);
+}
+.diary-origin h3 { margin: 0 0 .45rem; font: 400 clamp(1.5rem, 2.5vw, 2.3rem)/1.15 var(--serif); }
+.origin-date { margin: 0 0 1.8rem; color: var(--muted); font: 400 .86rem/1.5 var(--mono); }
+.origin-figure { margin: 0; }
+.origin-figure p { margin: 0; font: 400 clamp(.95rem, 1.5vw, 1.2rem)/1.6 var(--mono); overflow-wrap: break-word; }
+.origin-before { padding-left: 1.3rem; position: relative; }
+.origin-before .origin-trace { display: block; width: 1px; height: 2rem; background: var(--ink); margin: .55rem 0 0; }
+.origin-turn { display: flex; align-items: center; gap: .75rem; }
+.origin-stop { display: block; flex: 0 0 2.65rem; height: 3px; background: var(--ink); }
+.origin-turn p { font-size: .88rem; }
+.origin-after { padding: 1.4rem 0 0 1.3rem; }
+.origin-after p:first-child { font-size: clamp(1.35rem, 2.2vw, 1.9rem); }
+.origin-figure figcaption { margin-top: 1.8rem; font: 400 .78rem/1.5 var(--mono); color: var(--muted); max-width: 45ch; }
+@media (max-width: 1000px) {
+  .diary-origin-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "origin" "ledger"; gap: 1.75rem; }
+  .diary-origin { max-width: 40rem; }
+}

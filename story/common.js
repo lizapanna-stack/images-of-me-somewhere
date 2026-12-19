@@ -13,7 +13,7 @@
     narrow: () => window.matchMedia('(max-width: 760px)').matches,
     reduce: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   };
-  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'story/story.css?v=diary-flow-1'; document.head.appendChild(link);
+  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'story/story.css?v=origin-1'; document.head.appendChild(link);
 
   /* svg and html */
   RV.el = function (name, attrs, parent) { const n = document.createElementNS(NS, name); for (const k in attrs || {}) if (attrs[k] != null) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
