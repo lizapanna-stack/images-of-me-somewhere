@@ -22,10 +22,6 @@
   <link rel="stylesheet" href="assets/fonts/plex.css">
   <link rel="stylesheet" href="design.css">
   <style>
-    .opening .lede { max-width:65ch; }
-    .opening .lede-question { margin-bottom:.9rem; }
-    .opening .lede-intro { margin-bottom:clamp(28px,4vw,48px); }
-    .opening .lede strong { font-weight:600; }
     .opening .two-keys { max-width:1100px; gap:clamp(28px,5vw,68px); }
     .opening .key-label { margin:0 0 .7rem; font-size:clamp(12px,1.15vw,15px); color:var(--ink); }
     .opening .key-num { margin:0 0 1rem; }
@@ -42,10 +38,10 @@
     .opening .opening-takeaway strong { display:block; color:var(--ink); font-size:clamp(19px,2.1vw,25px); letter-spacing:-.035em; margin-bottom:.3rem; }
     @media(max-width:640px) { .opening .key + .key { border-top:1px solid var(--ink); padding-top:1.2rem; } .opening .key-result strong{font-size:21px;} }
     /* Keep the transition between the diary and its source material quiet. */
-    #moments { border-top:0; padding-top:clamp(34px,5vh,64px); }
-    #diary { padding-bottom:clamp(28px,4vh,48px); }
+    #moments { border-top:0 !important; border-bottom:0 !important; box-shadow:none; padding-top:clamp(34px,5vh,64px); }
+    #diary { border-bottom:0 !important; padding-bottom:clamp(28px,4vh,48px); }
     #diary .matrix-fig { margin-bottom:0; }
-    #moments .moving { border-top:0; margin-top:clamp(24px,4vh,48px); padding-top:0; }
+    #moments .moving { border-top:0 !important; box-shadow:none; margin-top:clamp(24px,4vh,48px); padding-top:0; }
     .attention-result { margin:clamp(32px,6vh,68px) 0 1.8rem; max-width:1100px; }
     .attention-result figcaption { font:400 clamp(27px,4.2vw,52px)/1.17 var(--display); letter-spacing:-.025em; max-width:24ch; margin:0 0 1.6rem; }
     .attention-row { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:clamp(16px,4vw,48px); align-items:center; padding:1.2rem 0; border-top:1px solid var(--rule); }
@@ -94,8 +90,8 @@
     <section class="opening" aria-labelledby="title">
       <p class="kicker">AN INTERACTIVE DATA VISUALIZATION BASED ON A PERSONAL FIELD STUDY<br>BUDAPEST · 2026</p>
       <h1 id="title">Images of Me, <span class="title-break">Somewhere<img class="sketch sketch-walking" src="assets/ink/sketch-walking.png" width="593" height="523" alt="" aria-hidden="true" decoding="async"></span></h1>
-      <p class="lede lede-question"><strong>How many surveillance cameras do I notice in everyday life, and how many can I find when I actively look for them?</strong></p>
-      <p class="lede lede-intro">For 30 days, I recorded cameras that caught my attention in Budapest in a spreadsheet diary, gradually narrowing my focus to my 25-minute commute to work. I then spent a single afternoon deliberately searching for every visible camera along the same route. <strong>I wanted to make the gap between what I passed every day and what I actually noticed both visible and measurable.</strong></p>
+      <p class="lede">How many surveillance cameras do I notice in everyday life, and how many can I find when I actively look for them?</p>
+      <p class="lede">For 30 days, I recorded cameras that caught my attention in Budapest in a spreadsheet diary, gradually narrowing my focus to my 25-minute commute to work. I then spent a single afternoon deliberately searching for every visible camera along the same route. I wanted to make the gap between what I passed every day and what I actually noticed both visible and measurable.</p>
       <div class="two-keys" aria-label="Two ways of collecting observations">
         <div class="key">
           <p class="key-label">01 / Everyday noticing · the diary</p>
