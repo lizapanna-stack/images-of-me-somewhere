@@ -769,19 +769,22 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
   mix-blend-mode: multiply;
 }
 
-/* Away-from-route diary: one card per moment, with the longer entry
-   spanning both columns so its three passages stay legible. */
+/* Keep the long diary entry in reading order, beside the two shorter ones. */
 #moments .away-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "first long" "second long";
+  grid-template-rows: auto auto;
 }
 #moments .away-list > li { min-width: 0; }
-#moments .away-list > .away-extended { grid-column: 1 / -1; }
+#moments .away-list > li:nth-child(1) { grid-area: first; }
+#moments .away-list > li:nth-child(2) { grid-area: second; }
+#moments .away-list > .away-extended { grid-area: long; }
 #moments .away-card { min-width: 0; align-content: start; }
 #moments .away-ink-seq {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(16px, 2vw, 30px);
+  gap: 5px;
   width: 100%;
   margin-block: .4rem .65rem;
   min-width: 0;
@@ -794,13 +797,16 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
   background: transparent;
 }
 #moments .away-ink-multi {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 640px;
+  gap: clamp(2px, .4vw, 6px);
 }
-#moments .away-ink-multi .away-ink { max-width: none; }
-@media (max-width: 980px) {
-  #moments .away-ink-multi { grid-template-columns: minmax(0, 1fr); }
-  #moments .away-ink-multi .away-ink { max-width: 640px; }
-}
-@media (max-width: 700px) {
-  #moments .away-list { grid-template-columns: minmax(0, 1fr); }
+/* Match the writing scale across the three photographed passages. */
+#moments .away-ink-multi .away-ink:first-child,
+#moments .away-ink-multi .away-ink:last-child { width: 86%; }
+@media (max-width: 860px) {
+  #moments .away-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "first" "second" "long";
+    grid-template-rows: auto auto auto;
+  }
 }
