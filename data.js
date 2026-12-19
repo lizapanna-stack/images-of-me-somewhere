@@ -46,10 +46,12 @@ window.IOMS = (function () {
     { id: 'E-002', doing: 'Walking with someone close to me', date: '2026-09-16', part: 'midday', section: null, place: 'A street in Buda', setting: 'Street', journey: null, mode: 'Active scanning', reaction: 'No noticeable reaction', frame: 'Probably yes' },
     { id: 'E-003', doing: 'Looking at the buildings', date: '2026-09-16', part: 'evening', section: null, place: 'A street in the city centre', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Unclear', away: 1,
       awayTitle: 'Watched for watching',
-      summary: 'I was admiring the buildings on a busy street and took a photo of a camera. A security guard came over and paid extra attention to me, and I became noticeably tense.' },
+      awayInk: [{"src":"assets/ink/e003-away.webp","w":1360,"h":590,"text":"I was admiring the buildings on a busy street and took a photo of a surv. camera. As I was taking the photo, a security guard came over and paid extra attention to me, of course I became a bit tense."}],
+      summary: "I was admiring the buildings on a busy street and took a photo of a surv. camera. As I was taking the photo, a security guard came over and paid extra attention to me, of course I became a bit tense." },
     { id: 'E-004', doing: 'At an exhibition, looking at the paintings', date: '2026-09-16', part: 'evening', section: null, place: 'An exhibition in the city centre', setting: 'Cultural venue', journey: null, mode: 'Accidental', reaction: 'Stopped / inhibited action', frame: 'Probably yes', away: 2,
       awayTitle: 'I stopped',
-      summary: 'At an exhibition, I was being affectionate with someone close to me when I noticed a camera. I didn’t feel relaxed any more, and I stopped.' },
+      awayInk: [{"src":"assets/ink/e004-away.webp","w":1360,"h":830,"text":"At an exhibition I was being silly and affectionate with my bf. When I noticed a camera on the wall. I stopped what I was doing."}],
+      summary: "At an exhibition I was being silly and affectionate with my bf. When I noticed a camera on the wall. I stopped what I was doing." },
     { id: 'E-005', doing: 'Walking home', date: '2026-09-16', part: 'evening', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Accidental', reaction: 'Inspected / photographed camera', frame: 'Probably no', movingCamera: 1, handwritten: 'e005', moveNote: 'I notice it, and stop to watch it turn.',
       summary: "Walking home, I noticed a camera I had passed many times without ever seeing it. It turned as the cars went by, and I stopped to watch it." },
     { id: 'E-006', date: '2026-09-18', part: 'morning', section: 'S09', place: 'Office elevator', setting: 'Workplace', journey: 'out', mode: 'Expected / remembered', reaction: 'Stopped / inhibited action', frame: 'Probably yes', handwritten: 'e006' },
@@ -57,7 +59,8 @@ window.IOMS = (function () {
     { id: 'E-008', doing: 'Still walking with someone close to me', date: '2026-09-18', part: 'afternoon', section: null, place: 'A street in Pest', setting: 'Street', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes' },
     { id: 'E-009', doing: 'Ordering a drink at the bar', date: '2026-09-18', part: 'night', section: null, place: 'A bar', setting: 'Bar', journey: null, mode: 'Accidental', reaction: 'Self-conscious / tense', frame: 'Probably yes', away: 3,
       awayTitle: 'Looking straight back',
-      summary: 'Ordering a drink in a bar, I noticed a small camera behind the bartender. I looked straight into it, amused and suspicious at once. It reminded me of an earlier time when remembering a camera above me made me self-conscious.' },
+      awayInk: [{"src":"assets/ink/e009a-away.webp","w":1360,"h":749,"text":"Ordering a drink in a bar, I noticed a small camera behind the bartender. I looked straight into it, almost suspiciously."},{"src":"assets/ink/e009b-away.webp","w":1360,"h":640,"text":"It immediately reminded me of working in a bar, where I would sing, dance and draw silly things whenever I thought no one was watching."},{"src":"assets/ink/e009c-away.webp","w":1360,"h":625,"text":"Remembering the camera above me made these innocent moments suddenly feel exposed and embarrassing."}],
+      summary: "Ordering a drink in a bar, I noticed a small camera behind the bartender. I looked straight into it, almost suspiciously. It immediately reminded me of working in a bar, where I would sing, dance and draw silly things whenever I thought no one was watching. Remembering the camera above me made these innocent moments suddenly feel exposed and embarrassing." },
     { id: 'E-010', doing: 'An evening walk with someone close to me', date: '2026-09-19', part: 'evening', section: null, place: 'An evening walk in the Castle District', setting: 'Outdoors', journey: null, mode: 'Accidental', reaction: 'Unsure / hard to separate', frame: 'Unclear' },
     { id: 'E-011', doing: 'Going out for brunch', date: '2026-09-20', part: 'morning', section: 'S01', place: 'Near home', setting: 'Residential street', journey: null, mode: 'Expected / remembered', reaction: 'Self-conscious / tense', frame: 'Probably yes', movingCamera: 2, handwritten: 'e011', moveNote: 'I wonder whether it is pointed at me.',
       summary: "This time I already knew it was there. Because it moved I started to wonder whether it was pointed at me rather than at the street, and I felt a bit self-conscious. I couldn’t know for sure what it was actually doing." },
@@ -119,3 +122,4 @@ window.IOMS = (function () {
   return { sections, landmarks, entries, pre001, handwriting, audit, sectionStates, ACTION_REACTIONS,
     essayUrl: 'https://punkt.hu/2026/08/08/smile-youre-on-camera-az-operativ-kep-es-a-fotografia-uj-horizontja/' };
 })();
+

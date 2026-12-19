@@ -503,12 +503,13 @@
   }
   function renderAway() {
     const list = entries.filter((e) => e.away).sort((a, b) => a.away - b.away);
+    if (list.every((e) => e.awayInk?.length)) $('#moments .away-foot').textContent = 'Handwritten versions of my diary entries. Places are kept general.';
     $('#away-list').innerHTML = list.map((e) => `
-      <li>
+      <li class="${(e.awayInk?.length || 0) > 1 ? 'away-extended' : ''}">
         <button type="button" class="away-card card-link" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record.">
           <span class="away-tag"><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span>Away from my route</span>
           <span class="away-title">${esc(e.awayTitle)}</span>
-          <span class="ms-text">${esc(e.summary)}</span>
+          ${e.awayInk?.length ? `<span class="away-ink-seq${(e.awayInk?.length || 0) > 1 ? ' away-ink-multi' : ''}">${e.awayInk.map((h) => `<img class="away-ink" src="${esc(h.src)}" width="${h.w}" height="${h.h}" alt="${esc(h.text)}" loading="lazy" decoding="async">`).join('')}</span>` : `<span class="ms-text">${esc(e.summary)}</span>`}
           <span class="ms-meta">${esc(shortDate(e.date))} · ${esc(e.place)} · ${esc(e.reaction)}</span>
           <span class="card-go" aria-hidden="true">Read the record →</span>
         </button>
@@ -589,6 +590,7 @@
     if (hw && e.id === 'E-006') return `<blockquote class="d-quote"><p>“${esc(hw.lines.join(' '))}”</p><footer>From my original diary</footer></blockquote>`;
     if (hw && e.id === 'E-016') return `<p class="d-note">A photographed excerpt from my original diary about this moment appears just before Look Again.</p>`;
     if (hw && e.movingCamera) return `<p class="d-para">${esc(hw.lines.join(' '))}</p><p class="d-note">Transcription of my revised handwritten diary entry.</p>`;
+    if (e.awayInk) return e.awayInk.map((h) => `<p class="d-para">${esc(h.text)}</p>`).join('') + '<p class="d-note">Transcription of my revised handwritten diary entry.</p>';
     if (e.summary) return `<p class="d-para">${esc(e.summary)}</p><p class="d-note">Paraphrased from my diary.</p>`;
     return '';
   }
@@ -774,3 +776,4 @@
   window.IOMS_GO = (i) => route.goto(i);
   window.IOMS_LENS = () => { lensUpdate(); return { r: lens.wrap.style.getPropertyValue('--r'), dot: lens.wrap.style.getPropertyValue('--dot'), words: lens.wrap.style.getPropertyValue('--words') }; };
 })();
+
