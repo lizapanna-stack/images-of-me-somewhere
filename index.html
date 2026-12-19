@@ -68,6 +68,14 @@
     @media(min-width:761px) and (max-width:1000px) { .attention-ticks { grid-template-columns:repeat(4,minmax(0,1fr)); } }
       #moments .ms-handwriting { display:block; width:100%; height:auto; aspect-ratio:1360 / 625; object-fit:contain; object-position:top left; background:#fff; }
     @media (max-width:760px) { #moments .ms-handwriting { aspect-ratio:auto; } }
+    /* Keep the scroll instruction inside the sticky reveal, until the camera is visible. */
+    #lens-reveal .lens-scroll-cue { display:none; }
+    #lens-reveal.lens-on .lens-scroll-cue {
+      display:block; position:absolute; bottom:clamp(16px,4vh,36px); left:0; right:0;
+      z-index:2; margin:0; text-align:center; font:400 clamp(14px,1.3vw,17px)/1.4 var(--mono);
+      color:var(--muted); opacity:var(--dot,1); pointer-events:none;
+    }
+    @media(prefers-reduced-motion:reduce) { #lens-reveal.lens-on .lens-scroll-cue { display:none; } }
   </style>
 </head>
 <body>
@@ -328,6 +336,7 @@
               <p class="rv4-credit">Photograph by me</p>
             </figcaption>
           </figure>
+          <p class="lens-scroll-cue">Scroll to reveal <span aria-hidden="true">↓</span></p>
         </div>
       </div>
       <div class="after">
