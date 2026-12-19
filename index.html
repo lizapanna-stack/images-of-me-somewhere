@@ -206,25 +206,25 @@
             <div class="panel" data-panel="first">
               <div class="explorer-nav">
                 <button type="button" class="step" id="sec-prev" aria-label="Previous section">←</button>
-                <div class="section-pills" id="section-pills" role="group" aria-label="Go to a route section"></div>
-                <span class="step-count" id="sec-step" aria-hidden="true"></span>
+                <select class="section-select" id="sec-select" aria-label="Go to a diary route section"></select>
                 <button type="button" class="step" id="sec-next" aria-label="Next section">→</button>
               </div>
-              <div class="explorer-body" aria-live="polite">
+              <div class="explorer-body route-detail-scroll" aria-live="polite" aria-label="Diary section details" tabindex="0">
                 <div class="explorer-text">
                   <p class="eyebrow" id="sec-index"></p>
                   <h3 id="sec-name"></h3>
                   <p id="sec-count" class="sec-count"></p>
                   <ul class="entry-list" id="sec-entries"></ul>
                 </div>
-                <div class="strip-wrap">
-                  <p class="strip-title"><span>Diary dates</span> 16 Sep – 15 Oct · select a date to find its records</p>
+                <details class="strip-wrap" id="route-dates" open>
+                  <summary class="strip-title">Diary dates · 16 Sep – 15 Oct</summary>
+                  <p class="strip-instruction">Select a date to find its records.</p>
                   <div class="date-strip" id="date-strip" role="group" aria-label="Diary dates. Select a date to show its camera records on the route."></div>
-                </div>
+                </details>
               </div>
             </div>
 
-            <div class="panel panel-gate" data-panel="gate" hidden>
+            <div class="panel panel-gate route-detail-scroll" data-panel="gate" aria-label="End of the diary" tabindex="0" hidden>
               <figure class="reflection">
                 <div class="ink" id="ink-e016"></div>
                 <figcaption class="ink-cap">Photographed excerpt from my original diary: camera record E-016, 1 October, at the Nyugati pályaudvar tram stop. <span class="ink-words">(I was just waiting for the tram. I’d never noticed a camera at any of these stops before. Now I keep spotting them without even meaning to. Is that still noticing by chance?)</span></figcaption>
@@ -244,11 +244,12 @@
             <div class="panel look-panel" data-panel="look" hidden>
               <div class="explorer-nav">
                 <button type="button" class="step" id="look-prev" aria-label="Previous section">←</button>
-                <span class="step-count wide" id="look-step"></span>
+                <select class="section-select" id="look-select" aria-label="Go to an audit route section"></select>
+                <span class="sr" id="look-step" aria-hidden="true"></span>
                 <button type="button" class="step" id="look-next" aria-label="Next section">→</button>
                 <span class="look-count" id="look-count" aria-live="polite"></span>
               </div>
-              <div class="explorer-body look-body" aria-live="polite">
+              <div class="explorer-body look-body route-detail-scroll" aria-live="polite" aria-label="Audit section details" tabindex="0">
                 <div class="explorer-text">
                   <h3 id="look-name"></h3>
                   <p class="sec-count" id="look-diary"></p>
@@ -268,6 +269,7 @@
                 <button type="button" data-layer="d" aria-pressed="false">Diary rings</button>
                 <button type="button" data-layer="a" aria-pressed="false">Audit ticks</button>
               </div>
+              <div class="comparison-body route-detail-scroll" aria-label="Comparison details" tabindex="0">
               <div class="diff-numbers">
                 <div class="number diff-n13">
                   <p class="big" aria-hidden="true">13</p>
@@ -281,9 +283,11 @@
                 </div>
               </div>
               <p class="compare-cap diff-cap">Rings count moments; ticks count newly noticed cameras. The two counts have different units.</p>
+              </div>
             </div>
 
           </div>
+          <button type="button" class="route-more" id="route-more" hidden>More details ↓</button>
         </div>
         <div class="journey-runway" aria-hidden="true"></div>
       </div>
@@ -357,11 +361,11 @@
   </dialog>
 
   <script src="data.js?v=handwritten-moments"></script>
-  <script src="story/common.js?v=ef62c57fe9"></script>
+  <script src="story/common.js?v=route-fit-1"></script>
   <script src="story/v3.js?v=opening-clarity-3"></script>
   <script src="story/o9.js"></script>
   <script src="story/v4.js"></script>
-  <script src="app.js?v=handwritten-moments"></script>
+  <script src="app.js?v=route-fit-1"></script>
   <script src="story/run.js"></script>
 <script>
   /* when the web fonts arrive, let the route engine re-measure through its own resize handler */

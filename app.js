@@ -43,8 +43,8 @@
   function sectionSpans(len) { let acc = 0; return D.sections.map((s) => { const a = acc; acc += (s.w / totalW) * len; return { ...s, a, b: acc }; }); }
   function makeLayout(orientation) {
     if (orientation === 'h') {
-      const x0 = 70, len = 1060, Y = 168;
-      return { o: 'h', vb: [0, 0, 1200, 360], len, P: (d, off = 0) => ({ x: x0 + d, y: Y - off }), A: (d, off = 0) => ({ x: x0 + d, y: Y + off }), diaryOff: 42, labelSecOff: 116, stopOff: 28, auditA: 74, auditB: 150 };
+      const x0 = 70, len = 1060, Y = 114;
+      return { o: 'h', vb: [0, 0, 1200, 288], len, P: (d, off = 0) => ({ x: x0 + d, y: Y - off }), A: (d, off = 0) => ({ x: x0 + d, y: Y + off }), diaryOff: 30, labelSecOff: 67, stopOff: 22, auditA: 64, auditB: 132 };
     }
     const y0 = 70, len = 1040, X = 142;
     return { o: 'v', vb: [0, 0, 400, 1160], len, P: (d, off = 0) => ({ x: X + off, y: y0 + d }), A: (d, off = 0) => ({ x: X + off, y: y0 + d }), diaryOff: 30, labelSecOff: -16, stopOff: -16, auditA: 92, auditB: 214 };
@@ -70,15 +70,14 @@
     const spans = sectionSpans(L.len);
     container.dataset.orientation = L.o;
     container.innerHTML = '';
-    if (L.o === 'h') L.vb = [0, 0, 1200, 362];
     const svg = el('svg', { viewBox: L.vb.join(' '), class: `route route-${L.o}`, role: 'group', 'aria-label': opts.label || null, focusable: 'false' });
     container.appendChild(svg);
 
     const s3 = spans.find((s) => s.id === 'S03');
     const ba = s3.a + (s3.b - s3.a) * 0.42, bb = s3.a + (s3.b - s3.a) * 0.58;
     if (L.o === 'h') {
-      el('rect', { x: L.P(ba).x, y: 18, width: bb - ba, height: 330, class: 'river' }, svg);
-      for (let k = 0; k < 6; k++) { const x = L.P(ba).x + 8 + k * ((bb - ba - 16) / 5); el('path', { d: `M${x},${84 + k * 7} q5,14 0,28 t0,28`, class: 'river-current' }, svg); el('path', { d: `M${x},${250 - k * 7} q5,14 0,28 t0,28`, class: 'river-current' }, svg); }
+      el('rect', { x: L.P(ba).x, y: 18, width: bb - ba, height: 262, class: 'river' }, svg);
+      for (let k = 0; k < 6; k++) { const x = L.P(ba).x + 8 + k * ((bb - ba - 16) / 5); el('path', { d: `M${x},${57 + k * 4} q5,14 0,28 t0,28`, class: 'river-current' }, svg); el('path', { d: `M${x},${194 - k * 4} q5,14 0,28 t0,28`, class: 'river-current' }, svg); }
       txt(svg, L.P((ba + bb) / 2).x, 26, 'Danube', 'river-label'); txt(svg, L.P((ba + bb) / 2).x, 42, 'Margaret Bridge', 'stop-name small');
       txt(svg, L.P(0).x, 24, 'BUDA', 'bank-label', 'start'); txt(svg, L.P(L.len).x, 24, 'PEST', 'bank-label', 'end');
     } else {
@@ -87,7 +86,7 @@
       txt(svg, 8, L.P((ba + bb) / 2).y + 18, 'Danube', 'river-label', 'start');
     }
     for (const s of spans) {
-      const r = L.o === 'h' ? { x: L.P(s.a).x, y: 30, width: s.b - s.a, height: 318 } : { x: 0, y: L.P(s.a).y, width: 400, height: s.b - s.a };
+      const r = L.o === 'h' ? { x: L.P(s.a).x, y: 30, width: s.b - s.a, height: 250 } : { x: 0, y: L.P(s.a).y, width: 400, height: s.b - s.a };
       el('rect', { ...r, class: 'sec-band', 'data-section': s.id }, svg);
     }
     for (const s of spans) { const a = L.P(s.a), b = L.P(s.b); el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: `seg seg-${s.mode}` }, svg); }
@@ -201,7 +200,7 @@
     const gg = groupG(back, rg); gg.setAttribute('aria-label', `${back.id}: 25 cameras counted from the tram coming back, one total for the whole stretch, locations not recorded. Open details.`);
     const r = rng(7);
     if (L.o === 'h') {
-      const a = L.A(s3.a + 4).x, b = L.A(s3.b - 4).x, y = L.A(0, 122).y, step = (b - a - 8) / 25;
+      const a = L.A(s3.a + 4).x, b = L.A(s3.b - 4).x, y = L.A(0, 106).y, step = (b - a - 8) / 25;
       el('path', { d: `M${a},${y - 6} L${a},${y} L${b},${y} L${b},${y - 6}`, class: 'bracket whole' }, gg);
       for (let i = 0; i < 25; i++) {
         const cx = a + 4 + step * (i + 0.5) + (r() - 0.5) * step * 0.7, cy = y + 10 + r() * 14, an = (25 + r() * 50) * (r() < 0.5 ? -1 : 1) * Math.PI / 180;
@@ -231,34 +230,35 @@
     const J = { cfg, wrap, stage, runway, step: -1, steps: STEPS_OPEN, geo: null };
     J.setSteps = (n) => { J.steps = n; runway.style.setProperty('--steps', n); };
     J.render = () => { J.geo = renderRoute($(cfg.route), cfg.routeOpts); J.walker = $('.walker', J.geo.svg); J.reserve(); };
-    // Reserve the panel height of the busiest step, so the panel never clips and the map
-    // (which takes the remaining space) keeps one size through all three states.
-    J.measure = () => {
-      const ex = $('.explorer', stage); if (!ex) return;
-      // the legend changes its items between states: keep the height of its fullest state, so the map never moves
-      const lg = $('.legend', stage), note = $('.route-state-note', stage); if (lg) lg.style.height = ''; if (note) note.style.minHeight = '';
-      ex.style.minHeight = '';
-      let max = 0, lmax = 0, nmax = 0;
-      for (let i = 0; i < STEPS_OPEN; i++) { cfg.onStep(J, i, true); max = Math.max(max, ex.offsetHeight); if (lg) lmax = Math.max(lmax, lg.getBoundingClientRect().height); if (note) nmax = Math.max(nmax, note.getBoundingClientRect().height); }
-      if (lg && lmax) lg.style.height = `${Math.ceil(lmax)}px`;
-      if (note && nmax) note.style.minHeight = `${Math.ceil(nmax)}px`;
-      // the busiest date in the filter (16 September, five records) needs its room too
-      const keep = state.date; state.date = null; cfg.onStep(J, 0, true); setDate('2026-09-16'); max = Math.max(max, ex.offsetHeight); state.date = keep; $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterDay === keep)));
-      ex.style.minHeight = `${Math.ceil(max)}px`;
-    };
-    J.reserve = () => { stage.classList.remove('compact'); J.measure(); J.pin(); J.step = -1; J.update(true); };
-    J.allowance = () => {
-      const st = stage.getBoundingClientRect().top;
-      const names = J.geo && J.geo.L.o === 'h' ? $$('.sec-name', J.geo.svg) : [];
-      const first = names.length ? Math.min(...names.map((n) => n.getBoundingClientRect().top)) : $('.route-window', stage).getBoundingClientRect().top;
-      return Math.max(0, first - st - 6);
-    };
-    J.pin = () => {
-      const over = () => stage.offsetHeight - (window.innerHeight - mastH());
-      if (over() > 0 && !stage.classList.contains('compact')) { stage.classList.add('compact'); J.measure(); }
-      J.top = mastH() - Math.max(0, Math.min(over(), J.allowance()));
+    J.reserve = () => {
+      J.top = mastH();
       stage.style.top = `${J.top}px`;
+      J.update(true);
     };
+    J.details = () => {
+      const current = $('[data-panel]:not([hidden])', stage);
+      return current && (current.matches('.route-detail-scroll') ? current : $('.route-detail-scroll', current));
+    };
+    J.syncMore = () => {
+      const detail = J.details(), more = $('#route-more');
+      if (!detail || more.hidden) return;
+      more.textContent = detail.scrollTop + detail.clientHeight >= detail.scrollHeight - 3 ? 'Back to details ↑' : 'More details ↓';
+    };
+    J.fit = () => {
+      const more = $('#route-more'), detail = J.details();
+      more.hidden = true;
+      if (!detail) return;
+      const over = detail.scrollHeight > detail.clientHeight + 3;
+      more.hidden = !over;
+      detail.tabIndex = over ? 0 : -1;
+      J.syncMore();
+    };
+    $('#route-more').addEventListener('click', () => {
+      const d = J.details(); if (!d) return;
+      d.scrollTo({ top: d.scrollTop + d.clientHeight >= d.scrollHeight - 3 ? 0 : d.scrollTop + Math.max(50, d.clientHeight * .85), behavior: 'instant' });
+      J.syncMore();
+    });
+    $$('.route-detail-scroll', stage).forEach(d => d.addEventListener('scroll', J.syncMore, { passive: true }));
     J.progress = () => {
       const r = wrap.getBoundingClientRect(); const top = J.top ?? 0;
       const run = wrap.offsetHeight - stage.offsetHeight;
@@ -281,14 +281,19 @@
       else d = J.distance(step, Math.min(1, frac * 1.15));
       const pt = J.geo.L.P(d, 0);
       if (J.walker) { J.walker.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); J.walker.style.display = st === 'diff' ? 'none' : ''; }
+      if (step !== J.step || force) {
+        const prev = J.step; J.step = step; cfg.onStep(J, step, false, prev);
+        const d = J.details(); if (d && prev !== step) d.scrollTop = 0;
+        J.fit();
+      }
       follow(J, pt);
-      if (step !== J.step || force) { const prev = J.step; J.step = step; cfg.onStep(J, step, false, prev); }
     };
     J.goto = (i) => {
       i = Math.max(0, Math.min(J.steps - 1, i));
       const run = wrap.offsetHeight - stage.offsetHeight;
       const top = wrap.getBoundingClientRect().top + window.scrollY - (J.top ?? mastH()) + run * ((i + (reduceMotion() ? 0.5 : 0.15)) / J.steps);
-      window.scrollTo({ top: Math.ceil(top), behavior: reduceMotion() ? 'instant' : 'smooth' });
+      window.scrollTo({ top: Math.ceil(top), behavior: 'instant' });
+      J.update();
     };
     return J;
   }
@@ -339,10 +344,9 @@
 
   /* ----- first pass ----- */
   function renderPills() {
-    $('#section-pills').innerHTML = D.sections.map((s, i) => {
-      const n = routeEntries.filter((e) => e.section === s.id).length;
-      return `<button type="button" class="pill" data-sec-index="${i}" aria-pressed="false"><span class="pill-n">${i + 1}</span> ${esc(s.short)} <span class="pill-c">${n}</span></button>`;
-    }).join('');
+    const options = D.sections.map((s, i) => `<option value="${i}">${i + 1}/9 · ${esc(s.name)}</option>`).join('');
+    $('#sec-select').innerHTML = options;
+    $('#look-select').innerHTML = options + '<option value="9">Return tram · Coming back</option>';
   }
   // The date filter: the thirty days of the diary. A date shows its records on the route itself.
   function renderStrip() {
@@ -379,25 +383,25 @@
     const svg = $('#route-main svg');
     $$('.sec-band, .sec-name', svg).forEach((b) => b.classList.remove('active'));
     $$('.layer-diary .mark', svg).forEach((m) => { const hit = m.dataset.date === iso; m.classList.toggle('lit', hit); m.classList.toggle('dim', !hit); });
-    $$('#section-pills .pill').forEach((p) => p.setAttribute('aria-pressed', 'false'));
+    route.fit();
   }
   function clearDate(silent) {
     if (!state.date) return;
     state.date = null;
     $$('#date-strip [data-filter-day]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
-    if (!silent && route.step >= 0) routeStep(route, route.step);
+    if (!silent && route.step >= 0) { routeStep(route, route.step); route.fit(); }
   }
   function firstStep(J, i) {
     const s = D.sections[i];
     const list = routeEntries.filter((e) => e.section === s.id).sort((a, b) => a.date.localeCompare(b.date));
     $('#sec-index').textContent = `Section ${i + 1} of 9`;
-    $('#sec-step').textContent = `${i + 1} / 9`;
+    $('#sec-select').value = String(i);
     $('#sec-name').textContent = s.name;
     $('#sec-count').textContent = list.length ? `${list.length} camera ${list.length === 1 ? 'record' : 'records'} here` : 'No camera record here.';
     $('#sec-entries').innerHTML = list.map(entryButton).join('');
     const dates = new Set(list.map((e) => e.date));
     $$('#date-strip .day-cell').forEach((c) => c.classList.toggle('lit', dates.has(c.dataset.filterDay)));
-    $$('#section-pills .pill').forEach((p, k) => p.setAttribute('aria-pressed', String(k === i)));
+
     const svg = J.geo.svg;
     $$('.sec-band', svg).forEach((b) => b.classList.toggle('active', b.dataset.section === s.id));
     $$('.sec-name', svg).forEach((b) => b.classList.toggle('active', b.dataset.section === s.id));
@@ -429,14 +433,14 @@
     $('#look-count').textContent = `${foundBy(i)} / 70 audit observations`;
     const tramBtn = '<button type="button" class="link-btn tram-link" data-tram="1">Tram 4/6, both directions: the detail →</button>';
     if (i >= 9) {
-      $('#look-step').textContent = 'Coming back';
+      $('#look-select').value = '9'; $('#look-step').textContent = 'Coming back';
       $('#look-name').textContent = 'Then I went back';
       $('#look-diary').textContent = 'On the tram back, I kept one total for the whole stretch, so these ticks lie loose along it.';
       $('#look-recorded').innerHTML = `<p class="rec-line"><span class="rec-ticks loose" aria-hidden="true">${'<i></i>'.repeat(25)}</span><strong>25</strong> on the tram from Nyugati pályaudvar to Mechwart liget, right-hand window. One total for the whole stretch. <button type="button" class="link-btn" data-group="G-010">G-010 →</button></p><p class="rec-line muted">Apart from the tram, my way back isn’t in my records: it is neither a zero nor part of the 70.</p><p class="rec-line">${tramBtn}</p>`;
       return;
     }
     const s = D.sections[i];
-    $('#look-step').textContent = `Section ${i + 1} of 9`;
+    $('#look-select').value = String(i); $('#look-step').textContent = `Section ${i + 1} of 9`;
     $('#look-name').textContent = s.name;
     $('#look-diary').textContent = '';
     const groups = D.audit.filter((g) => (g.section === s.id && g.part !== 'return') || (i === 1 && g.section === 'S01|S02'));
@@ -671,7 +675,7 @@
     const day = target.closest('[data-day]'); if (day) { openDay(day.dataset.day); return true; }
     const pill = target.closest('[data-sec-index]'); if (pill) { route.goto(Number(pill.dataset.secIndex)); return true; }
     const sg = target.closest('[data-state-go]'); if (sg) { goState(sg.dataset.stateGo); return true; }
-    const ly = target.closest('.diff-panel [data-layer]'); if (ly) { setLayer(ly.dataset.layer); return true; }
+    const ly = target.closest('.diff-panel [data-layer]'); if (ly) { setLayer(ly.dataset.layer); route.fit(); return true; }
     return false;
   }
   document.addEventListener('click', (ev) => {
@@ -688,6 +692,10 @@
   $('#sec-next').addEventListener('click', () => route.goto(route.step + 1));
   $('#look-prev').addEventListener('click', () => route.goto(route.step - 1));
   $('#look-next').addEventListener('click', () => route.goto(route.step + 1));
+  $('#sec-select').addEventListener('change', e => route.goto(Number(e.target.value)));
+  $('#look-select').addEventListener('change', e => route.goto(LOOK0 + Number(e.target.value)));
+  $('#route-dates').open = !isNarrow();
+  $('#route-dates').addEventListener('toggle', () => { if (route.geo) route.fit(); });
   $('#look-button').addEventListener('click', openAudit);
   $('#rewind').addEventListener('click', rewind);
   $('#essay-link').href = D.essayUrl;
@@ -743,7 +751,7 @@
   window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; route.update(); lensUpdate(); }); }, { passive: true });
   window.addEventListener('resize', lensUpdate);
   let lastNarrow = isNarrow();
-  window.addEventListener('resize', () => { setMast(); const n = isNarrow(); if (n !== lastNarrow) { lastNarrow = n; renderAll(); } else route.reserve(); });
+  window.addEventListener('resize', () => { setMast(); const n = isNarrow(); if (n !== lastNarrow) { lastNarrow = n; $('#route-dates').open = !n; renderAll(); } else route.reserve(); });
   // Test hooks
   window.IOMS_CHECK = () => ({
     entries: entries.length, routeEntries: routeEntries.length, offRoute: entries.filter((e) => !e.section).length,
