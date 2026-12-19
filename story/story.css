@@ -760,3 +760,11 @@ html.rv-v3 #tram-graphic.rv-gone-el { display: none; }
   #journey-route .legend ul { font-size: 11px; }
   #journey-route .rs-btn { min-height: 40px; }
 }
+
+/* Handwritten diary cards: neutralize residual paper shading and let the ink
+   sit directly on the card, including its hover/focus background. */
+#moments .moving-card .ms-handwriting {
+  background: transparent;
+  filter: grayscale(1) contrast(1.12) brightness(1.18);
+  mix-blend-mode: multiply;
+}
