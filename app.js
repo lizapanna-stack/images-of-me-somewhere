@@ -491,7 +491,7 @@
         <button type="button" class="moving-card card-link" data-entry="${e.id}" aria-label="${esc(entryLabel(e))} Read the record.">
           <span class="ms-top"><span class="ms-n">${e.movingCamera}</span><span class="mark-dot ${dotClass(e)}" aria-hidden="true"></span><span class="ms-date">${shortDate(e.date)}</span><span class="ms-id">${e.id}</span></span>
           <span class="ms-note">${esc(e.moveNote)}</span>
-          <span class="ms-text">${esc(e.summary)}</span>
+          <img class="ms-handwriting" src="${D.handwriting[e.handwritten].src}" width="${D.handwriting[e.handwritten].w}" height="${D.handwriting[e.handwritten].h}" alt="${esc(e.summary)}" loading="lazy" decoding="async">
           <span class="ms-meta">${esc(e.mode)} · ${esc(e.reaction)}</span>
           <span class="card-go" aria-hidden="true">Read the record →</span>
         </button>
@@ -584,6 +584,7 @@
     const hw = e.handwritten ? D.handwriting[e.handwritten] : null;
     if (hw && e.id === 'E-006') return `<blockquote class="d-quote"><p>“${esc(hw.lines.join(' '))}”</p><footer>From my original diary</footer></blockquote>`;
     if (hw && e.id === 'E-016') return `<p class="d-note">A photographed excerpt from my original diary about this moment appears just before Look Again.</p>`;
+    if (hw && e.movingCamera) return `<p class="d-para">${esc(hw.lines.join(' '))}</p><p class="d-note">Transcription of my revised handwritten diary entry.</p>`;
     if (e.summary) return `<p class="d-para">${esc(e.summary)}</p><p class="d-note">Paraphrased from my diary.</p>`;
     return '';
   }

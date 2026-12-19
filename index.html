@@ -66,6 +66,8 @@
       .ending-bridge { margin-bottom:1rem; }
     }
     @media(min-width:761px) and (max-width:1000px) { .attention-ticks { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+      #moments .ms-handwriting { display:block; width:100%; height:auto; aspect-ratio:1360 / 625; object-fit:contain; object-position:top left; background:#fff; }
+    @media (max-width:760px) { #moments .ms-handwriting { aspect-ratio:auto; } }
   </style>
 </head>
 <body>
@@ -139,7 +141,7 @@
         <p class="eyebrow">Near home · why several dots can be one camera</p>
         <h3 id="h-moving">One camera. Three camera records.</h3>
         <ol class="moving-steps" id="moving-steps"></ol>
-        <p class="moving-foot">Paraphrased from my diary.</p>
+        <p class="moving-foot">Handwritten versions of my diary entries.</p>
       </article>
 
       <article class="elevator" aria-labelledby="h-elevator">
@@ -354,12 +356,12 @@
     <div id="detail-body"></div>
   </dialog>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=handwritten-moments"></script>
   <script src="story/common.js?v=ef62c57fe9"></script>
   <script src="story/v3.js?v=opening-clarity-3"></script>
   <script src="story/o9.js"></script>
   <script src="story/v4.js"></script>
-  <script src="app.js?v=7c867b28eb"></script>
+  <script src="app.js?v=handwritten-moments"></script>
   <script src="story/run.js"></script>
 <script>
   /* when the web fonts arrive, let the route engine re-measure through its own resize handler */
